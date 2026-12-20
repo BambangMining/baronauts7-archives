@@ -23,6 +23,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:#06121f;color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif;min-height:100vh}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 .hidden{display:none!important}
+.admin-only{display:none!important}
+body.admin-on .admin-only{display:inline-flex!important}
 
 button,input,select,textarea{font:inherit;color:inherit}
 .btn{
@@ -39,6 +41,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn-danger{background:rgba(242,139,130,.15);border-color:rgba(242,139,130,.45);color:#ffd2ce}
 .btn-danger:hover:not(:disabled){background:rgba(242,139,130,.28)}
 .btn-sm{padding:6px 11px;font-size:.82rem;border-radius:8px}
+.btn-xs{padding:4px 8px;font-size:.74rem;border-radius:7px}
 .btn-lg{padding:13px 18px;font-size:1rem;border-radius:12px}
 
 .field{display:grid;gap:5px}
@@ -50,6 +53,29 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .field textarea{resize:vertical;min-height:80px}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,185,116,.18)}
+
+.pass-row{display:flex;gap:8px}
+.pass-row input{flex:1}
+
+/* Toggle Switch untuk Mode Admin */
+.switch-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 14px;border-radius:11px;background:rgba(6,20,26,.62);border:1px solid var(--line)
+}
+.switch-row strong{display:block;font-size:.9rem;color:var(--ink)}
+.switch-row small{display:block;font-size:.78rem;color:var(--ink2)}
+.switch{position:relative;display:inline-block;width:48px;height:26px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+  position:absolute;inset:0;cursor:pointer;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid var(--line);transition:.2s
+}
+.slider::before{
+  content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;
+  background:var(--ink);transition:.2s
+}
+.switch input:checked + .slider{background:rgba(214,185,116,.4);border-color:var(--gold)}
+.switch input:checked + .slider::before{transform:translateX(22px);background:var(--gold-hi)}
 
 /* ===== AUTH SCREEN ===== */
 #authOverlay{position:relative;z-index:10;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
@@ -166,7 +192,7 @@ body.admin-on #adminBar{display:block}
 .card-admin-tools{display:none;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
 body.admin-on .card-admin-tools{display:flex}
 
-/* ===== WORKSPACE PANEL (GENERATOR, KALKULATOR, DOKUMEN) ===== */
+/* ===== WORKSPACE PANEL ===== */
 .ws-wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:8px clamp(16px,5vw,56px) 72px}
 .ws-shell{
   background:var(--glass-dark);border:1px solid var(--line);border-radius:18px;
@@ -200,15 +226,16 @@ body.admin-on .card-admin-tools{display:flex}
 }
 .drive-sec-title{margin:4px 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700}
 
-.drive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px}
+.drive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
 .d-item{
   display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;
   background:rgba(16,46,52,.72);border:1px solid rgba(214,185,116,.22);
   color:var(--ink);text-align:left;cursor:pointer;transition:.15s;min-width:0
 }
 .d-item:hover{background:rgba(26,72,76,.88);border-color:var(--gold);transform:translateY(-2px)}
+.d-item.is-locked{border-color:rgba(245,194,107,.5);background:rgba(36,42,38,.78)}
 .d-icon{
-  width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+  position:relative;width:38px;height:38px;border-radius:10px;flex:0 0 auto;
   display:grid;place-items:center;font-size:1.15rem;font-weight:700;
   background:rgba(214,185,116,.14);color:var(--gold-hi)
 }
@@ -218,9 +245,17 @@ body.admin-on .card-admin-tools{display:flex}
 .d-icon.sheet{background:rgba(127,214,165,.18);color:#8be2b1}
 .d-icon.slide{background:rgba(245,194,107,.2);color:#ffd27d}
 .d-icon.img{background:rgba(206,147,216,.18);color:#e1aef0}
+.lock-dot{
+  position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;font-size:.66rem;background:#0a2229;border:1px solid var(--warn)
+}
+.lock-dot.open{border-color:var(--ok)}
 .d-meta{min-width:0;flex:1}
 .d-name{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .d-sub{font-size:.75rem;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-sub.locked-txt{color:var(--warn)}
+.d-sub.open-txt{color:var(--ok)}
+.d-lock-btn{flex:0 0 auto}
 
 .drive-list{display:grid;gap:6px}
 .drive-list .d-item{padding:9px 14px;border-radius:10px}
@@ -254,7 +289,7 @@ body.admin-on .card-admin-tools{display:flex}
   background:rgba(4,14,20,.85);color:var(--ink);font:400 .88rem/1.5 ui-monospace,Consolas,monospace
 }
 
-a:focus-visible,button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+a:focus-visible,button:focus-visible,.d-item:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 
 /* ===== MODALS ===== */
 .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(3,10,16,.8);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
@@ -510,7 +545,6 @@ td a{color:var(--gold-hi)}
           <button type="button" class="ws-pill" data-calc="hbot">Hiperbarik &amp; Selam</button>
         </div>
 
-        <!-- Kalkulator 1: IMT & BSA -->
         <div class="calc-card" data-calc-pane="bmi">
           <h3>IMT (Asia-Pasifik), BSA Mosteller &amp; Berat Badan Ideal</h3>
           <div class="grid-3">
@@ -521,7 +555,6 @@ td a{color:var(--gold-hi)}
           <div class="res-grid" id="resBmi"></div>
         </div>
 
-        <!-- Kalkulator 2: MAP & Infus -->
         <div class="calc-card hidden" data-calc-pane="map">
           <h3>Mean Arterial Pressure (MAP) &amp; Tetesan Infus</h3>
           <div class="grid-2">
@@ -536,7 +569,6 @@ td a{color:var(--gold-hi)}
           <div class="res-grid" id="resMap"></div>
         </div>
 
-        <!-- Kalkulator 3: eGFR CKD-EPI 2021 -->
         <div class="calc-card hidden" data-calc-pane="egfr">
           <h3>eGFR (CKD-EPI 2021 Non-Race)</h3>
           <div class="grid-3">
@@ -547,7 +579,6 @@ td a{color:var(--gold-hi)}
           <div class="res-grid" id="resEgfr"></div>
         </div>
 
-        <!-- Kalkulator 4: Cairan & Koreksi Natrium -->
         <div class="calc-card hidden" data-calc-pane="fluid">
           <h3>Cairan Maintenance (Holliday-Segar) &amp; Koreksi Natrium</h3>
           <div class="grid-3">
@@ -558,7 +589,6 @@ td a{color:var(--gold-hi)}
           <div class="res-grid" id="resFluid"></div>
         </div>
 
-        <!-- Kalkulator 5: Hiperbarik & Selam -->
         <div class="calc-card hidden" data-calc-pane="hbot">
           <h3>Kedalaman, Tekanan Absolut (ATA), PPO₂, MOD &amp; EAD</h3>
           <div class="grid-3">
@@ -570,7 +600,7 @@ td a{color:var(--gold-hi)}
         </div>
       </div>
 
-      <!-- ===== 3. WORKSPACE DOKUMEN (GOOGLE DRIVE LIVE MIRROR) ===== -->
+      <!-- ===== 3. WORKSPACE DOKUMEN (GOOGLE DRIVE LIVE MIRROR + PASSWORD FOLDER) ===== -->
       <div id="wsDokumen" class="form-grid hidden">
         <div class="drive-toolbar">
           <div class="breadcrumbs" id="driveBreadcrumbs"></div>
@@ -581,6 +611,7 @@ td a{color:var(--gold-hi)}
               <option value="name-desc">Nama Z–A</option>
               <option value="date-desc">Terbaru</option>
             </select>
+            <button type="button" class="btn btn-sm admin-only" id="btnLockCurrentFolder">🔒 Kunci Folder Ini</button>
             <button type="button" class="btn btn-sm" id="btnDriveViewMode">Tampilan: Grid</button>
             <button type="button" class="btn btn-sm" id="btnDriveRefresh">Muat Ulang</button>
           </div>
@@ -590,6 +621,70 @@ td a{color:var(--gold-hi)}
       </div>
     </div>
   </section>
+</div>
+
+<!-- ==================== MODAL PASSWORD FOLDER (UNTUK USER) ==================== -->
+<div id="folderPassModal" class="modal-bg hidden">
+  <form class="modal" id="folderPassForm">
+    <div class="modal-head">
+      <h3>🔒 Folder Terkunci</h3>
+      <button type="button" class="btn btn-sm" data-close="folderPassModal">Tutup</button>
+    </div>
+    <p style="margin:0;font-size:.9rem;color:var(--ink2)">
+      Masukkan password untuk membuka folder <strong id="fpFolderName" style="color:var(--gold-hi)">—</strong>.
+    </p>
+    <div id="fpMsg" class="msg"></div>
+    <div class="field">
+      <label for="fpInput">Password Folder</label>
+      <div class="pass-row">
+        <input id="fpInput" type="password" placeholder="Masukkan password folder" required>
+        <button type="button" class="btn btn-sm" id="btnToggleFp">Lihat</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close="folderPassModal">Batal</button>
+      <button type="submit" class="btn btn-primary" id="btnUnlockFolder">Buka Folder</button>
+    </div>
+  </form>
+</div>
+
+<!-- ==================== MODAL ATUR PASSWORD FOLDER (KHUSUS ADMIN) ==================== -->
+<div id="adminFolderLockModal" class="modal-bg hidden">
+  <form class="modal" id="adminFolderLockForm">
+    <div class="modal-head">
+      <h3>Atur Password Folder</h3>
+      <button type="button" class="btn btn-sm" data-close="adminFolderLockModal">Tutup</button>
+    </div>
+    <p style="margin:0;font-size:.88rem;color:var(--ink2)">
+      Folder target: <strong id="aflFolderName" style="color:var(--gold-hi)">—</strong>
+    </p>
+    <input type="hidden" id="aflFolderId">
+    <div id="aflMsg" class="msg"></div>
+
+    <div class="switch-row">
+      <div>
+        <strong>Aktifkan Password Folder</strong>
+        <small>Jika aktif, seluruh isi &amp; subfolder hanya bisa dibuka dengan password.</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="aflEnabled">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="field">
+      <label for="aflPass">Password Folder</label>
+      <div class="pass-row">
+        <input id="aflPass" type="password" placeholder="Buat / ubah password folder ini">
+        <button type="button" class="btn btn-sm" id="btnToggleAflPass">Lihat</button>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close="adminFolderLockModal">Batal</button>
+      <button type="submit" class="btn btn-primary" id="btnSaveFolderLock">Simpan Pengaturan</button>
+    </div>
+  </form>
 </div>
 
 <!-- ==================== MODAL LOGIN ADMIN ==================== -->
@@ -619,7 +714,7 @@ td a{color:var(--gold-hi)}
       <button type="button" class="btn btn-sm" data-close="driveRootModal">Tutup</button>
     </div>
     <p style="margin:0;font-size:.86rem;color:var(--ink2)">
-      Tempel <strong>Link Folder Google Drive</strong> (atau ID foldernya). Semua subfolder dan file di dalam folder ini akan tampil otomatis (<em>live mirror</em>) di menu <strong>Dokumen</strong>.
+      Tempel <strong>Link Folder Google Drive</strong> (atau ID foldernya). Semua subfolder dan file di dalam folder ini akan tampil otomatis di menu <strong>Dokumen</strong>.
     </p>
     <div id="driveRootMsg" class="msg"></div>
     <div class="field">
@@ -878,10 +973,10 @@ function frame(ts){
 requestAnimationFrame(frame);
 </script>
 
-<!-- ==================== SCRIPT 2: APPS SCRIPT + FACE SCAN + WORKSPACES + DRIVE MIRROR ==================== -->
+<!-- ==================== SCRIPT 2: APPS SCRIPT + FACE SCAN + WORKSPACES + DRIVE LOCK ==================== -->
 <script>
 (() => {
-  const GAS_URL = 'https://script.google.com/macros/s/AKfycby2aYAJvNdNJi_L4M1d_BY-vUZqywaFyzN3Gof2PDLsvrVFtdhawlXKf1EF0ZZ6BPla/exec';
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbzp7cqZTjH9TPNL7TK33Jl1FLA5tjZZcG4fNjQQ-UWiXUqHcYb_L-KcgtEUoMKtvqM2/exec';
   const EMBEDDED_LOGO = { favicon: '', emb: '', wm: '', tag: '' };
   const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
   const MATCH_THRESHOLD = 0.48;
@@ -910,11 +1005,13 @@ requestAnimationFrame(frame);
   let adminPassActive = '';
   let extractedLogo = null;
 
-  // State Workspace & Drive Mirror
+  // State Workspace & Drive Mirror + Kunci Folder
   let activeWs = null;
   let drivePath = []; // [{ id, name }]
-  let driveData = { folders: [], files: [] };
+  let driveData = { folder: null, currentLock: null, folders: [], files: [] };
   let driveViewMode = 'grid';
+  let unlockedFolders = {}; // { [folderId]: password } khusus sesi ini
+  let pendingUnlock = null; // { lockedFolderId, lockedFolderName, targetFolderId, resetRoot }
 
   async function hashPass(str) {
     if (window.crypto && crypto.subtle) {
@@ -943,10 +1040,11 @@ requestAnimationFrame(frame);
     const text = await res.text();
     let j;
     try { j = JSON.parse(text); }
-    catch { throw new Error('Koneksi server bermasalah. Pastikan Apps Script sudah di-deploy ulang dengan akses "Anyone".'); }
+    catch { throw new Error('Koneksi server bermasalah. Pastikan Apps Script sudah di-deploy ke Versi baru dengan akses "Anyone".'); }
     if (!j.ok) {
       const e = new Error(j.error || 'Permintaan ke server gagal.');
       e.code = j.code || '';
+      e.data = j;
       throw e;
     }
     return j;
@@ -1432,7 +1530,8 @@ requestAnimationFrame(frame);
 
   $('#btnLogout').addEventListener('click', () => {
     setAdminMode('');
-    currentUser = null; detectedUser = null; pendingSignup = null; drivePath = [];
+    currentUser = null; detectedUser = null; pendingSignup = null;
+    drivePath = []; unlockedFolders = {};
     sessionStorage.removeItem('b7_active_uid');
     $('#appShell').classList.add('hidden');
     $('#authOverlay').classList.remove('hidden');
@@ -1519,7 +1618,6 @@ requestAnimationFrame(frame);
   }
 
   function recalcAll() {
-    // 1. IMT & BSA
     const bb = parseFloat($('#kBb').value) || 0, tb = parseFloat($('#kTb').value) || 0, jk = $('#kJkBmi').value;
     const m = tb / 100, bmi = m > 0 ? bb / (m * m) : 0;
     const bmiCat = bmi < 18.5 ? 'Underweight' : bmi < 23 ? 'Normal (Asia)' : bmi < 25 ? 'Overweight' : bmi < 30 ? 'Obesitas I' : 'Obesitas II';
@@ -1528,7 +1626,6 @@ requestAnimationFrame(frame);
     const ibw = (jk === 'L' ? 50 : 45.5) + 2.3 * inchOver60;
     $('#resBmi').innerHTML = box('IMT (BMI)', bmi ? bmi.toFixed(1) + ' kg/m²' : '—', bmi ? bmiCat : '') + box('BSA (Mosteller)', bsa ? bsa.toFixed(2) + ' m²' : '—', 'Luas permukaan tubuh') + box('Berat Badan Ideal', tb ? ibw.toFixed(1) + ' kg' : '—', 'Rumus Devine');
 
-    // 2. MAP & Infus
     const sbp = parseFloat($('#kSbp').value) || 0, dbp = parseFloat($('#kDbp').value) || 0;
     const map = (sbp + 2 * dbp) / 3, pp = sbp - dbp;
     const mapNote = map < 65 ? 'Perfusi rendah (<65)' : map <= 100 ? 'Rentang normal' : 'Tinggi (>100)';
@@ -1536,7 +1633,6 @@ requestAnimationFrame(frame);
     const mlJam = jam > 0 ? vol / jam : 0, tpm = jam > 0 ? (vol * drp) / (jam * 60) : 0;
     $('#resMap').innerHTML = box('MAP', map ? map.toFixed(1) + ' mmHg' : '—', mapNote) + box('Tekanan Nadi', pp ? pp.toFixed(0) + ' mmHg' : '—', 'Sistolik − Diastolik') + box('Laju Infus', tpm ? Math.round(tpm) + ' tpm' : '—', mlJam ? `${mlJam.toFixed(1)} mL/jam` : '');
 
-    // 3. eGFR CKD-EPI 2021
     const age = parseFloat($('#kAge').value) || 0, sex = $('#kSexEgfr').value, scr = parseFloat($('#kScr').value) || 0;
     let egfr = 0;
     if (age > 0 && scr > 0) {
@@ -1546,14 +1642,12 @@ requestAnimationFrame(frame);
     const stg = egfr >= 90 ? 'G1 (Normal/Tinggi)' : egfr >= 60 ? 'G2 (Penurunan ringan)' : egfr >= 45 ? 'G3a (Ringan-sedang)' : egfr >= 30 ? 'G3b (Sedang-berat)' : egfr >= 15 ? 'G4 (Berat)' : 'G5 (Gagal ginjal)';
     $('#resEgfr').innerHTML = box('eGFR (CKD-EPI 2021)', egfr ? egfr.toFixed(1) : '—', 'mL/min/1.73m²') + box('Kategori KDIGO', egfr ? stg : '—');
 
-    // 4. Cairan & Koreksi Natrium
     const w = parseFloat($('#kBbF').value) || 0;
     const maintDay = w <= 10 ? w * 100 : w <= 20 ? 1000 + (w - 10) * 50 : 1500 + (w - 20) * 20;
     const na = parseFloat($('#kNa').value) || 0, glu = parseFloat($('#kGlu').value) || 0;
     const naCorr = na + 0.016 * Math.max(0, glu - 100);
     $('#resFluid').innerHTML = box('Maintenance / 24 jam', w ? Math.round(maintDay) + ' mL' : '—', 'Holliday-Segar') + box('Kecepatan Maintenance', w ? (maintDay / 24).toFixed(1) + ' mL/jam' : '—') + box('Natrium Terkoreksi', na ? naCorr.toFixed(1) + ' mEq/L' : '—', 'Katz (+1.6 tiap +100 mg/dL)');
 
-    // 5. Hiperbarik & Selam
     const depth = Math.max(0, parseFloat($('#kDepth').value) || 0);
     const fo2 = clamp((parseFloat($('#kFo2').value) || 21) / 100, 0.1, 1);
     const maxPpo2 = parseFloat($('#kPpo2Max').value) || 1.4;
@@ -1572,7 +1666,7 @@ requestAnimationFrame(frame);
   $('#wsKalkulator').addEventListener('input', recalcAll);
   $('#wsKalkulator').addEventListener('change', recalcAll);
 
-  // ===== WORKSPACE 3: DOKUMEN (GOOGLE DRIVE LIVE MIRROR) =====
+  // ===== WORKSPACE 3: DOKUMEN (GOOGLE DRIVE LIVE MIRROR + PASSWORD FOLDER) =====
   function fmtBytes(b) {
     const n = Number(b || 0);
     if (!n) return 'Google File';
@@ -1594,11 +1688,116 @@ requestAnimationFrame(frame);
     return { cls: '', lbl: 'FILE' };
   }
 
-  async function loadDriveFolder(folderId = '', resetRoot = false) {
-    $('#driveContent').innerHTML = '<div class="empty-box">Memuat isi folder langsung dari Google Drive…</div>';
+  function openFolderPassPrompt(lockedFolderId, lockedFolderName, targetFolderId, resetRoot, errMsg = '') {
+    pendingUnlock = { lockedFolderId, lockedFolderName, targetFolderId, resetRoot };
+    $('#fpFolderName').textContent = lockedFolderName || 'Folder ini';
+    $('#fpInput').value = '';
+    $('#fpInput').type = 'password';
+    $('#btnToggleFp').textContent = 'Lihat';
+    showMsg('fpMsg', errMsg, errMsg ? 'err' : 'info');
+    $('#folderPassModal').classList.remove('hidden');
+    setTimeout(() => $('#fpInput').focus(), 60);
+  }
+
+  $('#btnToggleFp').addEventListener('click', () => {
+    const inp = $('#fpInput');
+    const isPass = inp.type === 'password';
+    inp.type = isPass ? 'text' : 'password';
+    $('#btnToggleFp').textContent = isPass ? 'Sembunyi' : 'Lihat';
+  });
+
+  $('#folderPassForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!pendingUnlock) return;
+    const pass = $('#fpInput').value;
+    if (!pass) return;
+    const btn = $('#btnUnlockFolder');
+    btn.disabled = true; btn.textContent = 'Memeriksa…';
+    const { lockedFolderId, targetFolderId, resetRoot } = pendingUnlock;
+    unlockedFolders[lockedFolderId] = pass;
+    const ok = await loadDriveFolder(targetFolderId, resetRoot, true);
+    btn.disabled = false; btn.textContent = 'Buka Folder';
+    if (ok) {
+      $('#folderPassModal').classList.add('hidden');
+      pendingUnlock = null;
+    }
+  });
+
+  function openAdminFolderLockModal(folderId, folderName, enabled, currentPass = '') {
+    showMsg('aflMsg', '');
+    $('#aflFolderId').value = folderId;
+    $('#aflFolderName').textContent = folderName || folderId;
+    $('#aflEnabled').checked = Boolean(enabled);
+    $('#aflPass').value = currentPass || '';
+    $('#aflPass').type = 'password';
+    $('#btnToggleAflPass').textContent = 'Lihat';
+    $('#adminFolderLockModal').classList.remove('hidden');
+    setTimeout(() => $('#aflPass').focus(), 60);
+  }
+
+  $('#btnToggleAflPass').addEventListener('click', () => {
+    const inp = $('#aflPass');
+    const isPass = inp.type === 'password';
+    inp.type = isPass ? 'text' : 'password';
+    $('#btnToggleAflPass').textContent = isPass ? 'Sembunyi' : 'Lihat';
+  });
+
+  $('#btnLockCurrentFolder').addEventListener('click', () => {
+    if (!driveData.folder) return;
+    const lk = driveData.currentLock || {};
+    openAdminFolderLockModal(driveData.folder.id, driveData.folder.name, lk.enabled, lk.password || '');
+  });
+
+  $('#adminFolderLockForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const folderId = $('#aflFolderId').value;
+    const folderName = $('#aflFolderName').textContent;
+    const enabled = $('#aflEnabled').checked;
+    const password = $('#aflPass').value;
+
+    if (enabled && !password.trim()) {
+      return showMsg('aflMsg', 'Masukkan password terlebih dahulu untuk mengaktifkan kunci folder.', 'err');
+    }
+
+    const btn = $('#btnSaveFolderLock');
+    btn.disabled = true; btn.textContent = 'Menyimpan…';
     try {
-      const res = await apiGet('listDrive', folderId ? { folderId } : {});
-      driveData = { folders: res.folders || [], files: res.files || [] };
+      await apiPost({
+        action: 'setFolderLock',
+        adminPass: adminPassActive,
+        folderId,
+        folderName,
+        enabled,
+        password
+      });
+      delete unlockedFolders[folderId];
+      $('#adminFolderLockModal').classList.add('hidden');
+      const curId = drivePath.length ? drivePath[drivePath.length - 1].id : '';
+      loadDriveFolder(curId, !curId);
+    } catch (err) {
+      showMsg('aflMsg', err.message, 'err');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Simpan Pengaturan';
+    }
+  });
+
+  async function loadDriveFolder(folderId = '', resetRoot = false, fromModal = false) {
+    if (!fromModal) {
+      $('#driveContent').innerHTML = '<div class="empty-box">Memuat isi folder langsung dari Google Drive…</div>';
+    }
+    try {
+      const res = await apiPost({
+        action: 'listDrive',
+        folderId: folderId || '',
+        unlocked: unlockedFolders,
+        adminPass: adminPassActive || ''
+      });
+      driveData = {
+        folder: res.folder,
+        currentLock: res.currentLock || { enabled: false },
+        folders: res.folders || [],
+        files: res.files || []
+      };
       if (resetRoot || !drivePath.length) {
         drivePath = [{ id: res.folder.id, name: res.folder.name }];
       } else {
@@ -1606,16 +1805,39 @@ requestAnimationFrame(frame);
         if (idx >= 0) drivePath = drivePath.slice(0, idx + 1);
         else drivePath.push({ id: res.folder.id, name: res.folder.name });
       }
+      updateCurrentFolderLockBtn();
       renderDriveBreadcrumbs();
       renderDriveItems();
+      return true;
     } catch (err) {
+      if (err.code === 'FOLDER_LOCKED' && err.data) {
+        const d = err.data;
+        if (d.wrongPassword) delete unlockedFolders[d.lockedFolderId];
+        if (!fromModal && !drivePath.length) {
+          $('#driveContent').innerHTML = `<div class="empty-box" style="color:var(--warn)">🔒 ${esc(err.message)}<div style="margin-top:12px"><button type="button" class="btn btn-primary btn-sm" id="btnRetryUnlockRoot">Masukkan Password</button></div></div>`;
+          $('#btnRetryUnlockRoot')?.addEventListener('click', () => openFolderPassPrompt(d.lockedFolderId, d.lockedFolderName, d.targetFolderId, resetRoot));
+        } else if (!fromModal) {
+          renderDriveItems();
+        }
+        openFolderPassPrompt(d.lockedFolderId, d.lockedFolderName, d.targetFolderId, resetRoot, d.wrongPassword ? err.message : '');
+        return false;
+      }
+
       renderDriveBreadcrumbs();
       const extraBtn = (err.code === 'NO_ROOT' && adminPassActive)
         ? `<div style="margin-top:12px"><button type="button" class="btn btn-primary btn-sm" id="btnInlineSetDrive">Atur Folder Google Drive Sekarang</button></div>`
         : '';
       $('#driveContent').innerHTML = `<div class="empty-box" style="color:var(--warn)">${esc(err.message)}${extraBtn}</div>`;
       $('#btnInlineSetDrive')?.addEventListener('click', openDriveRootModal);
+      return false;
     }
+  }
+
+  function updateCurrentFolderLockBtn() {
+    const btn = $('#btnLockCurrentFolder');
+    if (!driveData.folder) return;
+    const isLocked = Boolean(driveData.currentLock && driveData.currentLock.enabled);
+    btn.textContent = isLocked ? '🔒 Folder Ini Terkunci' : '🔓 Kunci Folder Ini';
   }
 
   function renderDriveBreadcrumbs() {
@@ -1650,15 +1872,26 @@ requestAnimationFrame(frame);
 
     if (folders.length) {
       html += `<div class="drive-sec-title">Folder (${folders.length})</div><div class="${clsWrap}">` +
-        folders.map(f => `
-          <button type="button" class="d-item" data-open-folder="${esc(f.id)}">
-            <div class="d-icon folder">📁</div>
-            <div class="d-meta">
-              <div class="d-name" title="${esc(f.name)}">${esc(f.name)}</div>
-              <div class="d-sub">Diubah ${fmtDate(f.updated)}</div>
-            </div>
-            ${driveViewMode === 'list' ? `<div class="d-right"><span>Folder</span><span>${fmtDate(f.updated)}</span></div>` : ''}
-          </button>`).join('') + `</div>`;
+        folders.map(f => {
+          const isUnlocked = Boolean(unlockedFolders[f.id]);
+          const badge = f.locked
+            ? `<span class="lock-dot ${isUnlocked ? 'open' : ''}" title="${isUnlocked ? 'Terbuka di sesi ini' : 'Dilindungi password'}">${isUnlocked ? '🔓' : '🔒'}</span>`
+            : '';
+          const subText = f.locked
+            ? (isUnlocked ? 'Terbuka di sesi ini' : 'Terkunci • Butuh password')
+            : `Diubah ${fmtDate(f.updated)}`;
+          const subCls = f.locked ? (isUnlocked ? 'open-txt' : 'locked-txt') : '';
+          return `
+            <div class="d-item ${f.locked ? 'is-locked' : ''}" role="button" tabindex="0" data-open-folder="${esc(f.id)}">
+              <div class="d-icon folder">📁${badge}</div>
+              <div class="d-meta">
+                <div class="d-name" title="${esc(f.name)}">${esc(f.name)}</div>
+                <div class="d-sub ${subCls}">${subText}</div>
+              </div>
+              ${driveViewMode === 'list' ? `<div class="d-right"><span>${f.locked ? 'Terkunci' : 'Folder'}</span><span>${fmtDate(f.updated)}</span></div>` : ''}
+              <button type="button" class="btn btn-xs d-lock-btn admin-only" data-lock-folder="${esc(f.id)}" title="Atur password folder">${f.locked ? '🔒 Ubah' : '🔓 Kunci'}</button>
+            </div>`;
+        }).join('') + `</div>`;
     }
 
     if (files.length) {
@@ -1666,33 +1899,61 @@ requestAnimationFrame(frame);
         files.map(f => {
           const ic = fileIconInfo(f.mime, f.name);
           return `
-            <button type="button" class="d-item" data-open-file="${esc(f.id)}">
+            <div class="d-item" role="button" tabindex="0" data-open-file="${esc(f.id)}">
               <div class="d-icon ${ic.cls}" style="font-size:.76rem">${ic.lbl}</div>
               <div class="d-meta">
                 <div class="d-name" title="${esc(f.name)}">${esc(f.name)}</div>
                 <div class="d-sub">${fmtBytes(f.size)} • ${fmtDate(f.updated)}</div>
               </div>
               ${driveViewMode === 'list' ? `<div class="d-right"><span>${fmtBytes(f.size)}</span><span>${fmtDate(f.updated)}</span></div>` : ''}
-            </button>`;
+            </div>`;
         }).join('') + `</div>`;
     }
 
     $('#driveContent').innerHTML = html;
 
-    $('#driveContent').querySelectorAll('[data-open-folder]').forEach(b => b.addEventListener('click', () => {
+    const triggerFolder = (fid) => {
+      const f = driveData.folders.find(x => x.id === fid);
+      if (!f) return;
       $('#driveSearch').value = '';
-      loadDriveFolder(b.dataset.openFolder);
-    }));
+      if (!adminPassActive && f.locked && !unlockedFolders[f.id]) {
+        return openFolderPassPrompt(f.id, f.name, f.id, false);
+      }
+      loadDriveFolder(f.id);
+    };
 
-    $('#driveContent').querySelectorAll('[data-open-file]').forEach(b => b.addEventListener('click', () => {
-      const f = driveData.files.find(x => x.id === b.dataset.openFile);
+    $('#driveContent').querySelectorAll('[data-open-folder]').forEach(el => {
+      el.addEventListener('click', () => triggerFolder(el.dataset.openFolder));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerFolder(el.dataset.openFolder); }
+      });
+    });
+
+    $('#driveContent').querySelectorAll('[data-lock-folder]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const f = driveData.folders.find(x => x.id === btn.dataset.lockFolder);
+        if (!f) return;
+        openAdminFolderLockModal(f.id, f.name, f.locked, f.lockPassword || '');
+      });
+    });
+
+    const triggerFile = (fid) => {
+      const f = driveData.files.find(x => x.id === fid);
       if (!f) return;
       $('#previewTitle').textContent = f.name;
       $('#previewFrame').src = f.previewUrl;
       $('#previewDownload').href = f.downloadUrl;
       $('#previewOpenDrive').href = f.url;
       $('#previewModal').classList.remove('hidden');
-    }));
+    };
+
+    $('#driveContent').querySelectorAll('[data-open-file]').forEach(el => {
+      el.addEventListener('click', () => triggerFile(el.dataset.openFile));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerFile(el.dataset.openFile); }
+      });
+    });
   }
 
   $('#btnClosePreview').addEventListener('click', () => {
@@ -1718,6 +1979,10 @@ requestAnimationFrame(frame);
     document.body.classList.toggle('admin-on', on);
     $('#btnAdminToggle').textContent = on ? 'Panel Admin' : 'Mode Admin';
     renderGenCards();
+    if (activeWs === 'dokumen') {
+      const curId = drivePath.length ? drivePath[drivePath.length - 1].id : '';
+      loadDriveFolder(curId, !curId);
+    }
   }
 
   $('#btnAdminToggle').addEventListener('click', () => {
