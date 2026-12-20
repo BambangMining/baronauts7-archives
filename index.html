@@ -13,7 +13,7 @@
 <style>
 :root{
   --ink:#f4eddc;--ink2:#d8d0bc;--gold:#d6b974;--gold-hi:#ecd292;
-  --glass:rgba(20,58,58,.64);--glass-card:rgba(20,58,58,.76);--glass-dark:rgba(8,24,32,.88);
+  --glass:rgba(20,58,58,.64);--glass-card:rgba(20,58,58,.78);--glass-dark:rgba(8,24,32,.9);
   --line:rgba(214,185,116,.34);--sun:#d6b974;--ok:#7fd6a5;--err:#f28b82;--warn:#f5c26b;
   color-scheme:dark;box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
@@ -24,12 +24,12 @@ body{margin:0;background:#06121f;color:var(--ink);font:400 16px/1.55 Figtree,sys
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 .hidden{display:none!important}
 
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px 16px;border-radius:10px;border:1px solid var(--line);
-  background:rgba(214,185,116,.14);color:var(--ink);font-weight:600;font-size:.92rem;
-  cursor:pointer;transition:background .16s,transform .12s,border-color .16s
+  padding:10px 15px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(214,185,116,.14);color:var(--ink);font-weight:600;font-size:.9rem;
+  cursor:pointer;text-decoration:none;transition:background .16s,transform .12s,border-color .16s
 }
 .btn:hover:not(:disabled){background:rgba(214,185,116,.25);border-color:var(--gold)}
 .btn:active:not(:disabled){transform:scale(.98)}
@@ -43,12 +43,13 @@ button,input,select{font:inherit;color:inherit}
 
 .field{display:grid;gap:5px}
 .field label{font-size:.82rem;font-weight:600;color:var(--ink2);letter-spacing:.02em}
-.field input,.field select{
+.field input,.field select,.field textarea{
   width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-  background:rgba(6,20,26,.68);color:var(--ink);font-size:.94rem;outline:none;
+  background:rgba(6,20,26,.7);color:var(--ink);font-size:.94rem;outline:none;
   transition:border-color .16s,box-shadow .16s
 }
-.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,185,116,.18)}
+.field textarea{resize:vertical;min-height:80px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,185,116,.18)}
 
 /* ===== AUTH SCREEN ===== */
 #authOverlay{position:relative;z-index:10;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
@@ -63,18 +64,18 @@ button,input,select{font:inherit;color:inherit}
 .auth-head .emb{height:64px}
 .auth-head .wm{height:22px}
 .auth-sub{margin:0;font-size:.86rem;color:var(--ink2)}
-
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .panel-head h2{margin:0;font:400 1.15rem "Young Serif",Georgia,serif;color:var(--gold)}
-
 .choice-actions{display:grid;gap:10px;margin-top:4px}
+
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(6,20,26,.6);padding:4px;border-radius:12px;border:1px solid var(--line)}
-.tab-btn{padding:9px 12px;border:none;border-radius:9px;background:transparent;color:var(--ink2);font-weight:600;font-size:.9rem;cursor:pointer;transition:.16s}
+.tab-btn{padding:9px 12px;border:none;border-radius:9px;background:transparent;color:var(--ink2);font-weight:600;font-size:.88rem;cursor:pointer;transition:.16s}
 .tab-btn.active{background:rgba(214,185,116,.22);color:var(--gold-hi)}
 
 .form-grid{display:grid;gap:12px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:480px){.grid-2{grid-template-columns:1fr}}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:600px){.grid-2,.grid-3{grid-template-columns:1fr}}
 
 .cam-box{
   position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;
@@ -106,7 +107,8 @@ button,input,select{font:inherit;color:inherit}
 .msg.info{background:rgba(214,185,116,.14);border:1px solid var(--line);color:var(--gold-hi)}
 
 /* ===== DASHBOARD ===== */
-.hero{position:relative;z-index:1;min-height:76vh;padding:24px clamp(16px,5vw,56px) 20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.hero{position:relative;z-index:1;min-height:66vh;padding:24px clamp(16px,5vw,56px) 16px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:min-height .25s}
+body.ws-open .hero{min-height:auto;padding-bottom:10px}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px}
 .hero-left{display:grid;gap:14px;justify-items:start}
 
@@ -139,7 +141,7 @@ h1 span{padding-bottom:.06em}
 .r2{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.92rem}
 .sub{margin:0;font-size:.85rem;color:var(--ink2)}
 
-#adminBar{display:none;position:relative;z-index:2;max-width:1100px;margin:0 auto 6px;padding:0 clamp(16px,5vw,56px)}
+#adminBar{display:none;position:relative;z-index:2;max-width:1120px;margin:0 auto 10px;padding:0 clamp(16px,5vw,56px)}
 body.admin-on #adminBar{display:block}
 .admin-bar-inner{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
@@ -149,25 +151,123 @@ body.admin-on #adminBar{display:block}
 .admin-bar-inner strong{color:var(--gold-hi);font-size:.92rem}
 .admin-actions{display:flex;flex-wrap:wrap;gap:8px}
 
-.hub{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:1100px;margin:0 auto;padding:12px clamp(16px,5vw,56px) 72px}
-.card{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--glass-card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:16px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .18s,background .18s}
-.card:hover{transform:translateY(-3px);background:rgba(24,70,70,.88)}
-.card h2{font:400 1.2rem "Young Serif",Georgia,serif;margin:0 0 4px}
-.card p{margin:0 0 10px;color:var(--ink2);font-size:.92rem}
+/* ===== 3 MENU UTAMA ===== */
+.hub{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1120px;margin:0 auto;padding:12px clamp(16px,5vw,56px) 72px}
+.card{
+  position:relative;display:block;text-align:left;width:100%;text-decoration:none;color:var(--ink);
+  background:var(--glass-card);border:1px solid var(--line);border-left:4px solid var(--c);
+  border-radius:14px;padding:18px 20px;cursor:pointer;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .18s,background .18s,border-color .18s
+}
+.card:hover{transform:translateY(-3px);background:rgba(24,70,70,.9);border-color:var(--c)}
+.card h2{font:400 1.28rem "Young Serif",Georgia,serif;margin:0 0 6px}
+.card p{margin:0 0 12px;color:var(--ink2);font-size:.92rem;line-height:1.45}
 .card .cta{font-weight:600;font-size:.88rem;color:var(--c)}
 .card-admin-tools{display:none;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
 body.admin-on .card-admin-tools{display:flex}
+
+/* ===== WORKSPACE PANEL (GENERATOR, KALKULATOR, DOKUMEN) ===== */
+.ws-wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:8px clamp(16px,5vw,56px) 72px}
+.ws-shell{
+  background:var(--glass-dark);border:1px solid var(--line);border-radius:18px;
+  padding:20px;backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);
+  box-shadow:0 22px 60px rgba(0,0,0,.45);display:grid;gap:16px
+}
+.ws-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ws-pills{display:flex;flex-wrap:wrap;gap:6px}
+.ws-pill{
+  padding:8px 14px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(6,20,26,.55);color:var(--ink2);font-weight:600;font-size:.88rem;cursor:pointer;transition:.15s
+}
+.ws-pill:hover{border-color:var(--gold);color:var(--ink)}
+.ws-pill.active{background:rgba(214,185,116,.24);border-color:var(--gold);color:var(--gold-hi)}
+
+/* ===== DRIVE MIRROR EXPLORER ===== */
+.drive-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:.88rem;color:var(--ink2)}
+.crumb{background:none;border:none;padding:4px 8px;border-radius:7px;cursor:pointer;color:var(--ink2);font-weight:600}
+.crumb:hover{background:rgba(214,185,116,.16);color:var(--ink)}
+.crumb.current{color:var(--gold-hi);cursor:default;background:rgba(214,185,116,.12)}
+.drive-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.drive-search{
+  padding:7px 11px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(6,20,26,.7);color:var(--ink);font-size:.86rem;min-width:190px;outline:none
+}
+.drive-search:focus{border-color:var(--gold)}
+.drive-select{
+  padding:7px 10px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(6,20,26,.75);color:var(--ink);font-size:.84rem;outline:none
+}
+.drive-sec-title{margin:4px 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700}
+
+.drive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px}
+.d-item{
+  display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;
+  background:rgba(16,46,52,.72);border:1px solid rgba(214,185,116,.22);
+  color:var(--ink);text-align:left;cursor:pointer;transition:.15s;min-width:0
+}
+.d-item:hover{background:rgba(26,72,76,.88);border-color:var(--gold);transform:translateY(-2px)}
+.d-icon{
+  width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+  display:grid;place-items:center;font-size:1.15rem;font-weight:700;
+  background:rgba(214,185,116,.14);color:var(--gold-hi)
+}
+.d-icon.folder{background:rgba(214,185,116,.22);color:#f0cf7b}
+.d-icon.pdf{background:rgba(242,139,130,.18);color:#ff9e96}
+.d-icon.doc{background:rgba(130,177,255,.18);color:#9cc2ff}
+.d-icon.sheet{background:rgba(127,214,165,.18);color:#8be2b1}
+.d-icon.slide{background:rgba(245,194,107,.2);color:#ffd27d}
+.d-icon.img{background:rgba(206,147,216,.18);color:#e1aef0}
+.d-meta{min-width:0;flex:1}
+.d-name{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-sub{font-size:.75rem;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.drive-list{display:grid;gap:6px}
+.drive-list .d-item{padding:9px 14px;border-radius:10px}
+.drive-list .d-item:hover{transform:none}
+.drive-list .d-right{display:flex;gap:14px;font-size:.78rem;color:var(--ink2);flex:0 0 auto}
+@media (max-width:600px){.drive-list .d-right{display:none}}
+
+.empty-box{
+  text-align:center;padding:34px 18px;border-radius:12px;
+  border:1px dashed var(--line);color:var(--ink2);font-size:.92rem
+}
+
+/* ===== KALKULATOR & GENERATOR ===== */
+.sub-pills{display:flex;flex-wrap:wrap;gap:6px}
+.calc-card{
+  background:rgba(6,20,26,.55);border:1px solid var(--line);border-radius:14px;
+  padding:16px;display:grid;gap:14px
+}
+.calc-card h3{margin:0;font:400 1.12rem "Young Serif",Georgia,serif;color:var(--gold-hi)}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.res-box{
+  padding:12px 14px;border-radius:11px;background:rgba(20,58,58,.65);
+  border:1px solid rgba(214,185,116,.3);display:grid;gap:3px
+}
+.res-box small{font-size:.76rem;color:var(--ink2)}
+.res-box strong{font-size:1.25rem;color:var(--gold-hi)}
+.res-box span{font-size:.8rem;color:var(--ok)}
+.gen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.note-out{
+  width:100%;min-height:175px;padding:12px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(4,14,20,.85);color:var(--ink);font:400 .88rem/1.5 ui-monospace,Consolas,monospace
+}
+
 a:focus-visible,button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 
-.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(3,10,16,.78);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
+/* ===== MODALS ===== */
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(3,10,16,.8);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
 .modal{
-  width:min(100%,520px);max-height:90vh;overflow:auto;
+  width:min(100%,520px);max-height:92vh;overflow:auto;
   background:#0a2229;border:1px solid var(--line);border-radius:16px;
   padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:grid;gap:14px
 }
-.modal.wide{width:min(100%,880px)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.modal-head h3{margin:0;font:400 1.25rem "Young Serif",Georgia,serif;color:var(--gold)}
+.modal.wide{width:min(100%,920px)}
+.modal.preview-modal{width:min(100%,1020px);height:min(90vh,780px);grid-template-rows:auto 1fr}
+.preview-frame{width:100%;height:100%;border:1px solid var(--line);border-radius:10px;background:#041016}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.modal-head h3{margin:0;font:400 1.2rem "Young Serif",Georgia,serif;color:var(--gold)}
 .modal-foot{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
@@ -176,7 +276,7 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(214,185,116,
 th{background:rgba(214,185,116,.12);color:var(--gold-hi);font-weight:600}
 td a{color:var(--gold-hi)}
 
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.card,.d-item{transition:none}.card:hover,.d-item:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -319,20 +419,177 @@ td a{color:var(--gold-hi)}
     </div>
   </header>
 
+  <!-- ADMIN BAR -->
   <section id="adminBar">
     <div class="admin-bar-inner">
       <strong>Mode Admin Aktif — Sinkron langsung ke Google Sheets</strong>
       <div class="admin-actions">
-        <button type="button" class="btn btn-sm btn-primary" id="btnAddCard">+ Tambah Kartu</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnSetDriveRoot">Atur Folder Drive</button>
+        <button type="button" class="btn btn-sm" id="btnAddCard">+ Tambah Generator</button>
         <button type="button" class="btn btn-sm" id="btnEditSite">Edit Judul</button>
-        <button type="button" class="btn btn-sm" id="btnImportLogo">Impor Logo Asli (index.html Lama)</button>
-        <button type="button" class="btn btn-sm" id="btnOpenLogs">Data User &amp; Log Lokasi</button>
-        <button type="button" class="btn btn-sm btn-danger" id="btnExitAdmin">Keluar Mode Admin</button>
+        <button type="button" class="btn btn-sm" id="btnImportLogo">Impor Logo Asli</button>
+        <button type="button" class="btn btn-sm" id="btnOpenLogs">Data User &amp; Log</button>
+        <button type="button" class="btn btn-sm btn-danger" id="btnExitAdmin">Keluar Admin</button>
       </div>
     </div>
   </section>
 
-  <main class="hub" id="hubGrid"></main>
+  <!-- 3 MENU UTAMA -->
+  <main class="hub" id="mainHub">
+    <button type="button" class="card" style="--c:#d6b974" data-open-ws="generator">
+      <h2>Generator</h2>
+      <p>Koleksi alat generator kustom dan pembuat catatan klinis SOAP cepat.</p>
+      <span class="cta">Buka Generator →</span>
+    </button>
+    <button type="button" class="card" style="--c:#9fc9b0" data-open-ws="kalkulator">
+      <h2>Kalkulator Medis</h2>
+      <p>IMT &amp; BSA, MAP &amp; infus, eGFR, cairan, serta kalkulator hiperbarik &amp; selam.</p>
+      <span class="cta">Buka Kalkulator →</span>
+    </button>
+    <button type="button" class="card" style="--c:#8fb8c9" data-open-ws="dokumen">
+      <h2>Dokumen</h2>
+      <p>Mirroring langsung file &amp; folder Google Drive dengan pratinjau di halaman.</p>
+      <span class="cta">Buka Dokumen →</span>
+    </button>
+  </main>
+
+  <!-- WORKSPACE AKTIF -->
+  <section class="ws-wrap hidden" id="wsWrap">
+    <div class="ws-shell">
+      <div class="ws-nav">
+        <div class="ws-pills">
+          <button type="button" class="ws-pill" id="btnCloseWs">← Beranda</button>
+          <button type="button" class="ws-pill" data-ws-tab="generator">Generator</button>
+          <button type="button" class="ws-pill" data-ws-tab="kalkulator">Kalkulator Medis</button>
+          <button type="button" class="ws-pill" data-ws-tab="dokumen">Dokumen</button>
+        </div>
+      </div>
+
+      <!-- ===== 1. WORKSPACE GENERATOR ===== -->
+      <div id="wsGenerator" class="form-grid hidden">
+        <div class="sub-pills">
+          <button type="button" class="ws-pill active" data-gen-tab="tools">Koleksi Generator</button>
+          <button type="button" class="ws-pill" data-gen-tab="soap">Generator SOAP Cepat</button>
+        </div>
+
+        <div id="genToolsPane" class="form-grid">
+          <div class="gen-grid" id="genCardsGrid"></div>
+        </div>
+
+        <div id="genSoapPane" class="calc-card hidden">
+          <h3>Generator Catatan Klinis (SOAP)</h3>
+          <div class="grid-3">
+            <div class="field"><label for="spNama">Inisial / Nama Pasien</label><input id="spNama" placeholder="Tn. A / Ny. B"></div>
+            <div class="field"><label for="spUsia">Usia &amp; JK</label><input id="spUsia" placeholder="38 th / L"></div>
+            <div class="field"><label for="spUnit">Poli / Stase</label><input id="spUnit" placeholder="Hiperbarik / IGD / Poli"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="spS">S — Subjektif (Keluhan &amp; Riwayat)</label><textarea id="spS" placeholder="Keluhan utama, onset, faktor pemberat/peringan..."></textarea></div>
+            <div class="field"><label for="spO">O — Objektif (TTV &amp; Pemeriksaan Fisik)</label><textarea id="spO" placeholder="TD: 120/80, N: 80x/m, RR: 18x/m, S: 36.6°C, SpO2: 99%..."></textarea></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="spA">A — Asesmen / Diagnosis</label><textarea id="spA" placeholder="Diagnosis kerja & diagnosis banding..."></textarea></div>
+            <div class="field"><label for="spP">P — Plan (Terapi, Pemeriksaan, Edukasi)</label><textarea id="spP" placeholder="Rencana terapi, follow-up, edukasi..."></textarea></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="btnGenSoap">Buat Ringkasan</button>
+            <button type="button" class="btn" id="btnCopySoap">Salin Teks</button>
+            <button type="button" class="btn" id="btnDlSoap">Unduh .TXT</button>
+          </div>
+          <textarea id="spOutput" class="note-out" readonly placeholder="Hasil catatan SOAP akan muncul di sini..."></textarea>
+        </div>
+      </div>
+
+      <!-- ===== 2. WORKSPACE KALKULATOR MEDIS ===== -->
+      <div id="wsKalkulator" class="form-grid hidden">
+        <div class="sub-pills" id="calcTabs">
+          <button type="button" class="ws-pill active" data-calc="bmi">IMT &amp; BSA</button>
+          <button type="button" class="ws-pill" data-calc="map">MAP &amp; Infus</button>
+          <button type="button" class="ws-pill" data-calc="egfr">eGFR (CKD-EPI)</button>
+          <button type="button" class="ws-pill" data-calc="fluid">Cairan &amp; Natrium</button>
+          <button type="button" class="ws-pill" data-calc="hbot">Hiperbarik &amp; Selam</button>
+        </div>
+
+        <!-- Kalkulator 1: IMT & BSA -->
+        <div class="calc-card" data-calc-pane="bmi">
+          <h3>IMT (Asia-Pasifik), BSA Mosteller &amp; Berat Badan Ideal</h3>
+          <div class="grid-3">
+            <div class="field"><label for="kBb">Berat Badan (kg)</label><input id="kBb" type="number" step="0.1" value="65"></div>
+            <div class="field"><label for="kTb">Tinggi Badan (cm)</label><input id="kTb" type="number" step="0.1" value="170"></div>
+            <div class="field"><label for="kJkBmi">Jenis Kelamin</label><select id="kJkBmi"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+          </div>
+          <div class="res-grid" id="resBmi"></div>
+        </div>
+
+        <!-- Kalkulator 2: MAP & Infus -->
+        <div class="calc-card hidden" data-calc-pane="map">
+          <h3>Mean Arterial Pressure (MAP) &amp; Tetesan Infus</h3>
+          <div class="grid-2">
+            <div class="field"><label for="kSbp">Tekanan Sistolik (mmHg)</label><input id="kSbp" type="number" value="120"></div>
+            <div class="field"><label for="kDbp">Tekanan Diastolik (mmHg)</label><input id="kDbp" type="number" value="80"></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label for="kVol">Volume Cairan (mL)</label><input id="kVol" type="number" value="500"></div>
+            <div class="field"><label for="kJam">Durasi (jam)</label><input id="kJam" type="number" step="0.5" value="8"></div>
+            <div class="field"><label for="kDrop">Faktor Tetes</label><select id="kDrop"><option value="20">Makro (20 tts/mL)</option><option value="15">Transfusi (15 tts/mL)</option><option value="60">Mikro (60 tts/mL)</option></select></div>
+          </div>
+          <div class="res-grid" id="resMap"></div>
+        </div>
+
+        <!-- Kalkulator 3: eGFR CKD-EPI 2021 -->
+        <div class="calc-card hidden" data-calc-pane="egfr">
+          <h3>eGFR (CKD-EPI 2021 Non-Race)</h3>
+          <div class="grid-3">
+            <div class="field"><label for="kAge">Usia (tahun)</label><input id="kAge" type="number" value="40"></div>
+            <div class="field"><label for="kSexEgfr">Jenis Kelamin</label><select id="kSexEgfr"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+            <div class="field"><label for="kScr">Kreatinin Serum (mg/dL)</label><input id="kScr" type="number" step="0.01" value="1.0"></div>
+          </div>
+          <div class="res-grid" id="resEgfr"></div>
+        </div>
+
+        <!-- Kalkulator 4: Cairan & Koreksi Natrium -->
+        <div class="calc-card hidden" data-calc-pane="fluid">
+          <h3>Cairan Maintenance (Holliday-Segar) &amp; Koreksi Natrium</h3>
+          <div class="grid-3">
+            <div class="field"><label for="kBbF">Berat Badan (kg)</label><input id="kBbF" type="number" step="0.1" value="60"></div>
+            <div class="field"><label for="kNa">Natrium Terukur (mEq/L)</label><input id="kNa" type="number" step="0.1" value="132"></div>
+            <div class="field"><label for="kGlu">Glukosa Darah (mg/dL)</label><input id="kGlu" type="number" value="300"></div>
+          </div>
+          <div class="res-grid" id="resFluid"></div>
+        </div>
+
+        <!-- Kalkulator 5: Hiperbarik & Selam -->
+        <div class="calc-card hidden" data-calc-pane="hbot">
+          <h3>Kedalaman, Tekanan Absolut (ATA), PPO₂, MOD &amp; EAD</h3>
+          <div class="grid-3">
+            <div class="field"><label for="kDepth">Kedalaman (meter air laut / msw)</label><input id="kDepth" type="number" step="0.5" value="18"></div>
+            <div class="field"><label for="kFo2">Fraksi Oksigen — O₂ (%)</label><input id="kFo2" type="number" step="1" min="10" max="100" value="21"></div>
+            <div class="field"><label for="kPpo2Max">Batas PPO₂ MOD (ATA)</label><select id="kPpo2Max"><option value="1.4">1.4 ATA (Kerja / Rekreasi)</option><option value="1.6">1.6 ATA (Dekompresi)</option><option value="2.4">2.4 ATA (Terapi HBOT)</option><option value="2.8">2.8 ATA (Tabel 6 HBOT)</option></select></div>
+          </div>
+          <div class="res-grid" id="resHbot"></div>
+        </div>
+      </div>
+
+      <!-- ===== 3. WORKSPACE DOKUMEN (GOOGLE DRIVE LIVE MIRROR) ===== -->
+      <div id="wsDokumen" class="form-grid hidden">
+        <div class="drive-toolbar">
+          <div class="breadcrumbs" id="driveBreadcrumbs"></div>
+          <div class="drive-controls">
+            <input type="search" id="driveSearch" class="drive-search" placeholder="Cari di folder ini…">
+            <select id="driveSort" class="drive-select">
+              <option value="name-asc">Nama A–Z</option>
+              <option value="name-desc">Nama Z–A</option>
+              <option value="date-desc">Terbaru</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="btnDriveViewMode">Tampilan: Grid</button>
+            <button type="button" class="btn btn-sm" id="btnDriveRefresh">Muat Ulang</button>
+          </div>
+        </div>
+
+        <div id="driveContent"></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- ==================== MODAL LOGIN ADMIN ==================== -->
@@ -354,6 +611,43 @@ td a{color:var(--gold-hi)}
   </form>
 </div>
 
+<!-- ==================== MODAL ATUR FOLDER GOOGLE DRIVE ==================== -->
+<div id="driveRootModal" class="modal-bg hidden">
+  <form class="modal" id="driveRootForm">
+    <div class="modal-head">
+      <h3>Atur Folder Root Google Drive</h3>
+      <button type="button" class="btn btn-sm" data-close="driveRootModal">Tutup</button>
+    </div>
+    <p style="margin:0;font-size:.86rem;color:var(--ink2)">
+      Tempel <strong>Link Folder Google Drive</strong> (atau ID foldernya). Semua subfolder dan file di dalam folder ini akan tampil otomatis (<em>live mirror</em>) di menu <strong>Dokumen</strong>.
+    </p>
+    <div id="driveRootMsg" class="msg"></div>
+    <div class="field">
+      <label for="driveRootInput">Link atau ID Folder Google Drive</label>
+      <input id="driveRootInput" type="text" placeholder="https://drive.google.com/drive/folders/1AbC..." required>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close="driveRootModal">Batal</button>
+      <button type="submit" class="btn btn-primary" id="btnSaveDriveRoot">Simpan &amp; Sinkronkan</button>
+    </div>
+  </form>
+</div>
+
+<!-- ==================== MODAL PRATINJAU FILE GOOGLE DRIVE ==================== -->
+<div id="previewModal" class="modal-bg hidden">
+  <div class="modal preview-modal">
+    <div class="modal-head">
+      <h3 id="previewTitle" style="word-break:break-word">Pratinjau Dokumen</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-sm" id="previewDownload" href="#" target="_blank" rel="noopener">Unduh</a>
+        <a class="btn btn-sm btn-primary" id="previewOpenDrive" href="#" target="_blank" rel="noopener">Buka di Drive</a>
+        <button type="button" class="btn btn-sm btn-danger" id="btnClosePreview">Tutup</button>
+      </div>
+    </div>
+    <iframe id="previewFrame" class="preview-frame" allow="autoplay"></iframe>
+  </div>
+</div>
+
 <!-- ==================== MODAL IMPOR LOGO ASLI ==================== -->
 <div id="logoModal" class="modal-bg hidden">
   <div class="modal">
@@ -362,7 +656,7 @@ td a{color:var(--gold-hi)}
       <button type="button" class="btn btn-sm" data-close="logoModal">Tutup</button>
     </div>
     <p style="margin:0;font-size:.88rem;color:var(--ink2)">
-      Pilih file <strong>index.html</strong> lama Anda yang berisi logo emas ular &amp; speedometer. Sistem akan menyalin logo + favicon asli secara utuh dan menyimpannya ke Google Sheets agar langsung tampil di semua perangkat.
+      Pilih file <strong>index.html</strong> lama Anda yang berisi logo emas ular &amp; speedometer. Sistem akan menyalin logo + favicon asli secara utuh dan menyimpannya ke Google Sheets.
     </p>
     <div id="logoMsg" class="msg"></div>
     <div class="field">
@@ -370,25 +664,25 @@ td a{color:var(--gold-hi)}
       <input id="oldHtmlFile" type="file" accept=".html,.htm,text/html">
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn" id="btnDownloadBakedHtml" disabled>Unduh index.html Final (Logo Tertanam)</button>
+      <button type="button" class="btn" id="btnDownloadBakedHtml" disabled>Unduh index.html Final</button>
       <button type="button" class="btn btn-primary" id="btnSaveLogoSheets" disabled>Simpan ke Google Sheets</button>
     </div>
   </div>
 </div>
 
-<!-- ==================== MODAL TAMBAH / EDIT KARTU ==================== -->
+<!-- ==================== MODAL TAMBAH / EDIT ITEM GENERATOR ==================== -->
 <div id="cardModal" class="modal-bg hidden">
   <form class="modal" id="cardForm">
     <div class="modal-head">
-      <h3 id="cardModalTitle">Edit Kartu</h3>
+      <h3 id="cardModalTitle">Tambah Item Generator</h3>
       <button type="button" class="btn btn-sm" data-close="cardModal">Tutup</button>
     </div>
     <input type="hidden" id="cardId">
-    <div class="field"><label for="cTitle">Judul Kartu</label><input id="cTitle" type="text" required></div>
-    <div class="field"><label for="cDesc">Deskripsi Singkat</label><input id="cDesc" type="text" required></div>
-    <div class="field"><label for="cUrl">Link / URL Folder</label><input id="cUrl" type="url" placeholder="https://drive.google.com/..." required></div>
+    <div class="field"><label for="cTitle">Nama Generator / Alat</label><input id="cTitle" type="text" placeholder="Contoh: CaseReport Studio" required></div>
+    <div class="field"><label for="cDesc">Deskripsi Singkat</label><input id="cDesc" type="text" placeholder="Contoh: Generator laporan kasus terstruktur .docx" required></div>
+    <div class="field"><label for="cUrl">Link / URL Alat</label><input id="cUrl" type="url" placeholder="https://..." required></div>
     <div class="grid-2">
-      <div class="field"><label for="cCta">Teks Tombol</label><input id="cCta" type="text" value="Buka folder" required></div>
+      <div class="field"><label for="cCta">Teks Tombol</label><input id="cCta" type="text" value="Buka alat" required></div>
       <div class="field"><label for="cColor">Warna Garis Aksen</label><input id="cColor" type="color" value="#d6b974" style="height:42px;padding:4px"></div>
     </div>
     <div class="modal-foot">
@@ -584,31 +878,22 @@ function frame(ts){
 requestAnimationFrame(frame);
 </script>
 
-<!-- ==================== SCRIPT 2: APPS SCRIPT + AUTO FACE SCAN + AUTO LOKASI + ADMIN ==================== -->
+<!-- ==================== SCRIPT 2: APPS SCRIPT + FACE SCAN + WORKSPACES + DRIVE MIRROR ==================== -->
 <script>
 (() => {
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzp7cqZTjH9TPNL7TK33Jl1FLA5tjZZcG4fNjQQ-UWiXUqHcYb_L-KcgtEUoMKtvqM2/exec';
-
-  // Slot otomatis terisi saat Anda mengunduh "index.html Final" dari Mode Admin
   const EMBEDDED_LOGO = { favicon: '', emb: '', wm: '', tag: '' };
-
   const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
   const MATCH_THRESHOLD = 0.48;
-
-  const DEFAULT_CARDS = [
-    { id: 'c1', title: 'Laporan kasus', desc: 'Draf, slide, dan referensi lapsus.', url: 'https://drive.google.com/drive/my-drive', cta: 'Buka folder', color: '#d6b974' },
-    { id: 'c2', title: 'Slide ilmiah', desc: 'Jumat ilmiah dan kegiatan ilmiah.', url: 'https://drive.google.com/drive/my-drive', cta: 'Buka folder', color: '#9fc9b0' },
-    { id: 'c3', title: 'Jadwal jaga', desc: 'Jadwal stase dan jaga bulan ini.', url: 'https://drive.google.com/drive/my-drive', cta: 'Buka folder', color: '#e0a77f' },
-    { id: 'c4', title: 'Tesis', desc: 'Proposal, data, dan bab tesis.', url: 'https://drive.google.com/drive/my-drive', cta: 'Buka folder', color: '#8fb8c9' }
-  ];
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
   let usersCache = [];
-  let cardsCache = DEFAULT_CARDS;
+  let cardsCache = [];
   let settingsCache = {
     title: 'Baronauts7 Archives',
     subtitle: 'Archives',
+    drive_root_id: '',
     logo_favicon: EMBEDDED_LOGO.favicon,
     logo_emb: EMBEDDED_LOGO.emb,
     logo_wm: EMBEDDED_LOGO.wm,
@@ -624,6 +909,12 @@ requestAnimationFrame(frame);
   let currentUser = null;
   let adminPassActive = '';
   let extractedLogo = null;
+
+  // State Workspace & Drive Mirror
+  let activeWs = null;
+  let drivePath = []; // [{ id, name }]
+  let driveData = { folders: [], files: [] };
+  let driveViewMode = 'grid';
 
   async function hashPass(str) {
     if (window.crypto && crypto.subtle) {
@@ -652,15 +943,18 @@ requestAnimationFrame(frame);
     const text = await res.text();
     let j;
     try { j = JSON.parse(text); }
-    catch {
-      throw new Error('Koneksi server bermasalah. Pastikan akses Deploy Apps Script disetel ke "Anyone".');
+    catch { throw new Error('Koneksi server bermasalah. Pastikan Apps Script sudah di-deploy ulang dengan akses "Anyone".'); }
+    if (!j.ok) {
+      const e = new Error(j.error || 'Permintaan ke server gagal.');
+      e.code = j.code || '';
+      throw e;
     }
-    if (!j.ok) throw new Error(j.error || 'Permintaan ke server gagal.');
     return j;
   }
 
-  async function apiGet(action) {
-    const res = await fetch(`${GAS_URL}?action=${encodeURIComponent(action)}`, { redirect: 'follow' });
+  async function apiGet(action, params = {}) {
+    const qs = new URLSearchParams({ action, ...params }).toString();
+    const res = await fetch(`${GAS_URL}?${qs}`, { redirect: 'follow' });
     return parseGasJson(res);
   }
 
@@ -710,12 +1004,12 @@ requestAnimationFrame(frame);
   }
   renderBrandLogo();
 
-  // ===== MUAT DATA SHEETS & MODEL WAJAH SECARA SENYAP DI LATAR BELAKANG =====
+  // ===== BOOTSTRAP SENYAP =====
   const bootstrapPromise = (async () => {
     try {
       const data = await apiGet('bootstrap');
       usersCache = data.users || [];
-      cardsCache = (data.cards && data.cards.length) ? data.cards : DEFAULT_CARDS;
+      cardsCache = data.cards || [];
       settingsCache = {
         ...settingsCache,
         ...(data.settings || {}),
@@ -753,7 +1047,7 @@ requestAnimationFrame(frame);
     return true;
   })();
 
-  // ===== DETEKSI LOKASI OTOMATIS (GPS -> CADANGAN IP) =====
+  // ===== DETEKSI LOKASI OTOMATIS =====
   async function captureLocation() {
     const getGeo = () => new Promise((resolve, reject) => {
       if (!navigator.geolocation) return reject(new Error('Geolocation tidak didukung'));
@@ -782,9 +1076,7 @@ requestAnimationFrame(frame);
         const parts = [j.locality, j.city, j.principalSubdivision].filter(Boolean);
         labelLoc = [...new Set(parts)].join(', ') || `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
         if (j.city || j.locality) place = j.city || j.locality;
-      } catch {
-        labelLoc = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
-      }
+      } catch { labelLoc = `${lat.toFixed(5)}, ${lon.toFixed(5)}`; }
     }
     return { lat, lon, acc, source, label: labelLoc, time: new Date().toISOString() };
   }
@@ -811,10 +1103,7 @@ requestAnimationFrame(frame);
       video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
       audio: false
     });
-    if (mySession !== camSessionId) {
-      stream.getTracks().forEach(t => t.stop());
-      return false;
-    }
+    if (mySession !== camSessionId) { stream.getTracks().forEach(t => t.stop()); return false; }
     activeStream = stream;
     videoEl.srcObject = stream;
     await videoEl.play();
@@ -844,7 +1133,7 @@ requestAnimationFrame(frame);
     g.strokeRect(x, y, width, height);
   }
 
-  // ===== NAVIGASI PANEL AUTH =====
+  // ===== NAVIGASI AUTH =====
   function showAuthView(view) {
     stopCamera();
     showMsg('authMsg', '');
@@ -852,7 +1141,6 @@ requestAnimationFrame(frame);
     $('#panelLogin').classList.toggle('hidden', view !== 'login');
     $('#panelSignup').classList.toggle('hidden', view !== 'signup');
     $('#panelSuScan').classList.toggle('hidden', view !== 'suScan');
-
     const subs = {
       choice: 'Silakan masuk atau daftar untuk mengakses arsip.',
       login: 'Arahkan wajah ke kamera untuk mendeteksi akun Anda.',
@@ -872,27 +1160,18 @@ requestAnimationFrame(frame);
     startAutoLoginScan();
   });
 
-  $('#btnGoSignup').addEventListener('click', () => {
-    showAuthView('signup');
-    ensureLocationBackground(); // Deteksi lokasi berjalan otomatis di latar belakang
-  });
-
+  $('#btnGoSignup').addEventListener('click', () => { showAuthView('signup'); ensureLocationBackground(); });
   $('#btnBackFromLogin').addEventListener('click', () => showAuthView('choice'));
   $('#btnBackFromSignup').addEventListener('click', () => showAuthView('choice'));
   $('#btnBackToSuForm').addEventListener('click', () => showAuthView('signup'));
 
-  // ===== ALUR DAFTAR: ISI DATA -> AUTO DETEKSI WAJAH -> SIMPAN OTOMATIS =====
+  // ===== SIGN UP OTOMATIS =====
   $('#signupDataForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const nama = $('#suNama').value.trim();
-    const nim = $('#suNim').value.trim();
-    const angkatan = $('#suAngkatan').value.trim();
-    const prodi = $('#suProdi').value.trim();
+    const nama = $('#suNama').value.trim(), nim = $('#suNim').value.trim();
+    const angkatan = $('#suAngkatan').value.trim(), prodi = $('#suProdi').value.trim();
     const pass = $('#suPass').value;
-
-    if (!nama || !nim || !angkatan || !prodi || !pass) {
-      return showMsg('authMsg', 'Semua kolom pendaftaran wajib diisi.', 'err');
-    }
+    if (!nama || !nim || !angkatan || !prodi || !pass) return showMsg('authMsg', 'Semua kolom wajib diisi.', 'err');
 
     const btn = $('#btnNextToFace');
     btn.disabled = true; btn.textContent = 'Memeriksa data…';
@@ -902,7 +1181,6 @@ requestAnimationFrame(frame);
     if (usersCache.some(u => u.nim.toLowerCase() === nim.toLowerCase())) {
       return showMsg('authMsg', `NIM ${nim} sudah terdaftar. Silakan kembali dan pilih Masuk.`, 'err');
     }
-
     pendingSignup = { nama, nim, angkatan, prodi, pass };
     showAuthView('suScan');
     startAutoSignupScan();
@@ -925,14 +1203,11 @@ requestAnimationFrame(frame);
       ensureLocationBackground();
       await modelsPromise;
       if (mySession !== camSessionId) return;
-
       const v = $('#suVideo');
-      const started = await startCamera(v, mySession);
-      if (!started) return;
+      if (!(await startCamera(v, mySession))) return;
 
       $('#suPlaceholder').classList.add('hidden');
       $('#suCamStatus').textContent = 'Arahkan wajah ke dalam lingkaran…';
-
       const samples = [];
       let busy = false;
 
@@ -944,19 +1219,13 @@ requestAnimationFrame(frame);
             .detectAllFaces(v, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.7 }))
             .withFaceLandmarks()
             .withFaceDescriptors();
-
           if (mySession !== camSessionId) return;
 
-          if (dets.length === 0) {
+          if (dets.length !== 1) {
             samples.length = 0;
             drawFaceOverlay($('#suCanvas'), v, null, false);
             $('#suRing').classList.remove('ok');
-            $('#suCamStatus').textContent = 'Wajah belum terlihat. Posisikan di tengah kamera.';
-          } else if (dets.length > 1) {
-            samples.length = 0;
-            drawFaceOverlay($('#suCanvas'), v, null, false);
-            $('#suRing').classList.remove('ok');
-            $('#suCamStatus').textContent = 'Terdeteksi lebih dari 1 wajah. Pastikan hanya Anda di kamera.';
+            $('#suCamStatus').textContent = dets.length === 0 ? 'Wajah belum terlihat. Posisikan di tengah kamera.' : 'Pastikan hanya 1 wajah di kamera.';
           } else {
             const det = dets[0];
             drawFaceOverlay($('#suCanvas'), v, det, true);
@@ -967,23 +1236,18 @@ requestAnimationFrame(frame);
             if (samples.length >= 3) {
               const avatar = grabAvatar(v);
               stopCamera();
-
               const avg = new Array(128).fill(0);
-              for (const s of samples) {
-                for (let i = 0; i < 128; i++) avg[i] = Number((avg[i] + s[i] / samples.length).toFixed(6));
-              }
+              for (const s of samples) for (let i = 0; i < 128; i++) avg[i] = Number((avg[i] + s[i] / samples.length).toFixed(6));
 
-              // Cek duplikat wajah
               const dupFace = usersCache.find(u => u.descriptor && faceDist(u.descriptor, avg) < 0.42);
               if (dupFace) {
                 $('#suPlaceholder').classList.remove('hidden');
                 $('#suPlaceholder').textContent = 'Wajah sudah terdaftar sebelumnya.';
                 $('#suCamStatus').textContent = 'Pendaftaran dibatalkan';
                 $('#btnRetrySuCam').classList.remove('hidden');
-                return showMsg('authMsg', `Wajah ini sudah terdaftar atas nama ${dupFace.nama} (${dupFace.nim}). Silakan kembali dan pilih Masuk.`, 'err');
+                return showMsg('authMsg', `Wajah sudah terdaftar atas nama ${dupFace.nama} (${dupFace.nim}). Silakan pilih Masuk.`, 'err');
               }
 
-              // Simpan otomatis ke Google Sheets
               $('#suPlaceholder').classList.remove('hidden');
               $('#suPlaceholder').innerHTML = `<img src="${avatar}" style="width:92px;height:92px;border-radius:50%;border:2px solid var(--ok);object-fit:cover;margin-bottom:6px"><br><strong style="color:var(--ok)">Wajah terverifikasi! Menyimpan akun…</strong>`;
               $('#suCamStatus').textContent = 'Menyimpan data & lokasi…';
@@ -993,19 +1257,12 @@ requestAnimationFrame(frame);
                 const passHash = await hashPass(pendingSignup.pass);
                 const res = await apiPost({
                   action: 'signup',
-                  nama: pendingSignup.nama,
-                  nim: pendingSignup.nim,
-                  prodi: pendingSignup.prodi,
-                  angkatan: pendingSignup.angkatan,
-                  passHash,
-                  descriptor: avg,
-                  avatar,
-                  loc
+                  nama: pendingSignup.nama, nim: pendingSignup.nim, prodi: pendingSignup.prodi, angkatan: pendingSignup.angkatan,
+                  passHash, descriptor: avg, avatar, loc
                 });
                 usersCache.push(res.user);
                 $('#signupDataForm').reset();
-                pendingSignup = null;
-                suLocationPromise = null;
+                pendingSignup = null; suLocationPromise = null;
                 enterDashboard(res.user);
               } catch (err) {
                 $('#suCamStatus').textContent = 'Gagal menyimpan pendaftaran';
@@ -1014,9 +1271,7 @@ requestAnimationFrame(frame);
               }
             }
           }
-        } finally {
-          busy = false;
-        }
+        } finally { busy = false; }
       }, 380);
     } catch (e) {
       if (mySession !== camSessionId) return;
@@ -1024,11 +1279,11 @@ requestAnimationFrame(frame);
       $('#suPlaceholder').textContent = 'Kamera tidak dapat diakses.';
       $('#suCamStatus').textContent = 'Izin kamera diperlukan';
       $('#btnRetrySuCam').classList.remove('hidden');
-      showMsg('authMsg', e.message || 'Gagal membuka kamera. Pastikan izin kamera diaktifkan.', 'err');
+      showMsg('authMsg', e.message || 'Gagal membuka kamera.', 'err');
     }
   }
 
-  // ===== ALUR MASUK: AUTO FACE SCAN -> PASSWORD =====
+  // ===== LOGIN OTOMATIS =====
   $('#btnRetryLoginCam').addEventListener('click', startAutoLoginScan);
   $('#btnRescanLogin').addEventListener('click', () => {
     detectedUser = null;
@@ -1059,13 +1314,12 @@ requestAnimationFrame(frame);
       }
 
       const v = $('#loginVideo');
-      const started = await startCamera(v, mySession);
-      if (!started) return;
+      if (!(await startCamera(v, mySession))) return;
 
       $('#loginPlaceholder').classList.add('hidden');
       $('#loginCamStatus').textContent = 'Memindai wajah… Arahkan wajah ke dalam lingkaran';
-
       let busy = false;
+
       scanTimer = setInterval(async () => {
         if (busy || mySession !== camSessionId || !v.videoWidth) return;
         busy = true;
@@ -1074,7 +1328,6 @@ requestAnimationFrame(frame);
             .detectAllFaces(v, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.65 }))
             .withFaceLandmarks()
             .withFaceDescriptors();
-
           if (mySession !== camSessionId) return;
 
           if (dets.length !== 1) {
@@ -1107,9 +1360,7 @@ requestAnimationFrame(frame);
               $('#loginCamStatus').textContent = 'Wajah belum dikenali. Sesuaikan cahaya atau daftar akun baru.';
             }
           }
-        } finally {
-          busy = false;
-        }
+        } finally { busy = false; }
       }, 420);
     } catch (e) {
       if (mySession !== camSessionId) return;
@@ -1117,7 +1368,7 @@ requestAnimationFrame(frame);
       $('#loginPlaceholder').textContent = 'Kamera tidak dapat diakses.';
       $('#loginCamStatus').textContent = 'Izin kamera diperlukan';
       $('#btnRetryLoginCam').classList.remove('hidden');
-      showMsg('authMsg', e.message || 'Gagal membuka kamera. Pastikan izin kamera diaktifkan.', 'err');
+      showMsg('authMsg', e.message || 'Gagal membuka kamera.', 'err');
     }
   }
 
@@ -1133,14 +1384,11 @@ requestAnimationFrame(frame);
       $('#loginPass').value = '';
       suLocationPromise = null;
       enterDashboard(res.user);
-    } catch (err) {
-      showMsg('authMsg', err.message, 'err');
-    } finally {
-      btn.disabled = false; btn.textContent = 'Masuk ke Baronauts7';
-    }
+    } catch (err) { showMsg('authMsg', err.message, 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Masuk ke Baronauts7'; }
   });
 
-  // ===== DASHBOARD & LOGOUT =====
+  // ===== DASHBOARD & NAVIGASI 3 MENU =====
   function enterDashboard(user) {
     currentUser = user;
     sessionStorage.setItem('b7_active_uid', user.id);
@@ -1151,16 +1399,316 @@ requestAnimationFrame(frame);
     $('#topName').textContent = user.nama;
     $('#topMeta').textContent = `${user.nim} • ${user.prodi} '${user.angkatan}`;
     renderBrandLogo();
-    renderCards();
+    renderGenCards();
+    recalcAll();
+    closeWorkspace();
   }
+
+  function openWorkspace(name) {
+    activeWs = name;
+    document.body.classList.add('ws-open');
+    $('#mainHub').classList.add('hidden');
+    $('#wsWrap').classList.remove('hidden');
+    $('#wsGenerator').classList.toggle('hidden', name !== 'generator');
+    $('#wsKalkulator').classList.toggle('hidden', name !== 'kalkulator');
+    $('#wsDokumen').classList.toggle('hidden', name !== 'dokumen');
+    document.querySelectorAll('[data-ws-tab]').forEach(b => b.classList.toggle('active', b.dataset.wsTab === name));
+
+    if (name === 'generator') renderGenCards();
+    if (name === 'kalkulator') recalcAll();
+    if (name === 'dokumen' && !drivePath.length) loadDriveFolder('', true);
+  }
+
+  function closeWorkspace() {
+    activeWs = null;
+    document.body.classList.remove('ws-open');
+    $('#wsWrap').classList.add('hidden');
+    $('#mainHub').classList.remove('hidden');
+  }
+
+  document.querySelectorAll('[data-open-ws]').forEach(b => b.addEventListener('click', () => openWorkspace(b.dataset.openWs)));
+  document.querySelectorAll('[data-ws-tab]').forEach(b => b.addEventListener('click', () => openWorkspace(b.dataset.wsTab)));
+  $('#btnCloseWs').addEventListener('click', closeWorkspace);
 
   $('#btnLogout').addEventListener('click', () => {
     setAdminMode('');
-    currentUser = null; detectedUser = null; pendingSignup = null;
+    currentUser = null; detectedUser = null; pendingSignup = null; drivePath = [];
     sessionStorage.removeItem('b7_active_uid');
     $('#appShell').classList.add('hidden');
     $('#authOverlay').classList.remove('hidden');
     showAuthView('choice');
+  });
+
+  // ===== WORKSPACE 1: GENERATOR =====
+  document.querySelectorAll('[data-gen-tab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-gen-tab]').forEach(x => x.classList.toggle('active', x === b));
+    $('#genToolsPane').classList.toggle('hidden', b.dataset.genTab !== 'tools');
+    $('#genSoapPane').classList.toggle('hidden', b.dataset.genTab !== 'soap');
+  }));
+
+  function renderGenCards() {
+    const grid = $('#genCardsGrid');
+    if (!cardsCache.length) {
+      grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1">Belum ada tautan generator tersimpan. ${adminPassActive ? 'Klik <strong>+ Tambah Generator</strong> di bar Admin untuk menambahkan alat Anda.' : 'Buka tab <strong>Generator SOAP Cepat</strong> atau masuk Mode Admin untuk menambah generator.'}</div>`;
+      return;
+    }
+    grid.innerHTML = cardsCache.map(c => `
+      <a class="card" style="--c:${esc(c.color)}" href="${esc(c.url)}" target="_blank" rel="noopener">
+        <h2>${esc(c.title)}</h2>
+        <p>${esc(c.desc)}</p>
+        <span class="cta">${esc(c.cta)}</span>
+        <div class="card-admin-tools">
+          <button type="button" class="btn btn-sm" data-edit="${esc(c.id)}">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger" data-del="${esc(c.id)}">Hapus</button>
+        </div>
+      </a>`).join('');
+
+    grid.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation(); openCardModal(btn.dataset.edit);
+    }));
+    grid.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (!confirm('Hapus item generator ini dari Google Sheets?')) return;
+      try {
+        const res = await apiPost({ action: 'deleteCard', adminPass: adminPassActive, cardId: btn.dataset.del });
+        cardsCache = res.cards;
+        renderGenCards();
+      } catch (err) { alert(err.message); }
+    }));
+  }
+
+  function buildSoapText() {
+    const tgl = new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+    const dr = currentUser ? `${currentUser.nama} (${currentUser.nim})` : 'Residen';
+    return [
+      `CATATAN KLINIS (SOAP) — BARONAUTS7`,
+      `Tanggal : ${tgl}`,
+      `Unit    : ${$('#spUnit').value.trim() || '-'}`,
+      `Pasien  : ${$('#spNama').value.trim() || '-'} (${$('#spUsia').value.trim() || '-'})`,
+      `Pemeriksa: ${dr}`,
+      `----------------------------------------`,
+      `S (Subjektif):\n${$('#spS').value.trim() || '-'}`,
+      `\nO (Objektif):\n${$('#spO').value.trim() || '-'}`,
+      `\nA (Asesmen):\n${$('#spA').value.trim() || '-'}`,
+      `\nP (Plan):\n${$('#spP').value.trim() || '-'}`
+    ].join('\n');
+  }
+  $('#btnGenSoap').addEventListener('click', () => { $('#spOutput').value = buildSoapText(); });
+  $('#btnCopySoap').addEventListener('click', async () => {
+    if (!$('#spOutput').value) $('#spOutput').value = buildSoapText();
+    await navigator.clipboard.writeText($('#spOutput').value);
+    const b = $('#btnCopySoap'); b.textContent = 'Tersalin!'; setTimeout(() => b.textContent = 'Salin Teks', 1400);
+  });
+  $('#btnDlSoap').addEventListener('click', () => {
+    if (!$('#spOutput').value) $('#spOutput').value = buildSoapText();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([$('#spOutput').value], { type: 'text/plain;charset=utf-8' }));
+    a.download = `SOAP-${($('#spNama').value.trim() || 'pasien').replace(/\s+/g, '_')}.txt`;
+    a.click();
+  });
+
+  // ===== WORKSPACE 2: KALKULATOR MEDIS =====
+  document.querySelectorAll('#calcTabs [data-calc]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#calcTabs [data-calc]').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('[data-calc-pane]').forEach(p => p.classList.toggle('hidden', p.dataset.calcPane !== b.dataset.calc));
+    recalcAll();
+  }));
+
+  function box(label, val, sub = '') {
+    return `<div class="res-box"><small>${label}</small><strong>${val}</strong>${sub ? `<span>${sub}</span>` : ''}</div>`;
+  }
+
+  function recalcAll() {
+    // 1. IMT & BSA
+    const bb = parseFloat($('#kBb').value) || 0, tb = parseFloat($('#kTb').value) || 0, jk = $('#kJkBmi').value;
+    const m = tb / 100, bmi = m > 0 ? bb / (m * m) : 0;
+    const bmiCat = bmi < 18.5 ? 'Underweight' : bmi < 23 ? 'Normal (Asia)' : bmi < 25 ? 'Overweight' : bmi < 30 ? 'Obesitas I' : 'Obesitas II';
+    const bsa = (bb > 0 && tb > 0) ? Math.sqrt((bb * tb) / 3600) : 0;
+    const inchOver60 = Math.max(0, (tb / 2.54) - 60);
+    const ibw = (jk === 'L' ? 50 : 45.5) + 2.3 * inchOver60;
+    $('#resBmi').innerHTML = box('IMT (BMI)', bmi ? bmi.toFixed(1) + ' kg/m²' : '—', bmi ? bmiCat : '') + box('BSA (Mosteller)', bsa ? bsa.toFixed(2) + ' m²' : '—', 'Luas permukaan tubuh') + box('Berat Badan Ideal', tb ? ibw.toFixed(1) + ' kg' : '—', 'Rumus Devine');
+
+    // 2. MAP & Infus
+    const sbp = parseFloat($('#kSbp').value) || 0, dbp = parseFloat($('#kDbp').value) || 0;
+    const map = (sbp + 2 * dbp) / 3, pp = sbp - dbp;
+    const mapNote = map < 65 ? 'Perfusi rendah (<65)' : map <= 100 ? 'Rentang normal' : 'Tinggi (>100)';
+    const vol = parseFloat($('#kVol').value) || 0, jam = parseFloat($('#kJam').value) || 0, drp = parseFloat($('#kDrop').value) || 20;
+    const mlJam = jam > 0 ? vol / jam : 0, tpm = jam > 0 ? (vol * drp) / (jam * 60) : 0;
+    $('#resMap').innerHTML = box('MAP', map ? map.toFixed(1) + ' mmHg' : '—', mapNote) + box('Tekanan Nadi', pp ? pp.toFixed(0) + ' mmHg' : '—', 'Sistolik − Diastolik') + box('Laju Infus', tpm ? Math.round(tpm) + ' tpm' : '—', mlJam ? `${mlJam.toFixed(1)} mL/jam` : '');
+
+    // 3. eGFR CKD-EPI 2021
+    const age = parseFloat($('#kAge').value) || 0, sex = $('#kSexEgfr').value, scr = parseFloat($('#kScr').value) || 0;
+    let egfr = 0;
+    if (age > 0 && scr > 0) {
+      const kappa = sex === 'P' ? 0.7 : 0.9, alpha = sex === 'P' ? -0.241 : -0.302, mult = sex === 'P' ? 1.012 : 1;
+      egfr = 142 * Math.pow(Math.min(scr / kappa, 1), alpha) * Math.pow(Math.max(scr / kappa, 1), -1.2) * Math.pow(0.9938, age) * mult;
+    }
+    const stg = egfr >= 90 ? 'G1 (Normal/Tinggi)' : egfr >= 60 ? 'G2 (Penurunan ringan)' : egfr >= 45 ? 'G3a (Ringan-sedang)' : egfr >= 30 ? 'G3b (Sedang-berat)' : egfr >= 15 ? 'G4 (Berat)' : 'G5 (Gagal ginjal)';
+    $('#resEgfr').innerHTML = box('eGFR (CKD-EPI 2021)', egfr ? egfr.toFixed(1) : '—', 'mL/min/1.73m²') + box('Kategori KDIGO', egfr ? stg : '—');
+
+    // 4. Cairan & Koreksi Natrium
+    const w = parseFloat($('#kBbF').value) || 0;
+    const maintDay = w <= 10 ? w * 100 : w <= 20 ? 1000 + (w - 10) * 50 : 1500 + (w - 20) * 20;
+    const na = parseFloat($('#kNa').value) || 0, glu = parseFloat($('#kGlu').value) || 0;
+    const naCorr = na + 0.016 * Math.max(0, glu - 100);
+    $('#resFluid').innerHTML = box('Maintenance / 24 jam', w ? Math.round(maintDay) + ' mL' : '—', 'Holliday-Segar') + box('Kecepatan Maintenance', w ? (maintDay / 24).toFixed(1) + ' mL/jam' : '—') + box('Natrium Terkoreksi', na ? naCorr.toFixed(1) + ' mEq/L' : '—', 'Katz (+1.6 tiap +100 mg/dL)');
+
+    // 5. Hiperbarik & Selam
+    const depth = Math.max(0, parseFloat($('#kDepth').value) || 0);
+    const fo2 = clamp((parseFloat($('#kFo2').value) || 21) / 100, 0.1, 1);
+    const maxPpo2 = parseFloat($('#kPpo2Max').value) || 1.4;
+    const ata = 1 + depth / 10;
+    const ppo2 = ata * fo2;
+    const mod = ((maxPpo2 / fo2) - 1) * 10;
+    const fn2 = 1 - fo2;
+    const ead = (((fn2 / 0.79) * (depth + 10)) - 10);
+    const ppo2Note = ppo2 > 1.6 ? 'Hati-hati risiko toksisitas O₂ (selam)' : ppo2 > 1.4 ? 'Zona dekompresi / HBOT' : 'Aman untuk selam';
+    $('#resHbot').innerHTML =
+      box('Tekanan Absolut', ata.toFixed(2) + ' ATA', `${(depth * 3.28084).toFixed(1)} fsw`) +
+      box('Tekanan Parsial O₂', ppo2.toFixed(2) + ' ATA', ppo2Note) +
+      box(`MOD (${maxPpo2} ATA)`, mod > 0 ? mod.toFixed(1) + ' msw' : '0 msw', `O₂ ${(fo2 * 100).toFixed(0)}%`) +
+      box('EAD (Equivalent Air Depth)', ead > 0 ? ead.toFixed(1) + ' msw' : '0 msw', 'N₂ ' + (fn2 * 100).toFixed(0) + '%');
+  }
+  $('#wsKalkulator').addEventListener('input', recalcAll);
+  $('#wsKalkulator').addEventListener('change', recalcAll);
+
+  // ===== WORKSPACE 3: DOKUMEN (GOOGLE DRIVE LIVE MIRROR) =====
+  function fmtBytes(b) {
+    const n = Number(b || 0);
+    if (!n) return 'Google File';
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+    return (n / 1073741824).toFixed(2) + ' GB';
+  }
+
+  function fileIconInfo(mime, name) {
+    const m = String(mime || '').toLowerCase(), n = String(name || '').toLowerCase();
+    if (m.includes('pdf') || n.endsWith('.pdf')) return { cls: 'pdf', lbl: 'PDF' };
+    if (m.includes('document') || m.includes('word') || /\.(docx?|rtf)$/.test(n)) return { cls: 'doc', lbl: 'DOC' };
+    if (m.includes('spreadsheet') || m.includes('excel') || /\.(xlsx?|csv)$/.test(n)) return { cls: 'sheet', lbl: 'XLS' };
+    if (m.includes('presentation') || m.includes('powerpoint') || /\.(pptx?)$/.test(n)) return { cls: 'slide', lbl: 'PPT' };
+    if (m.startsWith('image/') || /\.(png|jpe?g|webp|gif|svg)$/.test(n)) return { cls: 'img', lbl: 'IMG' };
+    if (m.startsWith('video/') || /\.(mp4|mov|mkv|webm)$/.test(n)) return { cls: 'pdf', lbl: 'VID' };
+    if (m.includes('zip') || m.includes('rar') || /\.(zip|rar|7z)$/.test(n)) return { cls: '', lbl: 'ZIP' };
+    return { cls: '', lbl: 'FILE' };
+  }
+
+  async function loadDriveFolder(folderId = '', resetRoot = false) {
+    $('#driveContent').innerHTML = '<div class="empty-box">Memuat isi folder langsung dari Google Drive…</div>';
+    try {
+      const res = await apiGet('listDrive', folderId ? { folderId } : {});
+      driveData = { folders: res.folders || [], files: res.files || [] };
+      if (resetRoot || !drivePath.length) {
+        drivePath = [{ id: res.folder.id, name: res.folder.name }];
+      } else {
+        const idx = drivePath.findIndex(p => p.id === res.folder.id);
+        if (idx >= 0) drivePath = drivePath.slice(0, idx + 1);
+        else drivePath.push({ id: res.folder.id, name: res.folder.name });
+      }
+      renderDriveBreadcrumbs();
+      renderDriveItems();
+    } catch (err) {
+      renderDriveBreadcrumbs();
+      const extraBtn = (err.code === 'NO_ROOT' && adminPassActive)
+        ? `<div style="margin-top:12px"><button type="button" class="btn btn-primary btn-sm" id="btnInlineSetDrive">Atur Folder Google Drive Sekarang</button></div>`
+        : '';
+      $('#driveContent').innerHTML = `<div class="empty-box" style="color:var(--warn)">${esc(err.message)}${extraBtn}</div>`;
+      $('#btnInlineSetDrive')?.addEventListener('click', openDriveRootModal);
+    }
+  }
+
+  function renderDriveBreadcrumbs() {
+    const el = $('#driveBreadcrumbs');
+    if (!drivePath.length) { el.innerHTML = '<span class="crumb current">Dokumen Google Drive</span>'; return; }
+    el.innerHTML = drivePath.map((p, i) => {
+      const last = i === drivePath.length - 1;
+      return `${i > 0 ? '<span style="opacity:.5">/</span>' : ''}<button type="button" class="crumb ${last ? 'current' : ''}" data-crumb="${esc(p.id)}" ${last ? 'disabled' : ''}>${i === 0 ? '📁 ' : ''}${esc(p.name)}</button>`;
+    }).join('');
+    el.querySelectorAll('[data-crumb]:not([disabled])').forEach(b => b.addEventListener('click', () => loadDriveFolder(b.dataset.crumb)));
+  }
+
+  function renderDriveItems() {
+    const q = ($('#driveSearch').value || '').trim().toLowerCase();
+    const sort = $('#driveSort').value;
+    const sorter = (a, b) => {
+      if (sort === 'name-desc') return b.name.localeCompare(a.name, 'id', { numeric: true });
+      if (sort === 'date-desc') return new Date(b.updated) - new Date(a.updated);
+      return a.name.localeCompare(b.name, 'id', { numeric: true });
+    };
+
+    const folders = driveData.folders.filter(f => !q || f.name.toLowerCase().includes(q)).sort(sorter);
+    const files = driveData.files.filter(f => !q || f.name.toLowerCase().includes(q)).sort(sorter);
+
+    if (!folders.length && !files.length) {
+      $('#driveContent').innerHTML = `<div class="empty-box">${q ? 'Tidak ada file atau folder yang cocok dengan pencarian.' : 'Folder ini masih kosong.'}</div>`;
+      return;
+    }
+
+    const clsWrap = driveViewMode === 'list' ? 'drive-list' : 'drive-grid';
+    let html = '';
+
+    if (folders.length) {
+      html += `<div class="drive-sec-title">Folder (${folders.length})</div><div class="${clsWrap}">` +
+        folders.map(f => `
+          <button type="button" class="d-item" data-open-folder="${esc(f.id)}">
+            <div class="d-icon folder">📁</div>
+            <div class="d-meta">
+              <div class="d-name" title="${esc(f.name)}">${esc(f.name)}</div>
+              <div class="d-sub">Diubah ${fmtDate(f.updated)}</div>
+            </div>
+            ${driveViewMode === 'list' ? `<div class="d-right"><span>Folder</span><span>${fmtDate(f.updated)}</span></div>` : ''}
+          </button>`).join('') + `</div>`;
+    }
+
+    if (files.length) {
+      html += `<div class="drive-sec-title" style="margin-top:14px">File (${files.length})</div><div class="${clsWrap}">` +
+        files.map(f => {
+          const ic = fileIconInfo(f.mime, f.name);
+          return `
+            <button type="button" class="d-item" data-open-file="${esc(f.id)}">
+              <div class="d-icon ${ic.cls}" style="font-size:.76rem">${ic.lbl}</div>
+              <div class="d-meta">
+                <div class="d-name" title="${esc(f.name)}">${esc(f.name)}</div>
+                <div class="d-sub">${fmtBytes(f.size)} • ${fmtDate(f.updated)}</div>
+              </div>
+              ${driveViewMode === 'list' ? `<div class="d-right"><span>${fmtBytes(f.size)}</span><span>${fmtDate(f.updated)}</span></div>` : ''}
+            </button>`;
+        }).join('') + `</div>`;
+    }
+
+    $('#driveContent').innerHTML = html;
+
+    $('#driveContent').querySelectorAll('[data-open-folder]').forEach(b => b.addEventListener('click', () => {
+      $('#driveSearch').value = '';
+      loadDriveFolder(b.dataset.openFolder);
+    }));
+
+    $('#driveContent').querySelectorAll('[data-open-file]').forEach(b => b.addEventListener('click', () => {
+      const f = driveData.files.find(x => x.id === b.dataset.openFile);
+      if (!f) return;
+      $('#previewTitle').textContent = f.name;
+      $('#previewFrame').src = f.previewUrl;
+      $('#previewDownload').href = f.downloadUrl;
+      $('#previewOpenDrive').href = f.url;
+      $('#previewModal').classList.remove('hidden');
+    }));
+  }
+
+  $('#btnClosePreview').addEventListener('click', () => {
+    $('#previewFrame').src = 'about:blank';
+    $('#previewModal').classList.add('hidden');
+  });
+  $('#driveSearch').addEventListener('input', renderDriveItems);
+  $('#driveSort').addEventListener('change', renderDriveItems);
+  $('#btnDriveViewMode').addEventListener('click', () => {
+    driveViewMode = driveViewMode === 'grid' ? 'list' : 'grid';
+    $('#btnDriveViewMode').textContent = driveViewMode === 'grid' ? 'Tampilan: Grid' : 'Tampilan: Daftar';
+    renderDriveItems();
+  });
+  $('#btnDriveRefresh').addEventListener('click', () => {
+    const curId = drivePath.length ? drivePath[drivePath.length - 1].id : '';
+    loadDriveFolder(curId, !curId);
   });
 
   // ===== MODE ADMIN =====
@@ -1169,7 +1717,7 @@ requestAnimationFrame(frame);
     const on = Boolean(adminPassActive);
     document.body.classList.toggle('admin-on', on);
     $('#btnAdminToggle').textContent = on ? 'Panel Admin' : 'Mode Admin';
-    renderCards();
+    renderGenCards();
   }
 
   $('#btnAdminToggle').addEventListener('click', () => {
@@ -1189,95 +1737,91 @@ requestAnimationFrame(frame);
       await apiPost({ action: 'verifyAdmin', adminPass: pass, user: currentUser, loc: { label: place || 'Browser', lat: LAT, lon: LON, source: 'Session' } });
       $('#adminAuthModal').classList.add('hidden');
       setAdminMode(pass);
-    } catch (err) {
-      showMsg('adminAuthMsg', err.message, 'err');
-    } finally {
-      btn.disabled = false; btn.textContent = 'Aktifkan Mode Admin';
-    }
+    } catch (err) { showMsg('adminAuthMsg', err.message, 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Aktifkan Mode Admin'; }
   });
 
   $('#btnExitAdmin').addEventListener('click', () => setAdminMode(''));
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.close).classList.add('hidden')));
 
-  // ===== IMPOR LOGO ASLI DARI index.html LAMA =====
+  // ===== ATUR FOLDER ROOT GOOGLE DRIVE =====
+  function openDriveRootModal() {
+    showMsg('driveRootMsg', '');
+    $('#driveRootInput').value = settingsCache.drive_root_id || '';
+    $('#driveRootModal').classList.remove('hidden');
+  }
+  $('#btnSetDriveRoot').addEventListener('click', openDriveRootModal);
+
+  $('#driveRootForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const raw = $('#driveRootInput').value.trim();
+    const btn = $('#btnSaveDriveRoot');
+    btn.disabled = true; btn.textContent = 'Menyimpan…';
+    try {
+      const res = await apiPost({ action: 'saveSettings', adminPass: adminPassActive, settings: { drive_root_id: raw } });
+      settingsCache = { ...settingsCache, ...(res.settings || {}) };
+      drivePath = [];
+      $('#driveRootModal').classList.add('hidden');
+      openWorkspace('dokumen');
+      loadDriveFolder('', true);
+    } catch (err) { showMsg('driveRootMsg', err.message, 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Simpan & Sinkronkan'; }
+  });
+
+  // ===== IMPOR LOGO ASLI =====
   $('#btnImportLogo').addEventListener('click', () => {
-    extractedLogo = null;
-    $('#oldHtmlFile').value = '';
-    $('#btnSaveLogoSheets').disabled = true;
-    $('#btnDownloadBakedHtml').disabled = true;
-    showMsg('logoMsg', '');
-    $('#logoModal').classList.remove('hidden');
+    extractedLogo = null; $('#oldHtmlFile').value = '';
+    $('#btnSaveLogoSheets').disabled = true; $('#btnDownloadBakedHtml').disabled = true;
+    showMsg('logoMsg', ''); $('#logoModal').classList.remove('hidden');
   });
 
   $('#oldHtmlFile').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const text = await file.text();
-    const doc = new DOMParser().parseFromString(text, 'text/html');
+    const file = e.target.files[0]; if (!file) return;
+    const doc = new DOMParser().parseFromString(await file.text(), 'text/html');
     const favicon = doc.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
     const emb = doc.querySelector('img.emb')?.getAttribute('src') || '';
     const wm = doc.querySelector('img.wm')?.getAttribute('src') || '';
     const tag = doc.querySelector('img.tag')?.getAttribute('src') || '';
-
-    if (!emb || !wm) {
-      showMsg('logoMsg', 'File tidak mengandung gambar logo Baronauts7 (.emb dan .wm). Pastikan Anda memilih file index.html asli.', 'err');
-      return;
-    }
+    if (!emb || !wm) return showMsg('logoMsg', 'File tidak mengandung gambar logo Baronauts7.', 'err');
     extractedLogo = { logo_favicon: favicon, logo_emb: emb, logo_wm: wm, logo_tag: tag };
     settingsCache = { ...settingsCache, ...extractedLogo };
     renderBrandLogo();
-    $('#btnSaveLogoSheets').disabled = false;
-    $('#btnDownloadBakedHtml').disabled = false;
-    showMsg('logoMsg', 'Logo & favicon asli berhasil diekstrak 100% utuh! Klik "Simpan ke Google Sheets" agar tampil di semua perangkat.', 'ok');
+    $('#btnSaveLogoSheets').disabled = false; $('#btnDownloadBakedHtml').disabled = false;
+    showMsg('logoMsg', 'Logo & favicon asli berhasil diekstrak! Klik "Simpan ke Google Sheets".', 'ok');
   });
 
   $('#btnSaveLogoSheets').addEventListener('click', async () => {
     if (!extractedLogo) return;
-    const btn = $('#btnSaveLogoSheets');
-    btn.disabled = true; btn.textContent = 'Menyimpan ke Sheets…';
+    const btn = $('#btnSaveLogoSheets'); btn.disabled = true; btn.textContent = 'Menyimpan…';
     try {
       await apiPost({ action: 'saveSettings', adminPass: adminPassActive, settings: extractedLogo });
-      showMsg('logoMsg', 'Berhasil tersimpan ke Google Sheets! Logo asli kini aktif untuk semua pengguna.', 'ok');
-    } catch (err) {
-      showMsg('logoMsg', 'Gagal menyimpan: ' + err.message, 'err');
-    } finally {
-      btn.disabled = false; btn.textContent = 'Simpan ke Google Sheets';
-    }
+      showMsg('logoMsg', 'Berhasil tersimpan ke Google Sheets!', 'ok');
+    } catch (err) { showMsg('logoMsg', err.message, 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Simpan ke Google Sheets'; }
   });
 
   $('#btnDownloadBakedHtml').addEventListener('click', () => {
     if (!extractedLogo) return;
     const clone = document.documentElement.cloneNode(true);
-    clone.querySelector('body').classList.remove('admin-on');
+    clone.querySelector('body').classList.remove('admin-on', 'ws-open');
     clone.querySelector('#authOverlay')?.classList.remove('hidden');
     clone.querySelector('#appShell')?.classList.add('hidden');
+    clone.querySelector('#mainHub')?.classList.remove('hidden');
+    clone.querySelector('#wsWrap')?.classList.add('hidden');
     clone.querySelector('#panelChoice')?.classList.remove('hidden');
     clone.querySelector('#panelLogin')?.classList.add('hidden');
     clone.querySelector('#panelSignup')?.classList.add('hidden');
     clone.querySelector('#panelSuScan')?.classList.add('hidden');
-    clone.querySelector('#loginCamWrap')?.classList.remove('hidden');
-    clone.querySelector('#detectedAccountWrap')?.classList.add('hidden');
     clone.querySelectorAll('.modal-bg').forEach(m => m.classList.add('hidden'));
-    ['hubGrid', 'usersTableWrap', 'logsTableWrap', 'authBrand', 'heroBrandWrap'].forEach(id => {
-      const el = clone.querySelector('#' + id);
-      if (el) el.innerHTML = '';
+    ['genCardsGrid', 'driveContent', 'driveBreadcrumbs', 'usersTableWrap', 'logsTableWrap', 'authBrand', 'heroBrandWrap'].forEach(id => {
+      const el = clone.querySelector('#' + id); if (el) el.innerHTML = '';
     });
-
     const raw = '<!DOCTYPE html>\n' + clone.outerHTML;
-    const bakedObj = JSON.stringify({
-      favicon: extractedLogo.logo_favicon,
-      emb: extractedLogo.logo_emb,
-      wm: extractedLogo.logo_wm,
-      tag: extractedLogo.logo_tag
-    });
-    const replaced = raw.replace(
-      /const EMBEDDED_LOGO\s*=\s*\{[\s\S]*?\};/,
-      `const EMBEDDED_LOGO = ${bakedObj};`
-    );
+    const bakedObj = JSON.stringify({ favicon: extractedLogo.logo_favicon, emb: extractedLogo.logo_emb, wm: extractedLogo.logo_wm, tag: extractedLogo.logo_tag });
+    const replaced = raw.replace(/const EMBEDDED_LOGO\s*=\s*\{[\s\S]*?\};/, `const EMBEDDED_LOGO = ${bakedObj};`);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([replaced], { type: 'text/html;charset=utf-8' }));
-    a.download = 'index.html';
-    a.click();
+    a.download = 'index.html'; a.click();
   });
 
   // ===== EDIT JUDUL =====
@@ -1289,8 +1833,7 @@ requestAnimationFrame(frame);
 
   $('#siteForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const btn = $('#btnSaveSite');
-    btn.disabled = true; btn.textContent = 'Menyimpan…';
+    const btn = $('#btnSaveSite'); btn.disabled = true; btn.textContent = 'Menyimpan…';
     const next = { title: $('#siteTitleInput').value.trim(), subtitle: $('#siteSubInput').value.trim() };
     try {
       await apiPost({ action: 'saveSettings', adminPass: adminPassActive, settings: next });
@@ -1301,42 +1844,15 @@ requestAnimationFrame(frame);
     finally { btn.disabled = false; btn.textContent = 'Simpan'; }
   });
 
-  // ===== KARTU ARSIP (CRUD -> GOOGLE SHEETS) =====
-  function renderCards() {
-    const hub = $('#hubGrid');
-    hub.innerHTML = cardsCache.map(c => `
-      <a class="card" style="--c:${esc(c.color)}" href="${esc(c.url)}" target="_blank" rel="noopener">
-        <h2>${esc(c.title)}</h2>
-        <p>${esc(c.desc)}</p>
-        <span class="cta">${esc(c.cta)}</span>
-        <div class="card-admin-tools">
-          <button type="button" class="btn btn-sm" data-edit="${esc(c.id)}">Edit</button>
-          <button type="button" class="btn btn-sm btn-danger" data-del="${esc(c.id)}">Hapus</button>
-        </div>
-      </a>`).join('');
-
-    hub.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', (e) => {
-      e.preventDefault(); e.stopPropagation(); openCardModal(btn.dataset.edit);
-    }));
-    hub.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', async (e) => {
-      e.preventDefault(); e.stopPropagation();
-      if (!confirm('Hapus kartu arsip ini dari Google Sheets?')) return;
-      try {
-        const res = await apiPost({ action: 'deleteCard', adminPass: adminPassActive, cardId: btn.dataset.del });
-        cardsCache = res.cards;
-        renderCards();
-      } catch (err) { alert(err.message); }
-    }));
-  }
-
+  // ===== CRUD ITEM GENERATOR =====
   function openCardModal(editId = null) {
     const c = editId ? cardsCache.find(x => x.id === editId) : null;
-    $('#cardModalTitle').textContent = c ? 'Edit Kartu Arsip' : 'Tambah Kartu Arsip';
+    $('#cardModalTitle').textContent = c ? 'Edit Item Generator' : 'Tambah Item Generator';
     $('#cardId').value = c ? c.id : '';
     $('#cTitle').value = c ? c.title : '';
     $('#cDesc').value = c ? c.desc : '';
-    $('#cUrl').value = c ? c.url : 'https://drive.google.com/drive/my-drive';
-    $('#cCta').value = c ? c.cta : 'Buka folder';
+    $('#cUrl').value = c ? c.url : 'https://';
+    $('#cCta').value = c ? c.cta : 'Buka alat';
     $('#cColor').value = c ? c.color : '#d6b974';
     $('#cardModal').classList.remove('hidden');
   }
@@ -1344,26 +1860,25 @@ requestAnimationFrame(frame);
 
   $('#cardForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const btn = $('#btnSaveCard');
-    btn.disabled = true; btn.textContent = 'Menyimpan…';
+    const btn = $('#btnSaveCard'); btn.disabled = true; btn.textContent = 'Menyimpan…';
     const card = {
       id: $('#cardId').value || ('c_' + Date.now()),
       title: $('#cTitle').value.trim(),
       desc: $('#cDesc').value.trim(),
       url: $('#cUrl').value.trim(),
-      cta: $('#cCta').value.trim() || 'Buka folder',
+      cta: $('#cCta').value.trim() || 'Buka alat',
       color: $('#cColor').value
     };
     try {
       const res = await apiPost({ action: 'saveCard', adminPass: adminPassActive, card });
       cardsCache = res.cards;
       $('#cardModal').classList.add('hidden');
-      renderCards();
+      renderGenCards();
     } catch (err) { alert(err.message); }
     finally { btn.disabled = false; btn.textContent = 'Simpan Perubahan'; }
   });
 
-  // ===== DATA USER & LOG LOKASI =====
+  // ===== DATA USER & LOG =====
   async function openAdminDataModal() {
     $('#adminDataModal').classList.remove('hidden');
     $('#usersTableWrap').innerHTML = '<div style="padding:14px">Memuat data dari Google Sheets…</div>';
@@ -1371,9 +1886,7 @@ requestAnimationFrame(frame);
     try {
       const res = await apiPost({ action: 'getAdminData', adminPass: adminPassActive });
       renderAdminTables(res.users || [], res.logs || []);
-    } catch (err) {
-      $('#usersTableWrap').innerHTML = `<div style="padding:14px;color:var(--err)">${esc(err.message)}</div>`;
-    }
+    } catch (err) { $('#usersTableWrap').innerHTML = `<div style="padding:14px;color:var(--err)">${esc(err.message)}</div>`; }
   }
   $('#btnOpenLogs').addEventListener('click', openAdminDataModal);
   $('#btnRefreshAdminData').addEventListener('click', openAdminDataModal);
