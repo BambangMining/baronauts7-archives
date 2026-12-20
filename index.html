@@ -220,7 +220,7 @@ body.admin-on .card-admin-tools{display:flex}
 }
 .ws-pad{padding:18px}
 
-/* ===== FILE EXPLORER (ALTERNATIF 1 — 3 PANEL) ===== */
+/* ===== FILE EXPLORER (3 PANEL) ===== */
 .exp-root{display:grid;grid-template-rows:auto auto 1fr auto;min-height:min(74vh,680px)}
 
 /* Baris 1: Navigasi + Address Bar + Search */
@@ -289,7 +289,7 @@ body.admin-on .card-admin-tools{display:flex}
 /* Kolom Kiri: Sidebar Pohon Folder */
 .exp-sidebar{
   border-right:1px solid var(--line-soft);background:rgba(7,22,28,.72);
-  display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;gap:12px;
+  display:flex;flex-direction:column;padding:12px 10px;gap:12px;
   overflow-y:auto;max-height:68vh
 }
 .side-group{display:grid;gap:3px}
@@ -311,11 +311,6 @@ body.admin-on .card-admin-tools{display:flex}
 }
 .tree-chev.open{transform:rotate(90deg)}
 .tree-children{display:grid;gap:2px;padding-left:14px}
-.side-foot{
-  border-top:1px solid var(--line-soft);padding:10px 6px 2px;font-size:.75rem;color:var(--ink2);display:grid;gap:5px
-}
-.sync-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-.sync-bar span{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--gold),var(--ok))}
 
 /* Kolom Tengah: Area Folder & File */
 .exp-main{
@@ -429,7 +424,6 @@ body.admin-on .card-admin-tools{display:flex}
   padding:7px 14px;border-top:1px solid var(--line-soft);
   background:rgba(6,19,25,.86);font-size:.77rem;color:var(--ink2)
 }
-.status-sync-ok{color:var(--ok);font-weight:600}
 
 .empty-box{
   text-align:center;padding:34px 18px;border-radius:12px;
@@ -683,7 +677,7 @@ td a{color:var(--gold-hi)}
     </button>
     <button type="button" class="card" style="--c:#8fb8c9" data-open-ws="dokumen">
       <h2>Dokumen</h2>
-      <p>Mirroring langsung file &amp; folder Google Drive bergaya File Explorer.</p>
+      <p>Arsip file &amp; folder terstruktur bergaya File Explorer dengan pratinjau langsung.</p>
       <span class="cta">Buka Dokumen →</span>
     </button>
   </main>
@@ -831,7 +825,6 @@ td a{color:var(--gold-hi)}
             </select>
             <button type="button" class="cmd-btn" id="btnDriveViewMode">⊞ Tampilan: Grid</button>
             <button type="button" class="cmd-btn admin-only" id="btnLockCurrentFolder">🔓 Kunci Folder</button>
-            <a class="cmd-btn" id="btnOpenCurDrive" href="https://drive.google.com" target="_blank" rel="noopener">☁ Buka Drive</a>
           </div>
           <div class="exp-cmd-right">
             <button type="button" class="cmd-btn active" id="btnTogglePreviewPane">👁 Pratinjau</button>
@@ -847,10 +840,6 @@ td a{color:var(--gold-hi)}
               <button type="button" class="side-item" id="sideRecentBtn"><span>🕒</span><span class="side-name">Terbaru</span></button>
               <div class="side-sep"></div>
               <div id="expTree" class="side-group"></div>
-            </div>
-            <div class="side-foot">
-              <div>Google Drive Terhubung</div>
-              <div class="sync-bar"><span></span></div>
             </div>
           </aside>
 
@@ -876,7 +865,6 @@ td a{color:var(--gold-hi)}
         <!-- Baris 4: Status Bar -->
         <div class="exp-status-bar">
           <span id="expStatusLeft">0 item • 0 dipilih</span>
-          <span class="status-sync-ok">● Sinkron Google Drive</span>
         </div>
       </div>
     </div>
@@ -1010,8 +998,7 @@ td a{color:var(--gold-hi)}
     <div class="modal-head">
       <h3 id="previewTitle" style="word-break:break-word">Pratinjau Dokumen</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn btn-sm" id="previewDownload" href="#" target="_blank" rel="noopener">Unduh</a>
-        <a class="btn btn-sm btn-primary" id="previewOpenDrive" href="#" target="_blank" rel="noopener">Buka di Drive</a>
+        <a class="btn btn-sm btn-primary" id="previewDownload" href="#" target="_blank" rel="noopener">⬇ Unduh</a>
         <button type="button" class="btn btn-sm btn-danger" id="btnClosePreview">Tutup</button>
       </div>
     </div>
@@ -1256,7 +1243,6 @@ requestAnimationFrame(frame);
   const EMBEDDED_LOGO = { favicon: '', emb: '', wm: '', tag: '' };
   const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
 
-  // Tuning sensitivitas & akurasi pemindai wajah
   const DETECT_CONF_LOGIN = 0.45;
   const DETECT_CONF_SIGNUP = 0.55;
   const MATCH_THRESHOLD = 0.52;
@@ -1287,13 +1273,12 @@ requestAnimationFrame(frame);
   let adminPassActive = '';
   let extractedLogo = null;
 
-  // Offscreen canvas untuk peningkatan cahaya rendah pada wajah
   const procCanvas = document.createElement('canvas');
   const procCtx = procCanvas.getContext('2d', { willReadFrequently: true });
 
   // State Workspace & File Explorer
   let activeWs = null;
-  let drivePath = []; // [{ id, name }]
+  let drivePath = [];
   let driveData = { folder: null, currentLock: null, folders: [], files: [] };
   let driveViewMode = 'grid';
   let previewPaneOpen = window.innerWidth >= 1060;
@@ -1302,13 +1287,12 @@ requestAnimationFrame(frame);
   let unlockedFolders = {};
   let pendingUnlock = null;
 
-  // Navigasi History & Pohon Sidebar
   let navHistory = [];
   let navIndex = -1;
   let treeRoot = null;
-  let treeChildren = {}; // { [folderId]: [{ id, name, locked }] }
-  let treeExpanded = {}; // { [folderId]: true }
-  let recentFilesMap = {}; // { [fileId]: fileObj }
+  let treeChildren = {};
+  let treeExpanded = {};
+  let recentFilesMap = {};
 
   // State Pelacak Lokasi GPS Presisi Tinggi
   let gpsWatchId = null;
@@ -2168,7 +2152,7 @@ requestAnimationFrame(frame);
   // ===== WORKSPACE 3: DOKUMEN (FILE EXPLORER 3 PANEL) =====
   function fmtBytes(b) {
     const n = Number(b || 0);
-    if (!n) return 'Google File';
+    if (!n) return 'Dokumen';
     if (n < 1024) return n + ' B';
     if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
     if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
@@ -2256,7 +2240,6 @@ requestAnimationFrame(frame);
     $('#previewTitle').textContent = f.name;
     $('#previewFrame').src = f.previewUrl;
     $('#previewDownload').href = f.downloadUrl;
-    $('#previewOpenDrive').href = f.url;
     $('#previewModal').classList.remove('hidden');
   }
 
@@ -2435,7 +2418,7 @@ requestAnimationFrame(frame);
     isRecentView = false;
     selectedFile = null;
     if (!fromModal) {
-      $('#driveContent').innerHTML = '<div class="empty-box">Memuat isi folder langsung dari Google Drive…</div>';
+      $('#driveContent').innerHTML = '<div class="empty-box">Memuat isi folder…</div>';
       $('#expCurCount').textContent = 'Memuat…';
     }
     try {
@@ -2452,7 +2435,6 @@ requestAnimationFrame(frame);
         files: res.files || []
       };
 
-      // Simpan untuk Sidebar Tree & Terbaru
       if (resetRoot || !treeRoot) {
         treeRoot = { id: res.folder.id, name: res.folder.name };
       }
@@ -2460,7 +2442,6 @@ requestAnimationFrame(frame);
       treeExpanded[res.folder.id] = true;
       driveData.files.forEach(fl => { recentFilesMap[fl.id] = fl; });
 
-      // Update breadcrumb path
       if (resetRoot || !drivePath.length) {
         drivePath = [{ id: res.folder.id, name: res.folder.name }];
       } else {
@@ -2469,7 +2450,6 @@ requestAnimationFrame(frame);
         else drivePath.push({ id: res.folder.id, name: res.folder.name });
       }
 
-      // Update Back/Forward history
       if (!fromHistory) {
         if (navHistory[navIndex] !== res.folder.id) {
           navHistory = navHistory.slice(0, navIndex + 1);
@@ -2478,7 +2458,6 @@ requestAnimationFrame(frame);
         }
       }
 
-      if (res.folder.url) $('#btnOpenCurDrive').href = res.folder.url;
       updateCurrentFolderLockBtn();
       updateNavButtons();
       renderSidebarTree();
@@ -2523,7 +2502,7 @@ requestAnimationFrame(frame);
       el.innerHTML = `<span class="crumb current">🕒 File Terbaru</span>`;
       return;
     }
-    if (!drivePath.length) { el.innerHTML = '<span class="crumb current">Baronauts7 Drive</span>'; return; }
+    if (!drivePath.length) { el.innerHTML = '<span class="crumb current">Arsip Dokumen</span>'; return; }
     el.innerHTML = drivePath.map((p, i) => {
       const last = i === drivePath.length - 1;
       return `${i > 0 ? '<span class="crumb-sep">›</span>' : ''}<button type="button" class="crumb ${last ? 'current' : ''}" data-crumb="${esc(p.id)}" ${last ? 'disabled' : ''}>${i === 0 ? '🗂️ ' : ''}${esc(p.name)}</button>`;
@@ -2602,7 +2581,6 @@ requestAnimationFrame(frame);
           }).join('') + `</div>`;
       }
     } else {
-      // Tampilan Daftar (List View)
       html += `<div class="exp-list">`;
       folders.forEach(f => {
         const isUnlocked = Boolean(unlockedFolders[f.id]);
