@@ -13,8 +13,9 @@
 <style>
 :root{
   --ink:#f4eddc;--ink2:#d8d0bc;--gold:#d6b974;--gold-hi:#ecd292;
-  --glass:rgba(20,58,58,.64);--glass-card:rgba(20,58,58,.78);--glass-dark:rgba(8,24,32,.9);
-  --line:rgba(214,185,116,.34);--sun:#d6b974;--ok:#7fd6a5;--err:#f28b82;--warn:#f5c26b;
+  --glass:rgba(20,58,58,.64);--glass-card:rgba(20,58,58,.78);--glass-dark:rgba(8,24,32,.92);
+  --line:rgba(214,185,116,.34);--line-soft:rgba(214,185,116,.18);
+  --sun:#d6b974;--ok:#7fd6a5;--err:#f28b82;--warn:#f5c26b;
   color-scheme:dark;box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
@@ -28,14 +29,14 @@ body.admin-on .admin-only{display:inline-flex!important}
 
 button,input,select,textarea{font:inherit;color:inherit}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
   padding:10px 15px;border-radius:10px;border:1px solid var(--line);
   background:rgba(214,185,116,.14);color:var(--ink);font-weight:600;font-size:.9rem;
   cursor:pointer;text-decoration:none;transition:background .16s,transform .12s,border-color .16s
 }
 .btn:hover:not(:disabled){background:rgba(214,185,116,.25);border-color:var(--gold)}
 .btn:active:not(:disabled){transform:scale(.98)}
-.btn:disabled{opacity:.48;cursor:not-allowed}
+.btn:disabled{opacity:.42;cursor:not-allowed}
 .btn-primary{background:linear-gradient(135deg,#d6b974,#b59148);color:#0b1f24;border-color:transparent}
 .btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#e6cb88,#c7a256)}
 .btn-danger{background:rgba(242,139,130,.15);border-color:rgba(242,139,130,.45);color:#ffd2ce}
@@ -57,7 +58,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pass-row{display:flex;gap:8px}
 .pass-row input{flex:1}
 
-/* Toggle Switch untuk Mode Admin */
+/* Toggle Switch Mode Admin */
 .switch-row{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:11px 14px;border-radius:11px;background:rgba(6,20,26,.62);border:1px solid var(--line)
@@ -134,7 +135,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ===== DASHBOARD ===== */
 .hero{position:relative;z-index:1;min-height:66vh;padding:24px clamp(16px,5vw,56px) 16px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:min-height .25s}
-body.ws-open .hero{min-height:auto;padding-bottom:10px}
+body.ws-open .hero{min-height:auto;padding-top:16px;padding-bottom:10px}
+body.ws-open .hero .status{display:none}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px}
 .hero-left{display:grid;gap:14px;justify-items:start}
 
@@ -158,6 +160,9 @@ body.admin-on .admin-badge{display:inline-block}
 .emb{height:clamp(64px,14vw,96px)}
 .wm{height:clamp(18px,4.2vw,32px)}
 .tag{height:clamp(9px,1.8vw,12px);margin-top:8px}
+body.ws-open .hero .emb{height:clamp(42px,8vw,56px)}
+body.ws-open .hero .wm{height:clamp(15px,3vw,22px)}
+body.ws-open .hero .tag{height:clamp(8px,1.4vw,10px);margin-top:4px}
 h1{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 10px;margin:0;font:400 clamp(1.05rem,3.4vw,1.7rem)/1 "Young Serif",Georgia,serif;color:var(--gold)}
 h1 span{padding-bottom:.06em}
 .status{display:grid;gap:6px;padding:12px 16px;max-width:min(100%,440px)}
@@ -167,14 +172,14 @@ h1 span{padding-bottom:.06em}
 .r2{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.92rem}
 .sub{margin:0;font-size:.85rem;color:var(--ink2)}
 
-#adminBar{display:none;position:relative;z-index:2;max-width:1120px;margin:0 auto 10px;padding:0 clamp(16px,5vw,56px)}
+#adminBar{display:none;position:relative;z-index:2;max-width:1340px;margin:0 auto 10px;padding:0 clamp(12px,3.5vw,44px)}
 body.admin-on #adminBar{display:block}
 .admin-bar-inner{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  padding:12px 16px;border-radius:14px;background:rgba(12,36,40,.9);
+  padding:11px 16px;border-radius:14px;background:rgba(12,36,40,.9);
   border:1px solid var(--gold);backdrop-filter:blur(12px)
 }
-.admin-bar-inner strong{color:var(--gold-hi);font-size:.92rem}
+.admin-bar-inner strong{color:var(--gold-hi);font-size:.9rem}
 .admin-actions{display:flex;flex-wrap:wrap;gap:8px}
 
 /* ===== 3 MENU UTAMA ===== */
@@ -192,80 +197,259 @@ body.admin-on #adminBar{display:block}
 .card-admin-tools{display:none;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
 body.admin-on .card-admin-tools{display:flex}
 
-/* ===== WORKSPACE PANEL ===== */
-.ws-wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:8px clamp(16px,5vw,56px) 72px}
+/* ===== WORKSPACE SHELL ===== */
+.ws-wrap{position:relative;z-index:2;max-width:1340px;margin:0 auto;padding:6px clamp(12px,3.5vw,44px) 52px}
 .ws-shell{
   background:var(--glass-dark);border:1px solid var(--line);border-radius:18px;
-  padding:20px;backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);
-  box-shadow:0 22px 60px rgba(0,0,0,.45);display:grid;gap:16px
+  backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);
+  box-shadow:0 24px 64px rgba(0,0,0,.5);overflow:hidden;display:grid
 }
-.ws-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ws-nav{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(12,34,40,.72)
+}
 .ws-pills{display:flex;flex-wrap:wrap;gap:6px}
 .ws-pill{
-  padding:8px 14px;border-radius:10px;border:1px solid var(--line);
-  background:rgba(6,20,26,.55);color:var(--ink2);font-weight:600;font-size:.88rem;cursor:pointer;transition:.15s
+  padding:7px 14px;border-radius:9px;border:1px solid transparent;
+  background:transparent;color:var(--ink2);font-weight:600;font-size:.88rem;cursor:pointer;transition:.15s
 }
-.ws-pill:hover{border-color:var(--gold);color:var(--ink)}
-.ws-pill.active{background:rgba(214,185,116,.24);border-color:var(--gold);color:var(--gold-hi)}
+.ws-pill:hover{background:rgba(214,185,116,.12);color:var(--ink)}
+.ws-pill.active{
+  background:rgba(214,185,116,.2);border-color:rgba(214,185,116,.45);
+  color:var(--gold-hi);box-shadow:inset 0 -2px 0 var(--gold)
+}
+.ws-pad{padding:18px}
 
-/* ===== DRIVE MIRROR EXPLORER ===== */
-.drive-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:.88rem;color:var(--ink2)}
-.crumb{background:none;border:none;padding:4px 8px;border-radius:7px;cursor:pointer;color:var(--ink2);font-weight:600}
-.crumb:hover{background:rgba(214,185,116,.16);color:var(--ink)}
-.crumb.current{color:var(--gold-hi);cursor:default;background:rgba(214,185,116,.12)}
-.drive-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.drive-search{
-  padding:7px 11px;border-radius:9px;border:1px solid var(--line);
-  background:rgba(6,20,26,.7);color:var(--ink);font-size:.86rem;min-width:190px;outline:none
-}
-.drive-search:focus{border-color:var(--gold)}
-.drive-select{
-  padding:7px 10px;border-radius:9px;border:1px solid var(--line);
-  background:rgba(6,20,26,.75);color:var(--ink);font-size:.84rem;outline:none
-}
-.drive-sec-title{margin:4px 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700}
+/* ===== FILE EXPLORER (ALTERNATIF 1 — 3 PANEL) ===== */
+.exp-root{display:grid;grid-template-rows:auto auto 1fr auto;min-height:min(74vh,680px)}
 
-.drive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
-.d-item{
-  display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;
-  background:rgba(16,46,52,.72);border:1px solid rgba(214,185,116,.22);
-  color:var(--ink);text-align:left;cursor:pointer;transition:.15s;min-width:0
+/* Baris 1: Navigasi + Address Bar + Search */
+.exp-addr-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 14px;border-bottom:1px solid var(--line-soft);background:rgba(9,27,34,.82)
 }
-.d-item:hover{background:rgba(26,72,76,.88);border-color:var(--gold);transform:translateY(-2px)}
-.d-item.is-locked{border-color:rgba(245,194,107,.5);background:rgba(36,42,38,.78)}
-.d-icon{
-  position:relative;width:38px;height:38px;border-radius:10px;flex:0 0 auto;
-  display:grid;place-items:center;font-size:1.15rem;font-weight:700;
-  background:rgba(214,185,116,.14);color:var(--gold-hi)
+.exp-nav-btns{display:flex;align-items:center;gap:4px}
+.icon-btn{
+  width:34px;height:34px;border-radius:8px;border:1px solid var(--line-soft);
+  background:rgba(214,185,116,.08);color:var(--ink);display:grid;place-items:center;
+  cursor:pointer;transition:.14s;font-size:.95rem;padding:0
 }
-.d-icon.folder{background:rgba(214,185,116,.22);color:#f0cf7b}
-.d-icon.pdf{background:rgba(242,139,130,.18);color:#ff9e96}
-.d-icon.doc{background:rgba(130,177,255,.18);color:#9cc2ff}
-.d-icon.sheet{background:rgba(127,214,165,.18);color:#8be2b1}
-.d-icon.slide{background:rgba(245,194,107,.2);color:#ffd27d}
-.d-icon.img{background:rgba(206,147,216,.18);color:#e1aef0}
+.icon-btn:hover:not(:disabled){background:rgba(214,185,116,.2);border-color:var(--gold)}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.mob-tree-btn{display:none}
+
+.exp-address{
+  flex:1;min-width:200px;display:flex;align-items:center;gap:4px;overflow-x:auto;
+  padding:4px 10px;min-height:34px;border-radius:9px;
+  background:rgba(4,15,21,.76);border:1px solid var(--line-soft);scrollbar-width:none
+}
+.exp-address::-webkit-scrollbar{display:none}
+.crumb{
+  background:none;border:none;padding:3px 7px;border-radius:6px;cursor:pointer;
+  color:var(--ink2);font-weight:600;font-size:.84rem;white-space:nowrap;flex:0 0 auto
+}
+.crumb:hover:not(:disabled){background:rgba(214,185,116,.16);color:var(--ink)}
+.crumb.current{color:var(--gold-hi);cursor:default}
+.crumb-sep{opacity:.45;font-size:.8rem;user-select:none}
+
+.exp-search-wrap{position:relative;width:min(100%,250px)}
+.exp-search-wrap input{
+  width:100%;height:34px;padding:0 12px 0 32px;border-radius:9px;
+  border:1px solid var(--line-soft);background:rgba(4,15,21,.76);
+  color:var(--ink);font-size:.85rem;outline:none
+}
+.exp-search-wrap input:focus{border-color:var(--gold)}
+.exp-search-ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.65;font-size:.82rem;pointer-events:none}
+
+/* Baris 2: Command Bar */
+.exp-cmd-row{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  padding:8px 14px;border-bottom:1px solid var(--line);background:rgba(12,34,40,.58)
+}
+.exp-cmd-left,.exp-cmd-right{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.cmd-btn{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;
+  border-radius:8px;border:1px solid var(--line-soft);background:rgba(214,185,116,.09);
+  color:var(--ink);font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none;transition:.14s
+}
+.cmd-btn:hover:not(:disabled){background:rgba(214,185,116,.22);border-color:var(--gold)}
+.cmd-btn.active{background:linear-gradient(135deg,#d6b974,#b59148);color:#0b1f24;border-color:transparent}
+.cmd-select{
+  height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line-soft);
+  background:rgba(4,15,21,.8);color:var(--ink);font-size:.82rem;font-weight:600;outline:none;cursor:pointer
+}
+.cmd-select:focus{border-color:var(--gold)}
+
+/* Baris 3: Body 3 Kolom (Sidebar | Center | Preview) */
+.exp-body{
+  display:grid;grid-template-columns:230px minmax(0,1fr) 330px;min-height:480px
+}
+.exp-body.no-preview{grid-template-columns:230px minmax(0,1fr)}
+
+/* Kolom Kiri: Sidebar Pohon Folder */
+.exp-sidebar{
+  border-right:1px solid var(--line-soft);background:rgba(7,22,28,.72);
+  display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;gap:12px;
+  overflow-y:auto;max-height:68vh
+}
+.side-group{display:grid;gap:3px}
+.side-sep{height:1px;background:var(--line-soft);margin:6px 4px}
+.side-item{
+  width:100%;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;
+  border:none;background:transparent;color:var(--ink2);font-size:.86rem;font-weight:500;
+  text-align:left;cursor:pointer;transition:.14s;position:relative
+}
+.side-item:hover{background:rgba(214,185,116,.11);color:var(--ink)}
+.side-item.active{background:rgba(214,185,116,.18);color:var(--gold-hi);font-weight:600}
+.side-item.active::before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--gold)
+}
+.side-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-chev{
+  width:16px;height:16px;display:inline-grid;place-items:center;font-size:.66rem;
+  opacity:.7;transition:transform .15s;flex:0 0 auto
+}
+.tree-chev.open{transform:rotate(90deg)}
+.tree-children{display:grid;gap:2px;padding-left:14px}
+.side-foot{
+  border-top:1px solid var(--line-soft);padding:10px 6px 2px;font-size:.75rem;color:var(--ink2);display:grid;gap:5px
+}
+.sync-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.sync-bar span{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--gold),var(--ok))}
+
+/* Kolom Tengah: Area Folder & File */
+.exp-main{
+  padding:16px 18px;overflow-y:auto;max-height:68vh;display:flex;flex-direction:column;gap:14px
+}
+.exp-head-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exp-head-title h2{margin:0;font:400 1.35rem "Young Serif",Georgia,serif;color:var(--ink)}
+.exp-head-title span{font-size:.82rem;color:var(--ink2)}
+.exp-sec-label{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700;margin:2px 0 8px}
+
+/* Kartu Folder Gaya Explorer */
+.exp-folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.f-card{
+  display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;
+  background:rgba(16,46,52,.72);border:1px solid rgba(214,185,116,.24);
+  color:var(--ink);cursor:pointer;transition:.15s;min-width:0;text-align:left
+}
+.f-card:hover{background:rgba(24,68,72,.9);border-color:var(--gold);transform:translateY(-1px)}
+.f-card.is-locked{border-color:rgba(245,194,107,.5);background:rgba(36,42,38,.78)}
+.f-icon{
+  position:relative;width:36px;height:36px;border-radius:9px;flex:0 0 auto;
+  display:grid;place-items:center;font-size:1.25rem;background:rgba(214,185,116,.18);color:#f0cf7b
+}
 .lock-dot{
-  position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;
-  display:grid;place-items:center;font-size:.66rem;background:#0a2229;border:1px solid var(--warn)
+  position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:50%;
+  display:grid;place-items:center;font-size:.62rem;background:#0a2229;border:1px solid var(--warn)
 }
 .lock-dot.open{border-color:var(--ok)}
-.d-meta{min-width:0;flex:1}
-.d-name{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.d-sub{font-size:.75rem;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.d-sub.locked-txt{color:var(--warn)}
-.d-sub.open-txt{color:var(--ok)}
-.d-lock-btn{flex:0 0 auto}
+.f-meta{flex:1;min-width:0}
+.f-name{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-sub{font-size:.74rem;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-sub.locked-txt{color:var(--warn)}
+.f-sub.open-txt{color:var(--ok)}
 
-.drive-list{display:grid;gap:6px}
-.drive-list .d-item{padding:9px 14px;border-radius:10px}
-.drive-list .d-item:hover{transform:none}
-.drive-list .d-right{display:flex;gap:14px;font-size:.78rem;color:var(--ink2);flex:0 0 auto}
-@media (max-width:600px){.drive-list .d-right{display:none}}
+/* Kartu File dengan Thumbnail (Grid View) */
+.exp-file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+.file-card{
+  position:relative;display:grid;grid-template-rows:110px auto;border-radius:12px;overflow:hidden;
+  background:rgba(14,42,48,.74);border:1px solid rgba(214,185,116,.22);
+  cursor:pointer;transition:.15s;text-align:left
+}
+.file-card:hover{border-color:var(--gold);background:rgba(20,58,64,.88);transform:translateY(-2px)}
+.file-card.selected{
+  border-color:var(--gold-hi);background:rgba(214,185,116,.16);
+  box-shadow:0 0 0 2px rgba(214,185,116,.38)
+}
+.sel-check{
+  position:absolute;top:7px;right:7px;z-index:3;width:22px;height:22px;border-radius:50%;
+  background:var(--gold);color:#0b1f24;font-weight:800;font-size:.76rem;
+  display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.4)
+}
+.file-card.selected .sel-check{display:grid}
+.file-thumb{
+  position:relative;width:100%;height:100%;background:rgba(5,16,22,.85);
+  display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line-soft)
+}
+.file-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.file-thumb-fallback{
+  width:52px;height:52px;border-radius:12px;display:grid;place-items:center;
+  font-weight:700;font-size:.85rem;letter-spacing:.04em
+}
+.file-info{padding:9px 10px;min-width:0}
+.file-info .f-name{font-size:.84rem;margin-bottom:2px}
+.file-info .f-sub{font-size:.73rem}
+
+/* Tampilan Daftar (List View) */
+.exp-list{display:grid;gap:5px}
+.exp-list-row{
+  display:grid;grid-template-columns:34px minmax(0,1fr) 90px 125px auto;align-items:center;gap:10px;
+  padding:8px 12px;border-radius:10px;background:rgba(14,42,48,.62);
+  border:1px solid rgba(214,185,116,.18);cursor:pointer;transition:.14s
+}
+.exp-list-row:hover{background:rgba(22,62,68,.88);border-color:var(--gold)}
+.exp-list-row.selected{border-color:var(--gold-hi);background:rgba(214,185,116,.18)}
+.exp-list-row.is-locked{border-color:rgba(245,194,107,.48)}
+.exp-list-col{font-size:.78rem;color:var(--ink2);white-space:nowrap}
+
+.ic-pdf{background:rgba(242,139,130,.2);color:#ff9e96}
+.ic-doc{background:rgba(130,177,255,.2);color:#9cc2ff}
+.ic-sheet{background:rgba(127,214,165,.2);color:#8be2b1}
+.ic-slide{background:rgba(245,194,107,.22);color:#ffd27d}
+.ic-img{background:rgba(206,147,216,.2);color:#e1aef0}
+.ic-def{background:rgba(214,185,116,.16);color:var(--gold-hi)}
+
+/* Kolom Kanan: Panel Pratinjau Dokumen */
+.exp-preview{
+  border-left:1px solid var(--line-soft);background:rgba(7,22,28,.78);
+  display:flex;flex-direction:column;max-height:68vh
+}
+.exp-body.no-preview .exp-preview{display:none}
+.exp-prev-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 14px;border-bottom:1px solid var(--line-soft)
+}
+.exp-prev-head strong{font-size:.88rem;color:var(--gold-hi)}
+.exp-prev-body{
+  flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px
+}
+.prev-stage{
+  width:100%;aspect-ratio:3/3.6;min-height:240px;border-radius:10px;overflow:hidden;
+  border:1px solid var(--line);background:#041016;display:grid;place-items:center
+}
+.prev-stage iframe{width:100%;height:100%;border:0;display:block}
+.prev-meta{display:grid;gap:4px;font-size:.8rem;color:var(--ink2)}
+.prev-meta strong{font-size:.95rem;color:var(--ink);word-break:break-word}
+.prev-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+
+/* Baris 4: Status Bar Bawah */
+.exp-status-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  padding:7px 14px;border-top:1px solid var(--line-soft);
+  background:rgba(6,19,25,.86);font-size:.77rem;color:var(--ink2)
+}
+.status-sync-ok{color:var(--ok);font-weight:600}
 
 .empty-box{
   text-align:center;padding:34px 18px;border-radius:12px;
-  border:1px dashed var(--line);color:var(--ink2);font-size:.92rem
+  border:1px dashed var(--line);color:var(--ink2);font-size:.9rem
+}
+
+/* Responsif Tablet & HP untuk File Explorer */
+@media (max-width:1060px){
+  .exp-body{grid-template-columns:205px minmax(0,1fr)}
+  .exp-preview{display:none!important}
+}
+@media (max-width:740px){
+  .mob-tree-btn{display:inline-grid}
+  .exp-body,.exp-body.no-preview{grid-template-columns:1fr}
+  .exp-sidebar{display:none;border-right:none;border-bottom:1px solid var(--line-soft);max-height:240px}
+  .exp-sidebar.mob-open{display:flex}
+  .exp-main{max-height:none;padding:14px}
+  .exp-list-row{grid-template-columns:34px minmax(0,1fr) auto}
+  .exp-list-col{display:none}
+  .exp-search-wrap{width:100%}
 }
 
 /* ===== KALKULATOR & GENERATOR ===== */
@@ -289,7 +473,7 @@ body.admin-on .card-admin-tools{display:flex}
   background:rgba(4,14,20,.85);color:var(--ink);font:400 .88rem/1.5 ui-monospace,Consolas,monospace
 }
 
-a:focus-visible,button:focus-visible,.d-item:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visible,.exp-list-row:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 
 /* ===== MODALS & FOTO THUMBNAIL ADMIN ===== */
 .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(3,10,16,.8);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
@@ -299,7 +483,7 @@ a:focus-visible,button:focus-visible,.d-item:focus-visible{outline:2px solid var
   padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:grid;gap:14px
 }
 .modal.wide{width:min(100%,980px)}
-.modal.preview-modal{width:min(100%,1020px);height:min(90vh,780px);grid-template-rows:auto 1fr}
+.modal.preview-modal{width:min(100%,1040px);height:min(90vh,780px);grid-template-rows:auto 1fr}
 .preview-frame{width:100%;height:100%;border:1px solid var(--line);border-radius:10px;background:#041016}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .modal-head h3{margin:0;font:400 1.2rem "Young Serif",Georgia,serif;color:var(--gold)}
@@ -324,12 +508,10 @@ td a{color:var(--gold-hi)}
   width:min(100%,300px);aspect-ratio:1/1;object-fit:cover;border-radius:16px;
   border:2px solid var(--gold);justify-self:center;display:block;background:#041016
 }
-.photo-zoom-meta{
-  text-align:center;display:grid;gap:4px;font-size:.88rem;color:var(--ink2)
-}
+.photo-zoom-meta{text-align:center;display:grid;gap:4px;font-size:.88rem;color:var(--ink2)}
 .photo-zoom-meta strong{color:var(--ink);font-size:1.05rem}
 
-@media (prefers-reduced-motion:reduce){.card,.d-item,.scan-thumb-btn{transition:none}.card:hover,.d-item:hover,.scan-thumb-btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.card,.f-card,.file-card,.scan-thumb-btn{transition:none}.card:hover,.f-card:hover,.file-card:hover,.scan-thumb-btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -351,7 +533,7 @@ td a{color:var(--gold-hi)}
       <button type="button" class="btn btn-lg" id="btnGoSignup">Daftar</button>
     </div>
 
-    <!-- 2. PANEL MASUK (AUTO FACE SCAN -> PASSWORD) -->
+    <!-- 2. PANEL MASUK -->
     <div id="panelLogin" class="form-grid hidden">
       <div class="panel-head">
         <h2>Masuk Akun</h2>
@@ -390,7 +572,7 @@ td a{color:var(--gold-hi)}
       </div>
     </div>
 
-    <!-- 3A. PANEL DAFTAR LANGKAH 1: ISI DATA -->
+    <!-- 3A. PANEL DAFTAR: ISI DATA -->
     <div id="panelSignup" class="form-grid hidden">
       <div class="panel-head">
         <h2>Daftar Akun Baru</h2>
@@ -424,7 +606,7 @@ td a{color:var(--gold-hi)}
       </form>
     </div>
 
-    <!-- 3B. PANEL DAFTAR LANGKAH 2: AUTO FACE SCAN & SIMPAN -->
+    <!-- 3B. PANEL DAFTAR: VERIFIKASI WAJAH OTOMATIS -->
     <div id="panelSuScan" class="form-grid hidden">
       <div class="panel-head">
         <h2>Verifikasi Wajah</h2>
@@ -501,7 +683,7 @@ td a{color:var(--gold-hi)}
     </button>
     <button type="button" class="card" style="--c:#8fb8c9" data-open-ws="dokumen">
       <h2>Dokumen</h2>
-      <p>Mirroring langsung file &amp; folder Google Drive dengan pratinjau di halaman.</p>
+      <p>Mirroring langsung file &amp; folder Google Drive bergaya File Explorer.</p>
       <span class="cta">Buka Dokumen →</span>
     </button>
   </main>
@@ -511,7 +693,7 @@ td a{color:var(--gold-hi)}
     <div class="ws-shell">
       <div class="ws-nav">
         <div class="ws-pills">
-          <button type="button" class="ws-pill" id="btnCloseWs">← Beranda</button>
+          <button type="button" class="ws-pill" id="btnCloseWs">Beranda</button>
           <button type="button" class="ws-pill" data-ws-tab="generator">Generator</button>
           <button type="button" class="ws-pill" data-ws-tab="kalkulator">Kalkulator Medis</button>
           <button type="button" class="ws-pill" data-ws-tab="dokumen">Dokumen</button>
@@ -519,7 +701,7 @@ td a{color:var(--gold-hi)}
       </div>
 
       <!-- ===== 1. WORKSPACE GENERATOR ===== -->
-      <div id="wsGenerator" class="form-grid hidden">
+      <div id="wsGenerator" class="ws-pad form-grid hidden">
         <div class="sub-pills">
           <button type="button" class="ws-pill active" data-gen-tab="tools">Koleksi Generator</button>
           <button type="button" class="ws-pill" data-gen-tab="soap">Generator SOAP Cepat</button>
@@ -554,7 +736,7 @@ td a{color:var(--gold-hi)}
       </div>
 
       <!-- ===== 2. WORKSPACE KALKULATOR MEDIS ===== -->
-      <div id="wsKalkulator" class="form-grid hidden">
+      <div id="wsKalkulator" class="ws-pad form-grid hidden">
         <div class="sub-pills" id="calcTabs">
           <button type="button" class="ws-pill active" data-calc="bmi">IMT &amp; BSA</button>
           <button type="button" class="ws-pill" data-calc="map">MAP &amp; Infus</button>
@@ -618,24 +800,84 @@ td a{color:var(--gold-hi)}
         </div>
       </div>
 
-      <!-- ===== 3. WORKSPACE DOKUMEN (GOOGLE DRIVE LIVE MIRROR + PASSWORD FOLDER) ===== -->
-      <div id="wsDokumen" class="form-grid hidden">
-        <div class="drive-toolbar">
-          <div class="breadcrumbs" id="driveBreadcrumbs"></div>
-          <div class="drive-controls">
-            <input type="search" id="driveSearch" class="drive-search" placeholder="Cari di folder ini…">
-            <select id="driveSort" class="drive-select">
-              <option value="name-asc">Nama A–Z</option>
-              <option value="name-desc">Nama Z–A</option>
-              <option value="date-desc">Terbaru</option>
-            </select>
-            <button type="button" class="btn btn-sm admin-only" id="btnLockCurrentFolder">🔒 Kunci Folder Ini</button>
-            <button type="button" class="btn btn-sm" id="btnDriveViewMode">Tampilan: Grid</button>
-            <button type="button" class="btn btn-sm" id="btnDriveRefresh">Muat Ulang</button>
+      <!-- ===== 3. WORKSPACE DOKUMEN (FILE EXPLORER 3 PANEL) ===== -->
+      <div id="wsDokumen" class="exp-root hidden">
+        <!-- Baris 1: Back/Forward/Up/Refresh + Address Bar + Search -->
+        <div class="exp-addr-row">
+          <div class="exp-nav-btns">
+            <button type="button" class="icon-btn mob-tree-btn" id="btnMobSidebar" title="Daftar Folder">☰</button>
+            <button type="button" class="icon-btn" id="btnExpBack" title="Mundur" disabled>←</button>
+            <button type="button" class="icon-btn" id="btnExpFwd" title="Maju" disabled>→</button>
+            <button type="button" class="icon-btn" id="btnExpUp" title="Naik satu tingkat" disabled>↑</button>
+            <button type="button" class="icon-btn" id="btnDriveRefresh" title="Muat ulang folder">↻</button>
+          </div>
+
+          <div class="exp-address" id="driveBreadcrumbs"></div>
+
+          <div class="exp-search-wrap">
+            <span class="exp-search-ic">🔍</span>
+            <input type="search" id="driveSearch" placeholder="Cari di folder ini…">
           </div>
         </div>
 
-        <div id="driveContent"></div>
+        <!-- Baris 2: Command Bar -->
+        <div class="exp-cmd-row">
+          <div class="exp-cmd-left">
+            <select id="driveSort" class="cmd-select" title="Urutkan">
+              <option value="name-asc">↕ Nama A–Z</option>
+              <option value="name-desc">↕ Nama Z–A</option>
+              <option value="date-desc">↕ Terbaru</option>
+              <option value="size-desc">↕ Ukuran Terbesar</option>
+            </select>
+            <button type="button" class="cmd-btn" id="btnDriveViewMode">⊞ Tampilan: Grid</button>
+            <button type="button" class="cmd-btn admin-only" id="btnLockCurrentFolder">🔓 Kunci Folder</button>
+            <a class="cmd-btn" id="btnOpenCurDrive" href="https://drive.google.com" target="_blank" rel="noopener">☁ Buka Drive</a>
+          </div>
+          <div class="exp-cmd-right">
+            <button type="button" class="cmd-btn active" id="btnTogglePreviewPane">👁 Pratinjau</button>
+          </div>
+        </div>
+
+        <!-- Baris 3: 3 Kolom Utama -->
+        <div class="exp-body" id="expBody">
+          <!-- Kolom Kiri: Sidebar Pohon Folder -->
+          <aside class="exp-sidebar" id="expSidebar">
+            <div class="side-group">
+              <button type="button" class="side-item" id="sideHomeBtn"><span>🏠</span><span class="side-name">Beranda</span></button>
+              <button type="button" class="side-item" id="sideRecentBtn"><span>🕒</span><span class="side-name">Terbaru</span></button>
+              <div class="side-sep"></div>
+              <div id="expTree" class="side-group"></div>
+            </div>
+            <div class="side-foot">
+              <div>Google Drive Terhubung</div>
+              <div class="sync-bar"><span></span></div>
+            </div>
+          </aside>
+
+          <!-- Kolom Tengah: Daftar Folder & File -->
+          <div class="exp-main">
+            <div class="exp-head-title">
+              <h2 id="expCurTitle">Dokumen</h2>
+              <span id="expCurCount">Memuat…</span>
+            </div>
+            <div id="driveContent"></div>
+          </div>
+
+          <!-- Kolom Kanan: Pratinjau Dokumen Langsung -->
+          <aside class="exp-preview" id="expPreviewPane">
+            <div class="exp-prev-head">
+              <strong>📄 Pratinjau Dokumen</strong>
+              <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:.82rem" id="btnCloseSidePreview" title="Tutup panel pratinjau">✕</button>
+            </div>
+            <div class="exp-prev-body" id="expPreviewBody"></div>
+          </aside>
+        </div>
+
+        <!-- Baris 4: Status Bar -->
+        <div class="exp-status-bar">
+          <span id="expStatusLeft">0 item • 0 dipilih</span>
+          <span class="status-sync-ok">● Sinkron Google Drive</span>
+        </div>
       </div>
     </div>
   </section>
@@ -762,7 +1004,7 @@ td a{color:var(--gold-hi)}
   </form>
 </div>
 
-<!-- ==================== MODAL PRATINJAU FILE GOOGLE DRIVE ==================== -->
+<!-- ==================== MODAL PRATINJAU LAYAR PENUH ==================== -->
 <div id="previewModal" class="modal-bg hidden">
   <div class="modal preview-modal">
     <div class="modal-head">
@@ -1007,7 +1249,7 @@ function frame(ts){
 requestAnimationFrame(frame);
 </script>
 
-<!-- ==================== SCRIPT 2: APPS SCRIPT + HIGH-ACCURACY FACE & GPS + ADMIN SCAN VIEW ==================== -->
+<!-- ==================== SCRIPT 2: APPS SCRIPT + FACE & GPS + FILE EXPLORER ==================== -->
 <script>
 (() => {
   const GAS_URL = 'https://script.google.com/macros/s/AKfycby2aYAJvNdNJi_L4M1d_BY-vUZqywaFyzN3Gof2PDLsvrVFtdhawlXKf1EF0ZZ6BPla/exec';
@@ -1015,11 +1257,11 @@ requestAnimationFrame(frame);
   const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
 
   // Tuning sensitivitas & akurasi pemindai wajah
-  const DETECT_CONF_LOGIN = 0.45;   // Sensitif di cahaya redup / kacamata
-  const DETECT_CONF_SIGNUP = 0.55;  // Ketat tapi tetap mudah saat daftar
-  const MATCH_THRESHOLD = 0.52;     // Toleran terhadap perubahan cahaya/ekspresi
-  const INSTANT_MATCH_DIST = 0.39;  // Sangat yakin -> langsung cocok 1 frame
-  const DUP_FACE_DIST = 0.43;       // Batas deteksi wajah ganda saat daftar
+  const DETECT_CONF_LOGIN = 0.45;
+  const DETECT_CONF_SIGNUP = 0.55;
+  const MATCH_THRESHOLD = 0.52;
+  const INSTANT_MATCH_DIST = 0.39;
+  const DUP_FACE_DIST = 0.43;
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
@@ -1045,21 +1287,32 @@ requestAnimationFrame(frame);
   let adminPassActive = '';
   let extractedLogo = null;
 
-  // Offscreen canvas untuk prapemrosesan wajah (auto low-light enhancement)
+  // Offscreen canvas untuk peningkatan cahaya rendah pada wajah
   const procCanvas = document.createElement('canvas');
   const procCtx = procCanvas.getContext('2d', { willReadFrequently: true });
 
-  // State Workspace, Drive Mirror & Kunci Folder
+  // State Workspace & File Explorer
   let activeWs = null;
-  let drivePath = [];
+  let drivePath = []; // [{ id, name }]
   let driveData = { folder: null, currentLock: null, folders: [], files: [] };
   let driveViewMode = 'grid';
+  let previewPaneOpen = window.innerWidth >= 1060;
+  let selectedFile = null;
+  let isRecentView = false;
   let unlockedFolders = {};
   let pendingUnlock = null;
 
+  // Navigasi History & Pohon Sidebar
+  let navHistory = [];
+  let navIndex = -1;
+  let treeRoot = null;
+  let treeChildren = {}; // { [folderId]: [{ id, name, locked }] }
+  let treeExpanded = {}; // { [folderId]: true }
+  let recentFilesMap = {}; // { [fileId]: fileObj }
+
   // State Pelacak Lokasi GPS Presisi Tinggi
   let gpsWatchId = null;
-  let bestGpsFix = null; // { lat, lon, acc, ts }
+  let bestGpsFix = null;
   let gpsFailed = false;
   let cachedGeoLabel = { key: '', label: '' };
 
@@ -1195,7 +1448,7 @@ requestAnimationFrame(frame);
     return true;
   })();
 
-  // ===== PEMINDAI LOKASI PRESISI TINGGI (CONTINUOUS GPS LOCK + OSM NOMINATIM) =====
+  // ===== PEMINDAI LOKASI PRESISI TINGGI =====
   function startGpsWatch() {
     if (!navigator.geolocation || gpsWatchId !== null) return;
     gpsFailed = false;
@@ -1206,19 +1459,14 @@ requestAnimationFrame(frame);
           const lat = pos.coords.latitude;
           const lon = pos.coords.longitude;
           const now = Date.now();
-          // Simpan jika belum ada fix, lebih akurat, atau fix lama sudah > 2 menit
           if (!bestGpsFix || acc <= bestGpsFix.acc || (now - bestGpsFix.ts) > 120000) {
             bestGpsFix = { lat, lon, acc, ts: now };
             LAT = lat; LON = lon; geoOk = true; loadWx();
           }
-          // Jika sudah super presisi (<= 15m), hentikan watch agar hemat baterai
           if (acc <= 15) stopGpsWatch();
         },
         (err) => {
-          if (err && err.code === 1) { // Permission denied
-            gpsFailed = true;
-            stopGpsWatch();
-          }
+          if (err && err.code === 1) { gpsFailed = true; stopGpsWatch(); }
         },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
@@ -1236,7 +1484,6 @@ requestAnimationFrame(frame);
     const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
     if (cachedGeoLabel.key === key && cachedGeoLabel.label) return cachedGeoLabel.label;
 
-    // 1. Prioritas: OpenStreetMap Nominatim (detail hingga jalan, kelurahan, kecamatan, kota)
     try {
       const r = await fetch(
         `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=id&zoom=18`,
@@ -1260,7 +1507,6 @@ requestAnimationFrame(frame);
       }
     } catch {}
 
-    // 2. Cadangan: BigDataCloud
     try {
       const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`);
       if (r.ok) {
@@ -1280,15 +1526,12 @@ requestAnimationFrame(frame);
 
   async function getHighAccuracyLocation(maxWaitMs = 4500) {
     startGpsWatch();
-
-    // Tunggu sampai dapat fix presisi (<= 30m) atau batas waktu habis
     const start = Date.now();
     while (!gpsFailed && (Date.now() - start) < maxWaitMs) {
       if (bestGpsFix && bestGpsFix.acc <= 30 && (Date.now() - bestGpsFix.ts) < 90000) break;
       await new Promise(r => setTimeout(r, 250));
     }
 
-    // Jika belum dapat dari watchPosition, coba sekali pancing getCurrentPosition
     if (!bestGpsFix && !gpsFailed && navigator.geolocation) {
       try {
         const pos = await new Promise((resolve, reject) => {
@@ -1297,10 +1540,8 @@ requestAnimationFrame(frame);
           });
         });
         bestGpsFix = {
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude,
-          acc: Math.round(pos.coords.accuracy || 0),
-          ts: Date.now()
+          lat: pos.coords.latitude, lon: pos.coords.longitude,
+          acc: Math.round(pos.coords.accuracy || 0), ts: Date.now()
         };
         LAT = bestGpsFix.lat; LON = bestGpsFix.lon; geoOk = true; loadWx();
       } catch {}
@@ -1318,8 +1559,7 @@ requestAnimationFrame(frame);
         const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=id');
         const j = await r.json();
         if (typeof j.latitude === 'number' && typeof j.longitude === 'number') {
-          lat = Number(j.latitude.toFixed(6));
-          lon = Number(j.longitude.toFixed(6));
+          lat = Number(j.latitude.toFixed(6)); lon = Number(j.longitude.toFixed(6));
         }
       } catch {}
     }
@@ -1327,18 +1567,16 @@ requestAnimationFrame(frame);
     const labelLoc = (typeof lat === 'number' && typeof lon === 'number')
       ? await reverseGeocodeAccurate(lat, lon)
       : 'Lokasi tidak diketahui';
-
     return { lat, lon, acc, source, label: labelLoc, time: new Date().toISOString() };
   }
 
-  // Mulai kunci GPS diam-diam bila izin lokasi sebelumnya sudah diberikan
   if (navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => {
       if (p.state === 'granted') startGpsWatch();
     }).catch(() => {});
   }
 
-  // ===== KONTROL KAMERA & PRAPEMROSESAN WAJAH (SENSITIF CAHAYA REDUP + AKURAT) =====
+  // ===== KONTROL KAMERA & PEMINDAI WAJAH =====
   function stopCamera() {
     camSessionId++;
     if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
@@ -1362,19 +1600,14 @@ requestAnimationFrame(frame);
     return true;
   }
 
-  // Siapkan frame di canvas offscreen + otomatis tingkatkan kecerahan jika ruangan redup
   function prepareScanFrame(videoEl) {
-    const vw = videoEl.videoWidth || 640;
-    const vh = videoEl.videoHeight || 480;
-    const targetW = Math.min(480, vw);
-    const targetH = Math.round((vh / vw) * targetW);
+    const vw = videoEl.videoWidth || 640, vh = videoEl.videoHeight || 480;
+    const targetW = Math.min(480, vw), targetH = Math.round((vh / vw) * targetW);
     if (procCanvas.width !== targetW || procCanvas.height !== targetH) {
-      procCanvas.width = targetW;
-      procCanvas.height = targetH;
+      procCanvas.width = targetW; procCanvas.height = targetH;
     }
     procCtx.drawImage(videoEl, 0, 0, targetW, targetH);
 
-    // Hitung rata-rata kecerahan di area tengah (wajah)
     const imgData = procCtx.getImageData(0, 0, targetW, targetH);
     const d = imgData.data;
     let sumLuma = 0, count = 0;
@@ -1389,7 +1622,6 @@ requestAnimationFrame(frame);
     }
     const avgLuma = count ? (sumLuma / count) : 128;
 
-    // Jika kondisi redup (avgLuma < 105), terapkan gamma & kontras ringan via LUT cepat
     if (avgLuma < 105) {
       const gamma = avgLuma < 55 ? 0.52 : avgLuma < 80 ? 0.65 : 0.78;
       const lut = new Uint8ClampedArray(256);
@@ -1399,9 +1631,7 @@ requestAnimationFrame(frame);
         lut[i] = v < 0 ? 0 : v > 255 ? 255 : v;
       }
       for (let i = 0; i < d.length; i += 4) {
-        d[i] = lut[d[i]];
-        d[i + 1] = lut[d[i + 1]];
-        d[i + 2] = lut[d[i + 2]];
+        d[i] = lut[d[i]]; d[i + 1] = lut[d[i + 1]]; d[i + 2] = lut[d[i + 2]];
       }
       procCtx.putImageData(imgData, 0, 0);
     }
@@ -1409,13 +1639,11 @@ requestAnimationFrame(frame);
     return { canvas: procCanvas, avgLuma, scaleX: vw / targetW, scaleY: vh / targetH };
   }
 
-  // Potong foto wajah pas di tengah kotak deteksi (rapi & tajam)
   function grabFaceCrop(videoEl, box, scaleX = 1, scaleY = 1) {
     const c = document.createElement('canvas');
     c.width = 160; c.height = 160;
     const g = c.getContext('2d');
     const vw = videoEl.videoWidth || 640, vh = videoEl.videoHeight || 480;
-
     let sx, sy, side;
     if (box) {
       const cx = (box.x + box.width / 2) * scaleX;
@@ -1424,19 +1652,15 @@ requestAnimationFrame(frame);
       sx = clamp(cx - side / 2, 0, Math.max(0, vw - side));
       sy = clamp(cy - side / 2, 0, Math.max(0, vh - side));
     } else {
-      side = Math.min(vw, vh);
-      sx = (vw - side) / 2;
-      sy = (vh - side) / 2;
+      side = Math.min(vw, vh); sx = (vw - side) / 2; sy = (vh - side) / 2;
     }
-
     g.translate(160, 0); g.scale(-1, 1);
     g.drawImage(videoEl, sx, sy, side, side, 0, 0, 160, 160);
     return c.toDataURL('image/jpeg', 0.68);
   }
 
   function drawFaceOverlay(canvasEl, srcW, srcH, det, ok) {
-    canvasEl.width = srcW;
-    canvasEl.height = srcH;
+    canvasEl.width = srcW; canvasEl.height = srcH;
     const g = canvasEl.getContext('2d');
     g.clearRect(0, 0, srcW, srcH);
     if (!det) return;
@@ -1464,25 +1688,21 @@ requestAnimationFrame(frame);
   }
 
   $('#btnGoLogin').addEventListener('click', () => {
-    detectedUser = null;
-    detectedLoginAvatar = '';
+    detectedUser = null; detectedLoginAvatar = '';
     $('#detectedAccountWrap').classList.add('hidden');
     $('#loginCamWrap').classList.remove('hidden');
     $('#loginPass').value = '';
     showAuthView('login');
-    startGpsWatch(); // Kunci GPS presisi berjalan sejak awal
+    startGpsWatch();
     startAutoLoginScan();
   });
 
-  $('#btnGoSignup').addEventListener('click', () => {
-    showAuthView('signup');
-    startGpsWatch(); // Kunci GPS presisi berjalan sejak awal
-  });
+  $('#btnGoSignup').addEventListener('click', () => { showAuthView('signup'); startGpsWatch(); });
   $('#btnBackFromLogin').addEventListener('click', () => showAuthView('choice'));
   $('#btnBackFromSignup').addEventListener('click', () => showAuthView('choice'));
   $('#btnBackToSuForm').addEventListener('click', () => showAuthView('signup'));
 
-  // ===== SIGN UP OTOMATIS (5 SAMPEL KONSISTEN + AUTO LOW-LIGHT) =====
+  // ===== SIGN UP OTOMATIS =====
   $('#signupDataForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const nama = $('#suNama').value.trim(), nim = $('#suNim').value.trim();
@@ -1526,9 +1746,7 @@ requestAnimationFrame(frame);
       $('#suPlaceholder').classList.add('hidden');
       $('#suCamStatus').textContent = 'Arahkan wajah ke dalam lingkaran…';
       const samples = [];
-      let bestSampleScore = 0;
-      let bestAvatar = '';
-      let busy = false;
+      let bestSampleScore = 0, bestAvatar = '', busy = false;
 
       scanTimer = setInterval(async () => {
         if (busy || mySession !== camSessionId || !v.videoWidth) return;
@@ -1555,8 +1773,7 @@ requestAnimationFrame(frame);
             return;
           }
 
-          const det = dets[0];
-          const box = det.detection.box;
+          const det = dets[0], box = det.detection.box;
           if (box.width < canvas.width * 0.17) {
             drawFaceOverlay($('#suCanvas'), canvas.width, canvas.height, det, false);
             $('#suRing').classList.remove('ok');
@@ -1564,10 +1781,8 @@ requestAnimationFrame(frame);
             return;
           }
 
-          // Pastikan sampel konsisten (tolak frame gerak/blur)
           if (samples.length > 0 && faceDist(samples[0], det.descriptor) > 0.38) {
-            samples.length = 0;
-            bestSampleScore = 0;
+            samples.length = 0; bestSampleScore = 0;
           }
 
           drawFaceOverlay($('#suCanvas'), canvas.width, canvas.height, det, true);
@@ -1628,11 +1843,10 @@ requestAnimationFrame(frame);
     }
   }
 
-  // ===== LOGIN OTOMATIS (SENSITIF LOW-LIGHT + KONFIRMASI 2 FRAME + TANGKAP FOTO LOGIN) =====
+  // ===== LOGIN OTOMATIS =====
   $('#btnRetryLoginCam').addEventListener('click', startAutoLoginScan);
   $('#btnRescanLogin').addEventListener('click', () => {
-    detectedUser = null;
-    detectedLoginAvatar = '';
+    detectedUser = null; detectedLoginAvatar = '';
     $('#detectedAccountWrap').classList.add('hidden');
     $('#loginCamWrap').classList.remove('hidden');
     $('#loginPass').value = '';
@@ -1664,9 +1878,7 @@ requestAnimationFrame(frame);
 
       $('#loginPlaceholder').classList.add('hidden');
       $('#loginCamStatus').textContent = 'Memindai wajah… Arahkan wajah ke dalam lingkaran';
-      let busy = false;
-      let lastCandidateId = '';
-      let confirmCount = 0;
+      let busy = false, lastCandidateId = '', confirmCount = 0;
 
       scanTimer = setInterval(async () => {
         if (busy || mySession !== camSessionId || !v.videoWidth) return;
@@ -1689,8 +1901,7 @@ requestAnimationFrame(frame);
             return;
           }
 
-          const det = dets[0];
-          const box = det.detection.box;
+          const det = dets[0], box = det.detection.box;
           if (box.width < canvas.width * 0.15) {
             drawFaceOverlay($('#loginCanvas'), canvas.width, canvas.height, det, false);
             $('#loginRing').classList.remove('ok');
@@ -1799,7 +2010,11 @@ requestAnimationFrame(frame);
 
     if (name === 'generator') renderGenCards();
     if (name === 'kalkulator') recalcAll();
-    if (name === 'dokumen' && !drivePath.length) loadDriveFolder('', true);
+    if (name === 'dokumen') {
+      syncPreviewPaneUI();
+      if (!drivePath.length) loadDriveFolder('', true);
+      else renderPreviewPane();
+    }
   }
 
   function closeWorkspace() {
@@ -1812,11 +2027,13 @@ requestAnimationFrame(frame);
   document.querySelectorAll('[data-open-ws]').forEach(b => b.addEventListener('click', () => openWorkspace(b.dataset.openWs)));
   document.querySelectorAll('[data-ws-tab]').forEach(b => b.addEventListener('click', () => openWorkspace(b.dataset.wsTab)));
   $('#btnCloseWs').addEventListener('click', closeWorkspace);
+  $('#sideHomeBtn').addEventListener('click', closeWorkspace);
 
   $('#btnLogout').addEventListener('click', () => {
     setAdminMode('');
     currentUser = null; detectedUser = null; detectedLoginAvatar = ''; pendingSignup = null;
-    drivePath = []; unlockedFolders = {};
+    drivePath = []; unlockedFolders = {}; navHistory = []; navIndex = -1;
+    treeRoot = null; treeChildren = {}; treeExpanded = {}; recentFilesMap = {}; selectedFile = null;
     sessionStorage.removeItem('b7_active_uid');
     $('#appShell').classList.add('hidden');
     $('#authOverlay').classList.remove('hidden');
@@ -1936,11 +2153,8 @@ requestAnimationFrame(frame);
     const depth = Math.max(0, parseFloat($('#kDepth').value) || 0);
     const fo2 = clamp((parseFloat($('#kFo2').value) || 21) / 100, 0.1, 1);
     const maxPpo2 = parseFloat($('#kPpo2Max').value) || 1.4;
-    const ata = 1 + depth / 10;
-    const ppo2 = ata * fo2;
-    const mod = ((maxPpo2 / fo2) - 1) * 10;
-    const fn2 = 1 - fo2;
-    const ead = (((fn2 / 0.79) * (depth + 10)) - 10);
+    const ata = 1 + depth / 10, ppo2 = ata * fo2, mod = ((maxPpo2 / fo2) - 1) * 10;
+    const fn2 = 1 - fo2, ead = (((fn2 / 0.79) * (depth + 10)) - 10);
     const ppo2Note = ppo2 > 1.6 ? 'Hati-hati risiko toksisitas O₂ (selam)' : ppo2 > 1.4 ? 'Zona dekompresi / HBOT' : 'Aman untuk selam';
     $('#resHbot').innerHTML =
       box('Tekanan Absolut', ata.toFixed(2) + ' ATA', `${(depth * 3.28084).toFixed(1)} fsw`) +
@@ -1951,7 +2165,7 @@ requestAnimationFrame(frame);
   $('#wsKalkulator').addEventListener('input', recalcAll);
   $('#wsKalkulator').addEventListener('change', recalcAll);
 
-  // ===== WORKSPACE 3: DOKUMEN (GOOGLE DRIVE LIVE MIRROR + PASSWORD FOLDER) =====
+  // ===== WORKSPACE 3: DOKUMEN (FILE EXPLORER 3 PANEL) =====
   function fmtBytes(b) {
     const n = Number(b || 0);
     if (!n) return 'Google File';
@@ -1963,14 +2177,168 @@ requestAnimationFrame(frame);
 
   function fileIconInfo(mime, name) {
     const m = String(mime || '').toLowerCase(), n = String(name || '').toLowerCase();
-    if (m.includes('pdf') || n.endsWith('.pdf')) return { cls: 'pdf', lbl: 'PDF' };
-    if (m.includes('document') || m.includes('word') || /\.(docx?|rtf)$/.test(n)) return { cls: 'doc', lbl: 'DOC' };
-    if (m.includes('spreadsheet') || m.includes('excel') || /\.(xlsx?|csv)$/.test(n)) return { cls: 'sheet', lbl: 'XLS' };
-    if (m.includes('presentation') || m.includes('powerpoint') || /\.(pptx?)$/.test(n)) return { cls: 'slide', lbl: 'PPT' };
-    if (m.startsWith('image/') || /\.(png|jpe?g|webp|gif|svg)$/.test(n)) return { cls: 'img', lbl: 'IMG' };
-    if (m.startsWith('video/') || /\.(mp4|mov|mkv|webm)$/.test(n)) return { cls: 'pdf', lbl: 'VID' };
-    if (m.includes('zip') || m.includes('rar') || /\.(zip|rar|7z)$/.test(n)) return { cls: '', lbl: 'ZIP' };
-    return { cls: '', lbl: 'FILE' };
+    if (m.includes('pdf') || n.endsWith('.pdf')) return { cls: 'ic-pdf', lbl: 'PDF' };
+    if (m.includes('document') || m.includes('word') || /\.(docx?|rtf)$/.test(n)) return { cls: 'ic-doc', lbl: 'DOC' };
+    if (m.includes('spreadsheet') || m.includes('excel') || /\.(xlsx?|csv)$/.test(n)) return { cls: 'ic-sheet', lbl: 'XLS' };
+    if (m.includes('presentation') || m.includes('powerpoint') || /\.(pptx?)$/.test(n)) return { cls: 'ic-slide', lbl: 'PPT' };
+    if (m.startsWith('image/') || /\.(png|jpe?g|webp|gif|svg)$/.test(n)) return { cls: 'ic-img', lbl: 'IMG' };
+    if (m.startsWith('video/') || /\.(mp4|mov|mkv|webm)$/.test(n)) return { cls: 'ic-pdf', lbl: 'VID' };
+    if (m.includes('zip') || m.includes('rar') || /\.(zip|rar|7z)$/.test(n)) return { cls: 'ic-def', lbl: 'ZIP' };
+    return { cls: 'ic-def', lbl: 'FILE' };
+  }
+
+  function syncPreviewPaneUI() {
+    $('#expBody').classList.toggle('no-preview', !previewPaneOpen);
+    $('#btnTogglePreviewPane').classList.toggle('active', previewPaneOpen);
+  }
+
+  function updateNavButtons() {
+    $('#btnExpBack').disabled = navIndex <= 0 && !isRecentView;
+    $('#btnExpFwd').disabled = navIndex < 0 || navIndex >= navHistory.length - 1 || isRecentView;
+    $('#btnExpUp').disabled = isRecentView || drivePath.length <= 1;
+  }
+
+  $('#btnMobSidebar').addEventListener('click', () => $('#expSidebar').classList.toggle('mob-open'));
+
+  $('#btnTogglePreviewPane').addEventListener('click', () => {
+    if (window.innerWidth < 1060) {
+      if (selectedFile) openFullscreenPreview(selectedFile);
+      return;
+    }
+    previewPaneOpen = !previewPaneOpen;
+    syncPreviewPaneUI();
+    if (previewPaneOpen) renderPreviewPane();
+  });
+
+  $('#btnCloseSidePreview').addEventListener('click', () => {
+    previewPaneOpen = false;
+    syncPreviewPaneUI();
+  });
+
+  $('#btnExpBack').addEventListener('click', () => {
+    if (isRecentView) {
+      isRecentView = false;
+      const curId = drivePath.length ? drivePath[drivePath.length - 1].id : '';
+      return loadDriveFolder(curId, !curId, false, true);
+    }
+    if (navIndex > 0) {
+      navIndex--;
+      loadDriveFolder(navHistory[navIndex], false, false, true);
+    }
+  });
+
+  $('#btnExpFwd').addEventListener('click', () => {
+    if (navIndex < navHistory.length - 1) {
+      navIndex++;
+      loadDriveFolder(navHistory[navIndex], false, false, true);
+    }
+  });
+
+  $('#btnExpUp').addEventListener('click', () => {
+    if (drivePath.length > 1) {
+      loadDriveFolder(drivePath[drivePath.length - 2].id);
+    }
+  });
+
+  $('#sideRecentBtn').addEventListener('click', () => {
+    isRecentView = true;
+    selectedFile = null;
+    $('#expSidebar').classList.remove('mob-open');
+    renderSidebarTree();
+    renderDriveBreadcrumbs();
+    renderDriveItems();
+    renderPreviewPane();
+    updateNavButtons();
+  });
+
+  function openFullscreenPreview(f) {
+    if (!f) return;
+    $('#previewTitle').textContent = f.name;
+    $('#previewFrame').src = f.previewUrl;
+    $('#previewDownload').href = f.downloadUrl;
+    $('#previewOpenDrive').href = f.url;
+    $('#previewModal').classList.remove('hidden');
+  }
+
+  function renderPreviewPane() {
+    const body = $('#expPreviewBody');
+    if (selectedFile) {
+      const f = selectedFile;
+      const ic = fileIconInfo(f.mime, f.name);
+      body.innerHTML = `
+        <div class="prev-stage">
+          <iframe src="${esc(f.previewUrl)}" allow="autoplay" title="${esc(f.name)}"></iframe>
+        </div>
+        <div class="prev-meta">
+          <strong>${esc(f.name)}</strong>
+          <span>Format: ${ic.lbl} • Ukuran: ${fmtBytes(f.size)}</span>
+          <span>Diperbarui: ${fmtDate(f.updated)}</span>
+        </div>
+        <div class="prev-actions">
+          <a class="btn btn-sm" href="${esc(f.downloadUrl)}" target="_blank" rel="noopener">⬇ Unduh</a>
+          <button type="button" class="btn btn-sm btn-primary" id="btnSideFullPreview">⛶ Layar Penuh</button>
+        </div>`;
+      $('#btnSideFullPreview')?.addEventListener('click', () => openFullscreenPreview(f));
+      return;
+    }
+
+    if (driveData.folder && !isRecentView) {
+      const locked = Boolean(driveData.currentLock && driveData.currentLock.enabled);
+      body.innerHTML = `
+        <div class="empty-box" style="padding:26px 14px">
+          <div style="font-size:2.2rem;margin-bottom:8px">${locked ? '🔒' : '📁'}</div>
+          <strong style="display:block;color:var(--ink);margin-bottom:4px">${esc(driveData.folder.name)}</strong>
+          <div style="font-size:.82rem;color:var(--ink2);margin-bottom:10px">
+            ${driveData.folders.length} folder • ${driveData.files.length} file
+          </div>
+          <div style="font-size:.78rem;color:var(--ink2)">
+            Klik 1× pada file untuk melihat pratinjau langsung di panel ini, atau klik 2× untuk layar penuh.
+          </div>
+        </div>`;
+    } else {
+      body.innerHTML = `<div class="empty-box" style="padding:26px 14px">Pilih file di sebelah kiri untuk menampilkan pratinjau dokumen.</div>`;
+    }
+  }
+
+  function renderSidebarTree() {
+    $('#sideRecentBtn').classList.toggle('active', isRecentView);
+    const wrap = $('#expTree');
+    if (!treeRoot) { wrap.innerHTML = ''; return; }
+    const activeId = (!isRecentView && driveData.folder) ? driveData.folder.id : '';
+
+    const buildNode = (node, isRoot = false) => {
+      const kids = treeChildren[node.id] || [];
+      const hasKnownKids = kids.length > 0;
+      const expanded = Boolean(treeExpanded[node.id]);
+      const isActive = node.id === activeId;
+      const lockBadge = node.locked ? '<span style="font-size:.74rem;opacity:.85">🔒</span>' : '';
+      return `
+        <div>
+          <button type="button" class="side-item ${isActive ? 'active' : ''}" data-tree-open="${esc(node.id)}">
+            <span class="tree-chev ${expanded ? 'open' : ''}" data-tree-toggle="${esc(node.id)}">${hasKnownKids || isRoot ? '▸' : ''}</span>
+            <span>${isRoot ? '🗂️' : '📁'}</span>
+            <span class="side-name" title="${esc(node.name)}">${esc(node.name)}</span>
+            ${lockBadge}
+          </button>
+          ${expanded && kids.length ? `<div class="tree-children">${kids.map(k => buildNode(k, false)).join('')}</div>` : ''}
+        </div>`;
+    };
+
+    wrap.innerHTML = buildNode(treeRoot, true);
+
+    wrap.querySelectorAll('[data-tree-toggle]').forEach(ch => ch.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = ch.dataset.treeToggle;
+      treeExpanded[id] = !treeExpanded[id];
+      renderSidebarTree();
+    }));
+
+    wrap.querySelectorAll('[data-tree-open]').forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset.treeOpen;
+      isRecentView = false;
+      $('#expSidebar').classList.remove('mob-open');
+      loadDriveFolder(id, id === treeRoot.id);
+    }));
   }
 
   function openFolderPassPrompt(lockedFolderId, lockedFolderName, targetFolderId, resetRoot, errMsg = '') {
@@ -2050,15 +2418,12 @@ requestAnimationFrame(frame);
       await apiPost({
         action: 'setFolderLock',
         adminPass: adminPassActive,
-        folderId,
-        folderName,
-        enabled,
-        password
+        folderId, folderName, enabled, password
       });
       delete unlockedFolders[folderId];
       $('#adminFolderLockModal').classList.add('hidden');
       const curId = drivePath.length ? drivePath[drivePath.length - 1].id : '';
-      loadDriveFolder(curId, !curId);
+      loadDriveFolder(curId, !curId, false, true);
     } catch (err) {
       showMsg('aflMsg', err.message, 'err');
     } finally {
@@ -2066,9 +2431,12 @@ requestAnimationFrame(frame);
     }
   });
 
-  async function loadDriveFolder(folderId = '', resetRoot = false, fromModal = false) {
+  async function loadDriveFolder(folderId = '', resetRoot = false, fromModal = false, fromHistory = false) {
+    isRecentView = false;
+    selectedFile = null;
     if (!fromModal) {
       $('#driveContent').innerHTML = '<div class="empty-box">Memuat isi folder langsung dari Google Drive…</div>';
+      $('#expCurCount').textContent = 'Memuat…';
     }
     try {
       const res = await apiPost({
@@ -2083,6 +2451,16 @@ requestAnimationFrame(frame);
         folders: res.folders || [],
         files: res.files || []
       };
+
+      // Simpan untuk Sidebar Tree & Terbaru
+      if (resetRoot || !treeRoot) {
+        treeRoot = { id: res.folder.id, name: res.folder.name };
+      }
+      treeChildren[res.folder.id] = driveData.folders.map(f => ({ id: f.id, name: f.name, locked: f.locked }));
+      treeExpanded[res.folder.id] = true;
+      driveData.files.forEach(fl => { recentFilesMap[fl.id] = fl; });
+
+      // Update breadcrumb path
       if (resetRoot || !drivePath.length) {
         drivePath = [{ id: res.folder.id, name: res.folder.name }];
       } else {
@@ -2090,9 +2468,23 @@ requestAnimationFrame(frame);
         if (idx >= 0) drivePath = drivePath.slice(0, idx + 1);
         else drivePath.push({ id: res.folder.id, name: res.folder.name });
       }
+
+      // Update Back/Forward history
+      if (!fromHistory) {
+        if (navHistory[navIndex] !== res.folder.id) {
+          navHistory = navHistory.slice(0, navIndex + 1);
+          navHistory.push(res.folder.id);
+          navIndex = navHistory.length - 1;
+        }
+      }
+
+      if (res.folder.url) $('#btnOpenCurDrive').href = res.folder.url;
       updateCurrentFolderLockBtn();
+      updateNavButtons();
+      renderSidebarTree();
       renderDriveBreadcrumbs();
       renderDriveItems();
+      renderPreviewPane();
       return true;
     } catch (err) {
       if (err.code === 'FOLDER_LOCKED' && err.data) {
@@ -2122,15 +2514,19 @@ requestAnimationFrame(frame);
     const btn = $('#btnLockCurrentFolder');
     if (!driveData.folder) return;
     const isLocked = Boolean(driveData.currentLock && driveData.currentLock.enabled);
-    btn.textContent = isLocked ? '🔒 Folder Ini Terkunci' : '🔓 Kunci Folder Ini';
+    btn.textContent = isLocked ? '🔒 Folder Terkunci' : '🔓 Kunci Folder';
   }
 
   function renderDriveBreadcrumbs() {
     const el = $('#driveBreadcrumbs');
-    if (!drivePath.length) { el.innerHTML = '<span class="crumb current">Dokumen Google Drive</span>'; return; }
+    if (isRecentView) {
+      el.innerHTML = `<span class="crumb current">🕒 File Terbaru</span>`;
+      return;
+    }
+    if (!drivePath.length) { el.innerHTML = '<span class="crumb current">Baronauts7 Drive</span>'; return; }
     el.innerHTML = drivePath.map((p, i) => {
       const last = i === drivePath.length - 1;
-      return `${i > 0 ? '<span style="opacity:.5">/</span>' : ''}<button type="button" class="crumb ${last ? 'current' : ''}" data-crumb="${esc(p.id)}" ${last ? 'disabled' : ''}>${i === 0 ? '📁 ' : ''}${esc(p.name)}</button>`;
+      return `${i > 0 ? '<span class="crumb-sep">›</span>' : ''}<button type="button" class="crumb ${last ? 'current' : ''}" data-crumb="${esc(p.id)}" ${last ? 'disabled' : ''}>${i === 0 ? '🗂️ ' : ''}${esc(p.name)}</button>`;
     }).join('');
     el.querySelectorAll('[data-crumb]:not([disabled])').forEach(b => b.addEventListener('click', () => loadDriveFolder(b.dataset.crumb)));
   }
@@ -2141,58 +2537,103 @@ requestAnimationFrame(frame);
     const sorter = (a, b) => {
       if (sort === 'name-desc') return b.name.localeCompare(a.name, 'id', { numeric: true });
       if (sort === 'date-desc') return new Date(b.updated) - new Date(a.updated);
+      if (sort === 'size-desc') return Number(b.size || 0) - Number(a.size || 0);
       return a.name.localeCompare(b.name, 'id', { numeric: true });
     };
 
-    const folders = driveData.folders.filter(f => !q || f.name.toLowerCase().includes(q)).sort(sorter);
-    const files = driveData.files.filter(f => !q || f.name.toLowerCase().includes(q)).sort(sorter);
+    const rawFolders = isRecentView ? [] : driveData.folders;
+    const rawFiles = isRecentView ? Object.values(recentFilesMap) : driveData.files;
 
-    if (!folders.length && !files.length) {
-      $('#driveContent').innerHTML = `<div class="empty-box">${q ? 'Tidak ada file atau folder yang cocok dengan pencarian.' : 'Folder ini masih kosong.'}</div>`;
+    const folders = rawFolders.filter(f => !q || f.name.toLowerCase().includes(q)).sort(sorter);
+    const files = rawFiles.filter(f => !q || f.name.toLowerCase().includes(q)).sort(sorter);
+    const total = folders.length + files.length;
+
+    $('#expCurTitle').textContent = isRecentView ? 'File Terbaru' : (driveData.folder?.name || 'Dokumen');
+    $('#expCurCount').textContent = `${total} item`;
+    $('#expStatusLeft').textContent = `${total} item • ${selectedFile ? '1 dipilih' : '0 dipilih'}`;
+
+    if (!total) {
+      $('#driveContent').innerHTML = `<div class="empty-box">${q ? 'Tidak ada file atau folder yang cocok dengan pencarian.' : (isRecentView ? 'Buka beberapa folder terlebih dahulu untuk mengisi daftar Terbaru.' : 'Folder ini masih kosong.')}</div>`;
       return;
     }
 
-    const clsWrap = driveViewMode === 'list' ? 'drive-list' : 'drive-grid';
     let html = '';
 
-    if (folders.length) {
-      html += `<div class="drive-sec-title">Folder (${folders.length})</div><div class="${clsWrap}">` +
-        folders.map(f => {
-          const isUnlocked = Boolean(unlockedFolders[f.id]);
-          const badge = f.locked
-            ? `<span class="lock-dot ${isUnlocked ? 'open' : ''}" title="${isUnlocked ? 'Terbuka di sesi ini' : 'Dilindungi password'}">${isUnlocked ? '🔓' : '🔒'}</span>`
-            : '';
-          const subText = f.locked
-            ? (isUnlocked ? 'Terbuka di sesi ini' : 'Terkunci • Butuh password')
-            : `Diubah ${fmtDate(f.updated)}`;
-          const subCls = f.locked ? (isUnlocked ? 'open-txt' : 'locked-txt') : '';
-          return `
-            <div class="d-item ${f.locked ? 'is-locked' : ''}" role="button" tabindex="0" data-open-folder="${esc(f.id)}">
-              <div class="d-icon folder">📁${badge}</div>
-              <div class="d-meta">
-                <div class="d-name" title="${esc(f.name)}">${esc(f.name)}</div>
-                <div class="d-sub ${subCls}">${subText}</div>
-              </div>
-              ${driveViewMode === 'list' ? `<div class="d-right"><span>${f.locked ? 'Terkunci' : 'Folder'}</span><span>${fmtDate(f.updated)}</span></div>` : ''}
-              <button type="button" class="btn btn-xs d-lock-btn admin-only" data-lock-folder="${esc(f.id)}" title="Atur password folder">${f.locked ? '🔒 Ubah' : '🔓 Kunci'}</button>
-            </div>`;
-        }).join('') + `</div>`;
-    }
+    if (driveViewMode === 'grid') {
+      if (folders.length) {
+        html += `<div class="exp-sec-label">Folder (${folders.length})</div><div class="exp-folder-grid">` +
+          folders.map(f => {
+            const isUnlocked = Boolean(unlockedFolders[f.id]);
+            const badge = f.locked
+              ? `<span class="lock-dot ${isUnlocked ? 'open' : ''}">${isUnlocked ? '🔓' : '🔒'}</span>`
+              : '';
+            const subTxt = f.locked ? (isUnlocked ? 'Terbuka di sesi ini' : 'Terkunci • Password') : fmtDate(f.updated);
+            const subCls = f.locked ? (isUnlocked ? 'open-txt' : 'locked-txt') : '';
+            return `
+              <div class="f-card ${f.locked ? 'is-locked' : ''}" role="button" tabindex="0" data-open-folder="${esc(f.id)}">
+                <div class="f-icon">📁${badge}</div>
+                <div class="f-meta">
+                  <div class="f-name" title="${esc(f.name)}">${esc(f.name)}</div>
+                  <div class="f-sub ${subCls}">${subTxt}</div>
+                </div>
+                <button type="button" class="btn btn-xs admin-only" data-lock-folder="${esc(f.id)}" title="Atur password folder">${f.locked ? '🔒' : '🔓'}</button>
+              </div>`;
+          }).join('') + `</div>`;
+      }
 
-    if (files.length) {
-      html += `<div class="drive-sec-title" style="margin-top:14px">File (${files.length})</div><div class="${clsWrap}">` +
-        files.map(f => {
-          const ic = fileIconInfo(f.mime, f.name);
-          return `
-            <div class="d-item" role="button" tabindex="0" data-open-file="${esc(f.id)}">
-              <div class="d-icon ${ic.cls}" style="font-size:.76rem">${ic.lbl}</div>
-              <div class="d-meta">
-                <div class="d-name" title="${esc(f.name)}">${esc(f.name)}</div>
-                <div class="d-sub">${fmtBytes(f.size)} • ${fmtDate(f.updated)}</div>
-              </div>
-              ${driveViewMode === 'list' ? `<div class="d-right"><span>${fmtBytes(f.size)}</span><span>${fmtDate(f.updated)}</span></div>` : ''}
-            </div>`;
-        }).join('') + `</div>`;
+      if (files.length) {
+        html += `<div class="exp-sec-label" style="margin-top:${folders.length ? '14px' : '2px'}">File (${files.length})</div><div class="exp-file-grid">` +
+          files.map(f => {
+            const ic = fileIconInfo(f.mime, f.name);
+            const isSel = selectedFile && selectedFile.id === f.id;
+            const thumbUrl = `https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w400`;
+            return `
+              <div class="file-card ${isSel ? 'selected' : ''}" role="button" tabindex="0" data-select-file="${esc(f.id)}">
+                <span class="sel-check">✓</span>
+                <div class="file-thumb">
+                  <img src="${thumbUrl}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                  <div class="file-thumb-fallback ${ic.cls}" style="display:none">${ic.lbl}</div>
+                </div>
+                <div class="file-info">
+                  <div class="f-name" title="${esc(f.name)}">${esc(f.name)}</div>
+                  <div class="f-sub">${ic.lbl} • ${fmtBytes(f.size)}</div>
+                </div>
+              </div>`;
+          }).join('') + `</div>`;
+      }
+    } else {
+      // Tampilan Daftar (List View)
+      html += `<div class="exp-list">`;
+      folders.forEach(f => {
+        const isUnlocked = Boolean(unlockedFolders[f.id]);
+        html += `
+          <div class="exp-list-row ${f.locked ? 'is-locked' : ''}" role="button" tabindex="0" data-open-folder="${esc(f.id)}">
+            <div class="f-icon" style="width:32px;height:32px;font-size:1rem">📁</div>
+            <div class="f-meta">
+              <div class="f-name" title="${esc(f.name)}">${esc(f.name)}</div>
+              <div class="f-sub ${f.locked ? (isUnlocked ? 'open-txt' : 'locked-txt') : ''}">${f.locked ? (isUnlocked ? 'Terbuka' : 'Terkunci') : 'Folder'}</div>
+            </div>
+            <div class="exp-list-col">—</div>
+            <div class="exp-list-col">${fmtDate(f.updated)}</div>
+            <button type="button" class="btn btn-xs admin-only" data-lock-folder="${esc(f.id)}" title="Atur password folder">${f.locked ? '🔒 Ubah' : '🔓 Kunci'}</button>
+          </div>`;
+      });
+      files.forEach(f => {
+        const ic = fileIconInfo(f.mime, f.name);
+        const isSel = selectedFile && selectedFile.id === f.id;
+        html += `
+          <div class="exp-list-row ${isSel ? 'selected' : ''}" role="button" tabindex="0" data-select-file="${esc(f.id)}">
+            <div class="file-thumb-fallback ${ic.cls}" style="width:32px;height:32px;border-radius:8px;font-size:.7rem">${ic.lbl}</div>
+            <div class="f-meta">
+              <div class="f-name" title="${esc(f.name)}">${esc(f.name)}</div>
+              <div class="f-sub">${ic.lbl} • ${fmtBytes(f.size)}</div>
+            </div>
+            <div class="exp-list-col">${fmtBytes(f.size)}</div>
+            <div class="exp-list-col">${fmtDate(f.updated)}</div>
+            <button type="button" class="btn btn-xs" data-full-file="${esc(f.id)}">Buka</button>
+          </div>`;
+      });
+      html += `</div>`;
     }
 
     $('#driveContent').innerHTML = html;
@@ -2223,20 +2664,40 @@ requestAnimationFrame(frame);
       });
     });
 
-    const triggerFile = (fid) => {
-      const f = driveData.files.find(x => x.id === fid);
+    const allFilesPool = isRecentView ? Object.values(recentFilesMap) : driveData.files;
+
+    const handleSelectFile = (fid) => {
+      const f = allFilesPool.find(x => x.id === fid);
       if (!f) return;
-      $('#previewTitle').textContent = f.name;
-      $('#previewFrame').src = f.previewUrl;
-      $('#previewDownload').href = f.downloadUrl;
-      $('#previewOpenDrive').href = f.url;
-      $('#previewModal').classList.remove('hidden');
+      selectedFile = f;
+      if (window.innerWidth < 1060) {
+        openFullscreenPreview(f);
+      } else {
+        if (!previewPaneOpen) {
+          previewPaneOpen = true;
+          syncPreviewPaneUI();
+        }
+        renderDriveItems();
+        renderPreviewPane();
+      }
     };
 
-    $('#driveContent').querySelectorAll('[data-open-file]').forEach(el => {
-      el.addEventListener('click', () => triggerFile(el.dataset.openFile));
+    $('#driveContent').querySelectorAll('[data-select-file]').forEach(el => {
+      el.addEventListener('click', () => handleSelectFile(el.dataset.selectFile));
+      el.addEventListener('dblclick', () => {
+        const f = allFilesPool.find(x => x.id === el.dataset.selectFile);
+        if (f) openFullscreenPreview(f);
+      });
       el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerFile(el.dataset.openFile); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSelectFile(el.dataset.selectFile); }
+      });
+    });
+
+    $('#driveContent').querySelectorAll('[data-full-file]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const f = allFilesPool.find(x => x.id === btn.dataset.fullFile);
+        if (f) openFullscreenPreview(f);
       });
     });
   }
@@ -2249,12 +2710,13 @@ requestAnimationFrame(frame);
   $('#driveSort').addEventListener('change', renderDriveItems);
   $('#btnDriveViewMode').addEventListener('click', () => {
     driveViewMode = driveViewMode === 'grid' ? 'list' : 'grid';
-    $('#btnDriveViewMode').textContent = driveViewMode === 'grid' ? 'Tampilan: Grid' : 'Tampilan: Daftar';
+    $('#btnDriveViewMode').textContent = driveViewMode === 'grid' ? '⊞ Tampilan: Grid' : '☰ Tampilan: Daftar';
     renderDriveItems();
   });
   $('#btnDriveRefresh').addEventListener('click', () => {
+    if (isRecentView) return renderDriveItems();
     const curId = drivePath.length ? drivePath[drivePath.length - 1].id : '';
-    loadDriveFolder(curId, !curId);
+    loadDriveFolder(curId, !curId, false, true);
   });
 
   // ===== MODE ADMIN =====
@@ -2264,9 +2726,9 @@ requestAnimationFrame(frame);
     document.body.classList.toggle('admin-on', on);
     $('#btnAdminToggle').textContent = on ? 'Panel Admin' : 'Mode Admin';
     renderGenCards();
-    if (activeWs === 'dokumen') {
+    if (activeWs === 'dokumen' && !isRecentView) {
       const curId = drivePath.length ? drivePath[drivePath.length - 1].id : '';
-      loadDriveFolder(curId, !curId);
+      loadDriveFolder(curId, !curId, false, true);
     }
   }
 
@@ -2310,7 +2772,7 @@ requestAnimationFrame(frame);
     try {
       const res = await apiPost({ action: 'saveSettings', adminPass: adminPassActive, settings: { drive_root_id: raw } });
       settingsCache = { ...settingsCache, ...(res.settings || {}) };
-      drivePath = [];
+      drivePath = []; treeRoot = null; treeChildren = {}; treeExpanded = {}; navHistory = []; navIndex = -1;
       $('#driveRootModal').classList.add('hidden');
       openWorkspace('dokumen');
       loadDriveFolder('', true);
@@ -2363,7 +2825,7 @@ requestAnimationFrame(frame);
     clone.querySelector('#panelSignup')?.classList.add('hidden');
     clone.querySelector('#panelSuScan')?.classList.add('hidden');
     clone.querySelectorAll('.modal-bg').forEach(m => m.classList.add('hidden'));
-    ['genCardsGrid', 'driveContent', 'driveBreadcrumbs', 'usersTableWrap', 'logsTableWrap', 'authBrand', 'heroBrandWrap'].forEach(id => {
+    ['genCardsGrid', 'driveContent', 'driveBreadcrumbs', 'expTree', 'expPreviewBody', 'usersTableWrap', 'logsTableWrap', 'authBrand', 'heroBrandWrap'].forEach(id => {
       const el = clone.querySelector('#' + id); if (el) el.innerHTML = '';
     });
     const raw = '<!DOCTYPE html>\n' + clone.outerHTML;
