@@ -35,13 +35,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* AUTH */
 #authOverlay{position:relative;z-index:10;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
-.auth-card{width:min(100%,480px);background:var(--glass-dark);border:1px solid var(--line);border-radius:18px;padding:24px 22px;backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);box-shadow:0 24px 64px rgba(0,0,0,.52);display:grid;gap:16px}
-.auth-head{display:grid;justify-items:center;text-align:center;gap:6px}.auth-head .brand{background:transparent;border:none;padding:0;backdrop-filter:none;justify-content:center}.auth-head .emb{height:64px}.auth-head .wm{height:22px}.auth-sub{margin:0;font-size:.86rem;color:var(--ink2)}
+.auth-card{width:min(100%,480px);background:var(--glass-dark);border:1px solid var(--line);border-radius:18px;padding:24px 22px;backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);box-shadow:0 24px 64px rgba(0,0,0,.52);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.auth-card>*{min-width:0}
+.auth-head{display:grid;justify-items:center;text-align:center;gap:6px}.auth-head .brand{background:transparent;border:none;padding:0;backdrop-filter:none;justify-content:center;max-width:100%}.auth-head .emb{height:64px}.auth-head .wm{height:22px}.auth-sub{margin:0;font-size:.86rem;color:var(--ink2)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head h2{margin:0;font:400 1.15rem "Young Serif",Georgia,serif;color:var(--gold)}
 .choice-actions{display:grid;gap:10px;margin-top:4px}
-.gps-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;border-radius:10px;background:rgba(6,20,26,.7);border:1px solid var(--line-soft);font-size:.77rem;color:var(--ink2)}
+.gps-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;width:100%;overflow:hidden;padding:7px 11px;border-radius:10px;background:rgba(6,20,26,.7);border:1px solid var(--line-soft);font-size:.77rem;color:var(--ink2)}
 .gps-pill.ok{border-color:rgba(127,214,165,.45);color:#c8f7dc}
 .gps-pill span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gps-pill button{flex:0 0 auto;white-space:nowrap}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(6,20,26,.6);padding:4px;border-radius:12px;border:1px solid var(--line)}
 .tab-btn{padding:9px 12px;border:none;border-radius:9px;background:transparent;color:var(--ink2);font-weight:600;font-size:.88rem;cursor:pointer;transition:.16s}.tab-btn.active{background:rgba(214,185,116,.22);color:var(--gold-hi)}
 .form-grid{display:grid;gap:12px}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -629,10 +631,9 @@ requestAnimationFrame(frame);
   const EMBEDDED_LOGO = { favicon:'', emb:'', wm:'', tag:'' };
   const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
 
-  // Tuning sensitivitas wajah (dual-pass SSD + TinyFaceDetector + multi-pose)
   const DETECT_CONF_LOGIN = 0.38, DETECT_CONF_SIGNUP = 0.48, TINY_SCORE_LOGIN = 0.34, TINY_SCORE_SIGNUP = 0.42;
   const MATCH_THRESHOLD = 0.54, INSTANT_MATCH_DIST = 0.41, DUP_FACE_DIST = 0.43;
-  const FOLDER_CACHE_TTL = 180000; // 3 menit cache memori browser
+  const FOLDER_CACHE_TTL = 180000;
   const LS_BOOT_KEY = 'b7_boot_cache_v2';
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
@@ -660,7 +661,6 @@ requestAnimationFrame(frame);
     return 'fb_' + (h >>> 0).toString(16);
   }
 
-  // Mendukung format descriptor lama (1 vektor) maupun baru (multi-pose array of vectors)
   function normalizeDescriptors(desc) {
     if (!Array.isArray(desc) || !desc.length) return [];
     if (Array.isArray(desc[0])) return desc.filter(v => Array.isArray(v) && v.length === 128);
@@ -702,7 +702,6 @@ requestAnimationFrame(frame);
     else { w.classList.remove('hidden'); w.classList.add('show'); }
   }
 
-  // ===== INSTANT BOOTSTRAP CACHE (LOCALSTORAGE) =====
   function saveBootCache(data) {
     try {
       localStorage.setItem(LS_BOOT_KEY, JSON.stringify({
@@ -715,7 +714,6 @@ requestAnimationFrame(frame);
       }));
     } catch {
       try {
-        // Jika melebihi kuota localStorage karena ukuran logo/avatar, simpan versi ringan tanpa logo
         const slimSet = { ...(data.settings||{}), logo_favicon:'', logo_emb:'', logo_wm:'', logo_tag:'' };
         localStorage.setItem(LS_BOOT_KEY, JSON.stringify({ ts:Date.now(), aiConfigured:Boolean(data.aiConfigured), aiModel:data.aiModel||'gemini-3.5-flash-lite', cards:data.cards||[], settings:slimSet, users:data.users||[] }));
       } catch {}
@@ -763,7 +761,6 @@ requestAnimationFrame(frame);
     } catch (e) { console.error(e); return false; }
   })();
 
-  // Preload 4 model deteksi wajah (SSD + TinyFaceDetector + Landmark + Recognition) secara paralel
   let modelsPromise = null;
   function loadFaceModels() {
     if (modelsPromise) return modelsPromise;
@@ -937,7 +934,6 @@ requestAnimationFrame(frame);
     activeStream = stream; videoEl.srcObject = stream; await videoEl.play(); return true;
   }
 
-  // Normalisasi kontras & gamma lokal agar wajah tetap jelas saat gelap atau backlight
   function prepareScanFrame(v) {
     const vw=v.videoWidth||640, vh=v.videoHeight||480, tw=Math.min(512,vw), th=Math.round((vh/vw)*tw);
     if (procCanvas.width!==tw || procCanvas.height!==th){ procCanvas.width=tw; procCanvas.height=th; }
@@ -971,7 +967,6 @@ requestAnimationFrame(frame);
     return { canvas:procCanvas, avgLuma, scaleX:vw/tw, scaleY:vh/th };
   }
 
-  // Dual-pass face detector: SSD Mobilenet v1 utama -> TinyFaceDetector jika belum tertangkap
   async function detectFacesDual(canvas, isSignup) {
     let dets = await faceapi
       .detectAllFaces(canvas, new faceapi.SsdMobilenetv1Options({ minConfidence: isSignup ? DETECT_CONF_SIGNUP : DETECT_CONF_LOGIN }))
@@ -1087,7 +1082,6 @@ requestAnimationFrame(frame);
     stopCamera(); const sId=camSessionId; showMsg('authMsg',''); $('#btnRetryLoginCam').classList.add('hidden'); $('#loginRing').classList.remove('ok');
     $('#loginPlaceholder').classList.remove('hidden'); $('#loginPlaceholder').textContent='Menyiapkan kamera…'; $('#loginCamStatus').textContent='Mempersiapkan…';
     try {
-      // Mulai kamera & model secepat mungkin; gunakan cache user jika sudah ada sambil tunggu bootstrap jika kosong
       const waitUsers = usersCache.length ? Promise.resolve(true) : bootstrapPromise;
       await Promise.all([waitUsers, loadFaceModels()]);
       if (sId!==camSessionId) return;
@@ -1167,7 +1161,6 @@ requestAnimationFrame(frame);
     $('#authOverlay').classList.add('hidden'); $('#appShell').classList.remove('hidden');
     $('#topAvatar').src=u.avatar||''; $('#topName').textContent=u.nama; $('#topMeta').textContent=`${u.nim} • ${u.prodi} '${u.angkatan}`;
     renderBrandLogo(); syncAiConfigBanner(); renderGenCards(); recalcAll(); closeWorkspace();
-    // Diam-diam pre-fetch daftar folder Dokumen di latar belakang agar saat diklik langsung instan
     setTimeout(prefetchDriveRoot, 350);
   }
   function openWorkspace(name) {
