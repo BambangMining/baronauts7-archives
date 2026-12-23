@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parafrase Medis &amp; Cek AI — Baronauts7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<style>
+:root{--ink:#f4eddc;--ink2:#d8d0bc;--gold:#d6b974;--gold-hi:#ecd292;--bg:#081820;--card:rgba(16,44,50,.68);--line:rgba(214,185,116,.32);--line-soft:rgba(214,185,116,.18);--ok:#7fd6a5;--err:#f28b82;--warn:#f5c26b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:400 15px/1.55 Figtree,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+.wrap{display:grid;gap:14px;max-width:1240px;margin:0 auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line-soft);padding-bottom:10px}
+.tab{padding:8px 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--ink2);font-weight:600;font-size:.88rem;cursor:pointer}
+.tab:hover{background:rgba(214,185,116,.12);color:var(--ink)}
+.tab.active{background:rgba(214,185,116,.2);border-color:rgba(214,185,116,.45);color:var(--gold-hi)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.head h2{margin:0;font:400 1.16rem "Young Serif",Georgia,serif;color:var(--gold-hi)}
+.head small{color:var(--ink2);font-size:.8rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:760px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.field{display:grid;gap:5px}
+.field label{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(4,14,20,.82);color:var(--ink);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,185,116,.16)}
+textarea.editor{min-height:220px;resize:vertical;line-height:1.58;font-size:.92rem}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px;border-radius:12px;border:1.5px dashed var(--line);background:rgba(4,14,20,.55);text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--gold);background:rgba(214,185,116,.1)}
+.drop strong{color:var(--gold-hi);font-size:.9rem}
+.drop small{color:var(--ink2);font-size:.78rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(214,185,116,.14);color:var(--ink);font-weight:600;font-size:.86rem;cursor:pointer;transition:.14s}
+.btn:hover:not(:disabled){background:rgba(214,185,116,.25);border-color:var(--gold)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,#d6b974,#b59148);color:#0b1f24;border-color:transparent}
+.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#e6cb88,#c7a256)}
+.btn-sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.mbox{padding:10px 12px;border-radius:10px;background:rgba(4,14,20,.72);border:1px solid var(--line-soft);display:grid;gap:2px}
+.mbox small{font-size:.73rem;color:var(--ink2)}
+.mbox strong{font-size:1.08rem;color:var(--gold-hi)}
+.mbox span{font-size:.75rem;color:var(--ink2)}
+.msg{padding:9px 12px;border-radius:10px;font-size:.84rem;display:none}
+.msg.show{display:block}
+.msg.err{background:rgba(242,139,130,.15);border:1px solid rgba(242,139,130,.5);color:#ffd2ce}
+.msg.ok{background:rgba(127,214,165,.15);border:1px solid rgba(127,214,165,.5);color:#c8f7dc}
+.msg.warn{background:rgba(245,194,107,.16);border:1px solid rgba(245,194,107,.5);color:#ffe4ad}
+.msg.info{background:rgba(214,185,116,.14);border:1px solid var(--line);color:var(--gold-hi)}
+.note-box{padding:10px 12px;border-radius:10px;background:rgba(4,14,20,.7);border:1px solid var(--line-soft);font-size:.83rem;display:grid;gap:6px}
+.note-box strong{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--gold)}
+.note-box ul{margin:0;padding-left:18px;display:grid;gap:3px;color:var(--ink2)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.75rem;font-weight:700}
+.b-ok{background:rgba(127,214,165,.2);color:var(--ok)}
+.b-warn{background:rgba(245,194,107,.22);color:var(--warn)}
+.b-err{background:rgba(242,139,130,.22);color:var(--err)}
+.ext-frame{width:100%;height:70vh;min-height:540px;border:1px solid var(--line);border-radius:12px;background:#041016}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs">
+    <button type="button" class="tab active" data-tab="med">✍️ Parafrase Medis &amp; Audit (ID &amp; EN)</button>
+    <button type="button" class="tab" data-tab="ext">🔍 Detektor Silang GitHub (EN)</button>
+  </div>
+
+  <!-- TAB 1: PARAFRASE MEDIS BILINGUAL -->
+  <section id="paneMed" class="card">
+    <div class="head">
+      <h2>Parafrase Natural &amp; Analisis Pola AI Dokumen Kedokteran</h2>
+      <small id="charCount">0 / 14.000 karakter</small>
+    </div>
+
+    <div id="statusMsg" class="msg"></div>
+
+    <div class="drop" id="dropZone" tabindex="0" role="button">
+      <strong>📄 Unggah Dokumen (.docx, .pdf, atau .txt)</strong>
+      <small id="fileLabel">Klik untuk memilih file atau seret ke sini — diekstrak langsung di browser (aman &amp; cepat)</small>
+      <input id="fileInput" type="file" accept=".docx,.pdf,.txt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden">
+    </div>
+
+    <div class="grid-3">
+      <div class="field">
+        <label for="docType">Jenis Dokumen Kedokteran</label>
+        <select id="docType">
+          <option value="Tinjauan Pustaka / Referat Kedokteran">Tinjauan Pustaka / Referat</option>
+          <option value="Laporan Kasus Klinis (Case Report)">Laporan Kasus (Case Report)</option>
+          <option value="Manuskrip Jurnal Ilmiah (IMRAD)">Manuskrip Jurnal (IMRAD)</option>
+          <option value="Abstrak Penelitian / Presentasi Ilmiah">Abstrak / Presentasi Ilmiah</option>
+          <option value="Edukasi Pasien / Artikel Kesehatan Populer">Edukasi Pasien / Semi-Formal</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="targetLang">Bahasa Output</label>
+        <select id="targetLang">
+          <option value="Otomatis (pertahankan bahasa asli: Indonesia atau Inggris)">Otomatis (Ikuti Teks Asli)</option>
+          <option value="Bahasa Indonesia Akademik Medis (EYD V)">Bahasa Indonesia Medis</option>
+          <option value="Academic Medical English (AMA/ICMJE Style)">Medical English (AMA/ICMJE)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="intensity">Tingkat Parafrase</label>
+        <select id="intensity">
+          <option value="Ringan (haluskan alur & hapus klise AI, struktur sangat dekat asli)">Ringan (Presisi Tinggi)</option>
+          <option value="Sedang (Natural & Rapi, variasi ritme kalimat manusia, makna 100% tetap)" selected>Sedang (Rekomendasi)</option>
+          <option value="Mendalam (restrukturisasi kalimat maksimal agar mengalir natural tanpa mengubah fakta klinis)">Mendalam (Flow Maksimal)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="metrics" id="localMetrics">
+      <div class="mbox"><small>Jumlah Kata</small><strong id="mWords">0</strong><span id="mSents">0 kalimat</span></div>
+      <div class="mbox"><small>Variasi Kalimat (Burstiness)</small><strong id="mBurst">—</strong><span id="mBurstLbl">Menunggu teks</span></div>
+      <div class="mbox"><small>Frasa Klise AI (ID/EN)</small><strong id="mCliche">0</strong><span id="mClicheLbl">Analisis instan</span></div>
+      <div class="mbox"><small>Data Klinis &amp; Sitasi Terdeteksi</small><strong id="mTokens">0</strong><span>Akan diaudit otomatis</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="srcText">Teks Sumber (Tempel atau Unggah File di Atas)</label>
+        <textarea id="srcText" class="editor" placeholder="Tempel paragraf laporan kasus, referat, atau manuskrip (Bahasa Indonesia / Inggris) di sini..."></textarea>
+      </div>
+      <div class="field">
+        <div class="row" style="justify-content:space-between">
+          <label for="outText">Hasil Parafrase Natural</label>
+          <span id="aiLevelBadge"></span>
+        </div>
+        <textarea id="outText" class="editor" placeholder="Hasil parafrase akan muncul di sini dan bisa langsung Anda sunting..."></textarea>
+      </div>
+    </div>
+
+    <div class="row">
+      <button type="button" class="btn btn-primary" id="btnRun">✨ Analisis &amp; Parafrase Natural</button>
+      <button type="button" class="btn" id="btnCopyOut">📋 Salin Hasil</button>
+      <button type="button" class="btn" id="btnDlDoc">⬇ Unduh Word (.doc)</button>
+      <button type="button" class="btn" id="btnDlTxt">⬇ Unduh .txt</button>
+      <button type="button" class="btn" id="btnSendToDet">🔍 Cek di Detektor GitHub →</button>
+      <button type="button" class="btn" id="btnClear">Reset</button>
+    </div>
+
+    <div id="auditBox" class="msg"></div>
+
+    <div id="notesWrap" class="grid-2 hidden">
+      <div class="note-box">
+        <strong>Indikator Pola AI yang Ditemukan</strong>
+        <ul id="patternNotes"></ul>
+      </div>
+      <div class="note-box">
+        <strong>Ringkasan Perbaikan Gaya Bahasa</strong>
+        <ul id="editNotes"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: DETEKTOR SILANG GITHUB PAGES / HUGGING FACE -->
+  <section id="paneExt" class="card hidden">
+    <div class="head">
+      <h2>Detektor Silang GitHub (Khusus Verifikasi Naskah Bahasa Inggris)</h2>
+      <small>Tempel URL GitHub Pages hasil fork <code>OrbitWebTools/Humanize-AI</code> atau Hugging Face Space Anda</small>
+    </div>
+    <div class="row">
+      <input id="extUrlInput" type="url" placeholder="https://username-anda.github.io/Humanize-AI/" style="flex:1;min-width:240px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(4,14,20,.82)">
+      <button type="button" class="btn btn-primary btn-sm" id="btnSaveExtUrl">Simpan &amp; Muat</button>
+      <button type="button" class="btn btn-sm" id="btnCopyForExt">📋 Salin Hasil Parafrase</button>
+      <a id="extOpenNew" class="btn btn-sm hidden" href="#" target="_blank" rel="noopener">↗ Buka Tab Baru</a>
+    </div>
+    <div id="extMsg" class="msg show info">Masukkan URL hasil fork <strong>Humanize-AI</strong> dari Tahap 1 di kolom atas lalu klik <strong>Simpan &amp; Muat</strong>. Alamat akan tersimpan otomatis di browser ini.</div>
+    <iframe id="extFrame" class="ext-frame hidden" title="GitHub AI Detector"></iframe>
+  </section>
+</div>
+
+<script>
+(() => {
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycby2aYAJvNdNJi_L4M1d_BY-vUZqywaFyzN3Gof2PDLsvrVFtdhawlXKf1EF0ZZ6BPla/exec';
+  const EXT_KEY = 'b7_github_detector_url';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+  const CLICHES = [
+    'perlu dicatat bahwa','memainkan peran penting','memainkan peran krusial','secara keseluruhan',
+    'hal ini menunjukkan bahwa','tidak dapat dipungkiri','dalam kesimpulannya','penting untuk dicatat',
+    'sebagai tambahan','lebih lanjut lagi','menyoroti pentingnya','beragam aspek',
+    'delve into','it is worth noting','it is important to note','plays a pivotal role','plays a crucial role',
+    'underscores the importance','comprehensive overview','in today\'s world','tapestry of','moreover,',
+    'furthermore,','in conclusion,','paramount importance','multifaceted','testament to'
+  ];
+
+  function showMsg(id, txt, type='info') {
+    const el = document.getElementById(id);
+    if (!txt) { el.className = 'msg'; el.textContent = ''; return; }
+    el.className = `msg show ${type}`;
+    el.textContent = txt;
+  }
+
+  /* ===== TAB SWITCHING ===== */
+  function switchTab(name) {
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    $('#paneMed').classList.toggle('hidden', name !== 'med');
+    $('#paneExt').classList.toggle('hidden', name !== 'ext');
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  /* ===== EKSTRAK SITASI & ANGKA KLINIS UNTUK AUDIT OTOMATIS ===== */
+  function extractProtectedTokens(text) {
+    const found = new Set();
+    const patterns = [
+      /\[\s*\d+(?:\s*[-–,]\s*\d+)*\s*\]/g,
+      /\([A-Z][A-Za-z\-]+(?:\s+(?:et\s+al\.?|&|and)\s*[A-Za-z\-]*)?,?\s*\d{4}[a-z]?\)/g,
+      /\bp\s*[<>=≤≥]\s*0[.,]\d+\b/gi,
+      /\b\d+(?:[.,]\d+)?\s*(?:%|mmHg|mg\/dL|g\/dL|mmol\/L|mEq\/L|mL\/kg|mL\/jam|mL|mcg|mg|kg|IU|ATA|msw|fsw|bpm|°C|cm|mm)\b/gi
+    ];
+    patterns.forEach(rx => {
+      const m = text.match(rx);
+      if (m) m.forEach(tok => found.add(tok.replace(/\s+/g, ' ').trim()));
+    });
+    return Array.from(found);
+  }
+
+  /* ===== ANALISIS STYLOMETRY LOKAL (INSTAN) ===== */
+  function analyzeLocal(text) {
+    const clean = text.trim();
+    const len = clean.length;
+    $('#charCount').textContent = `${len.toLocaleString('id-ID')} / 14.000 karakter`;
+    $('#charCount').style.color = len > 14000 ? 'var(--err)' : 'var(--ink2)';
+
+    const words = clean ? clean.split(/\s+/).filter(Boolean) : [];
+    const sents = clean
+      ? clean.replace(/\b(dr|Prof|et al|No|Fig|Tab|vs)\./gi, '$1_')
+          .split(/[.!?]+(?:\s+|$)/).map(s => s.trim()).filter(s => s.split(/\s+/).length >= 3)
+      : [];
+
+    $('#mWords').textContent = words.length.toLocaleString('id-ID');
+    $('#mSents').textContent = `${sents.length} kalimat`;
+
+    if (sents.length >= 3) {
+      const lens = sents.map(s => s.split(/\s+/).length);
+      const mean = lens.reduce((a,b) => a+b, 0) / lens.length;
+      const sd = Math.sqrt(lens.reduce((a,b) => a + Math.pow(b - mean, 2), 0) / lens.length);
+      $('#mBurst').textContent = sd.toFixed(1);
+      $('#mBurstLbl').textContent = sd < 4.5 ? 'Terlalu seragam (ciri AI)' : sd < 7.5 ? 'Cukup variatif' : 'Ritme alami (baik)';
+      $('#mBurstLbl').style.color = sd < 4.5 ? 'var(--warn)' : 'var(--ok)';
+    } else {
+      $('#mBurst').textContent = '—';
+      $('#mBurstLbl').textContent = 'Min. 3 kalimat';
+      $('#mBurstLbl').style.color = 'var(--ink2)';
+    }
+
+    const low = clean.toLowerCase();
+    const hits = CLICHES.filter(c => low.includes(c));
+    $('#mCliche').textContent = hits.length;
+    $('#mClicheLbl').textContent = hits.length ? hits.slice(0,2).join(', ') + (hits.length > 2 ? '…' : '') : 'Tidak ada klise AI umum';
+    $('#mClicheLbl').style.color = hits.length >= 3 ? 'var(--warn)' : 'var(--ok)';
+
+    const toks = extractProtectedTokens(clean);
+    $('#mTokens').textContent = toks.length;
+    return { toks, hits };
+  }
+
+  $('#srcText').addEventListener('input', () => analyzeLocal($('#srcText').value));
+
+  /* ===== BACA FILE .DOCX, .PDF, .TXT DI BROWSER ===== */
+  async function handleFile(file) {
+    if (!file) return;
+    showMsg('statusMsg', `Membaca file "${file.name}"…`, 'info');
+    try {
+      const name = file.name.toLowerCase();
+      let extracted = '';
+      if (name.endsWith('.docx')) {
+        if (!window.mammoth) throw new Error('Modul pembaca Word masih dimuat. Tunggu 2 detik lalu coba lagi.');
+        const res = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+        extracted = res.value || '';
+      } else if (name.endsWith('.pdf')) {
+        if (!window.pdfjsLib) throw new Error('Modul pembaca PDF masih dimuat. Tunggu 2 detik lalu coba lagi.');
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+        const pages = [];
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const tc = await page.getTextContent();
+          pages.push(tc.items.map(it => it.str).join(' '));
+        }
+        extracted = pages.join('\n\n');
+      } else {
+        extracted = await file.text();
+      }
+      extracted = extracted.replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (!extracted) throw new Error('Tidak ditemukan teks terbaca di dalam file (PDF hasil scan gambar perlu di-OCR dulu).');
+      $('#srcText').value = extracted;
+      $('#fileLabel').textContent = `File aktif: ${file.name} (${extracted.length.toLocaleString('id-ID')} karakter)`;
+      analyzeLocal(extracted);
+      showMsg('statusMsg', extracted.length > 14000
+        ? `File terbaca (${extracted.length.toLocaleString('id-ID')} karakter). Potong per bab/subbab (< 14.000 karakter) sebelum menekan Parafrase.`
+        : `Berhasil memuat "${file.name}". Siap dianalisis & diparafrase.`, extracted.length > 14000 ? 'warn' : 'ok');
+    } catch (err) {
+      showMsg('statusMsg', err.message || 'Gagal membaca file.', 'err');
+    }
+  }
+
+  $('#dropZone').addEventListener('click', () => $('#fileInput').click());
+  $('#dropZone').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); $('#fileInput').click(); } });
+  $('#fileInput').addEventListener('change', e => { handleFile(e.target.files[0]); e.target.value = ''; });
+  $('#dropZone').addEventListener('dragover', e => { e.preventDefault(); $('#dropZone').classList.add('over'); });
+  $('#dropZone').addEventListener('dragleave', () => $('#dropZone').classList.remove('over'));
+  $('#dropZone').addEventListener('drop', e => { e.preventDefault(); $('#dropZone').classList.remove('over'); handleFile(e.dataTransfer.files[0]); });
+
+  /* ===== AUDIT INTEGRITAS ANGKA KLINIS & SITASI ===== */
+  function auditIntegrity(src, out) {
+    const srcTokens = extractProtectedTokens(src);
+    if (!srcTokens.length) {
+      showMsg('auditBox', '✓ Tidak ada angka satuan medis/sitasi khusus pada teks sumber. Tetap periksa akurasi istilah secara manual.', 'info');
+      return;
+    }
+    const normOut = out.replace(/\s+/g, ' ').toLowerCase();
+    const missing = srcTokens.filter(t => !normOut.includes(t.toLowerCase()));
+    if (!missing.length) {
+      showMsg('auditBox', `✓ Audit Integritas Medis LOLOS: seluruh ${srcTokens.length} angka klinis/sitasi tetap utuh di hasil parafrase.`, 'ok');
+    } else {
+      showMsg('auditBox', `⚠️ Perhatian Audit Medis — ${missing.length} angka/sitasi mungkin berubah atau terlewat: ${missing.join(' | ')}. Periksa kembali sebelum digunakan.`, 'warn');
+    }
+  }
+
+  /* ===== PROSES PARAFRASE KE APPS SCRIPT ===== */
+  $('#btnRun').addEventListener('click', async () => {
+    const text = $('#srcText').value.trim();
+    if (!text) return showMsg('statusMsg', 'Tempel teks atau unggah dokumen terlebih dahulu.', 'err');
+    if (text.length > 14000) return showMsg('statusMsg', 'Teks melebihi 14.000 karakter. Bagi menjadi bagian lebih kecil terlebih dahulu.', 'err');
+
+    const userId = sessionStorage.getItem('b7_active_uid') || '';
+    if (!userId) return showMsg('statusMsg', 'Sesi login tidak ditemukan. Buka alat ini dari dalam web Baronauts7 setelah login.', 'err');
+
+    const b = $('#btnRun'); b.disabled = true; b.textContent = '⏳ Memproses parafrase medis…';
+    showMsg('statusMsg', ''); showMsg('auditBox', '');
+    try {
+      const resp = await fetch(GAS_URL, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow',
+        body: JSON.stringify({
+          action: 'humanizeMedical', userId, text,
+          docType: $('#docType').value, lang: $('#targetLang').value, intensity: $('#intensity').value
+        })
+      });
+      const j = JSON.parse(await resp.text());
+      if (!j.ok) throw new Error(j.error || 'Gagal memproses parafrase.');
+
+      const r = j.result || {};
+      $('#outText').value = r.paraphrased || '';
+      const lvl = (r.ai_pattern_level || 'Sedang').toLowerCase();
+      const cls = lvl.includes('rendah') ? 'b-ok' : lvl.includes('tinggi') ? 'b-err' : 'b-warn';
+      $('#aiLevelBadge').innerHTML = `<span class="badge ${cls}">Sinyal AI Awal: ${esc(r.ai_pattern_level || 'Sedang')} (${esc(r.detected_lang || 'ID/EN')})</span>`;
+
+      const pNotes = Array.isArray(r.ai_pattern_notes) ? r.ai_pattern_notes.filter(Boolean) : [];
+      const eNotes = Array.isArray(r.editorial_notes) ? r.editorial_notes.filter(Boolean) : [];
+      $('#patternNotes').innerHTML = pNotes.length ? pNotes.map(n => `<li>${esc(n)}</li>`).join('') : '<li>Tidak ditemukan pola AI mencolok.</li>';
+      $('#editNotes').innerHTML = eNotes.length ? eNotes.map(n => `<li>${esc(n)}</li>`).join('') : '<li>Kalimat dihaluskan dengan mempertahankan struktur asli.</li>';
+      $('#notesWrap').classList.remove('hidden');
+
+      auditIntegrity(text, $('#outText').value);
+      showMsg('statusMsg', `Selesai diproses (Model: ${j.model || 'Gemini'}).`, 'ok');
+    } catch (err) {
+      showMsg('statusMsg', err.message, 'err');
+    } finally {
+      b.disabled = false; b.textContent = '✨ Analisis & Parafrase Natural';
+    }
+  });
+
+  /* ===== SALIN & EKSPOR WORD (.DOC) / .TXT ===== */
+  async function copyOut(btnId, label) {
+    const val = $('#outText').value.trim();
+    if (!val) return showMsg('statusMsg', 'Belum ada hasil parafrase untuk disalin.', 'info');
+    await navigator.clipboard.writeText(val);
+    const b = document.getElementById(btnId);
+    b.textContent = '✓ Tersalin!';
+    setTimeout(() => { b.textContent = label; }, 1400);
+  }
+  $('#btnCopyOut').addEventListener('click', () => copyOut('btnCopyOut', '📋 Salin Hasil'));
+  $('#btnCopyForExt').addEventListener('click', () => copyOut('btnCopyForExt', '📋 Salin Hasil Parafrase'));
+
+  $('#btnDlTxt').addEventListener('click', () => {
+    const val = $('#outText').value.trim(); if (!val) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([val], { type: 'text/plain;charset=utf-8' }));
+    a.download = `Parafrase-Medis-${new Date().toISOString().slice(0,10)}.txt`;
+    a.click();
+  });
+
+  $('#btnDlDoc').addEventListener('click', () => {
+    const val = $('#outText').value.trim(); if (!val) return;
+    const paras = val.split(/\n+/).map(p => `<p style="font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;text-align:justify;margin:0 0 10pt 0">${esc(p)}</p>`).join('');
+    const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Parafrase Medis</title></head><body>${paras}</body></html>`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff', htmlDoc], { type: 'application/msword' }));
+    a.download = `Parafrase-Medis-${new Date().toISOString().slice(0,10)}.doc`;
+    a.click();
+  });
+
+  $('#btnClear').addEventListener('click', () => {
+    $('#srcText').value = ''; $('#outText').value = ''; $('#aiLevelBadge').innerHTML = '';
+    $('#fileLabel').textContent = 'Klik untuk memilih file atau seret ke sini — diekstrak langsung di browser (aman & cepat)';
+    $('#notesWrap').classList.add('hidden'); showMsg('statusMsg', ''); showMsg('auditBox', '');
+    analyzeLocal('');
+  });
+
+  $('#btnSendToDet').addEventListener('click', async () => {
+    const val = $('#outText').value.trim();
+    if (val) { try { await navigator.clipboard.writeText(val); } catch {} }
+    switchTab('ext');
+    if (val) showMsg('extMsg', 'Hasil parafrase sudah disalin ke clipboard — langsung tekan Ctrl + V di kotak detektor di bawah.', 'ok');
+  });
+
+  /* ===== TAB DETEKTOR GITHUB ===== */
+  function loadExtUrl(url) {
+    const clean = String(url || '').trim();
+    if (!clean) return;
+    $('#extUrlInput').value = clean;
+    $('#extFrame').src = clean;
+    $('#extFrame').classList.remove('hidden');
+    $('#extOpenNew').href = clean;
+    $('#extOpenNew').classList.remove('hidden');
+    showMsg('extMsg', 'Detektor aktif. Jika situs menolak tampil di dalam bingkai, klik tombol "↗ Buka Tab Baru".', 'info');
+  }
+  $('#btnSaveExtUrl').addEventListener('click', () => {
+    const u = $('#extUrlInput').value.trim();
+    if (!/^https?:\/\//i.test(u)) return showMsg('extMsg', 'URL harus diawali https://', 'err');
+    localStorage.setItem(EXT_KEY, u);
+    loadExtUrl(u);
+  });
+  const savedExt = localStorage.getItem(EXT_KEY);
+  if (savedExt) loadExtUrl(savedExt);
+})();
+</script>
+</body>
+</html>
