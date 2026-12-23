@@ -259,7 +259,7 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
   </section>
 
   <main class="hub" id="mainHub">
-    <button type="button" class="card" style="--c:#d6b974" data-open-ws="generator"><h2>Generator</h2><p>Balas chat pasien &amp; SOAP Bahasa Inggris (teks + screenshot), SOAP manual, dan koleksi alat.</p><span class="cta">Buka Generator →</span></button>
+    <button type="button" class="card" style="--c:#d6b974" data-open-ws="generator"><h2>Generator</h2><p>Balas chat pasien &amp; SOAP (EN), parafrase medis &amp; cek AI (ID/EN), SOAP manual, dan koleksi alat.</p><span class="cta">Buka Generator →</span></button>
     <button type="button" class="card" style="--c:#9fc9b0" data-open-ws="kalkulator"><h2>Kalkulator Medis</h2><p>IMT &amp; BSA, MAP &amp; infus, eGFR, cairan, serta kalkulator hiperbarik &amp; selam.</p><span class="cta">Buka Kalkulator →</span></button>
     <button type="button" class="card" style="--c:#8fb8c9" data-open-ws="dokumen"><h2>Dokumen</h2><p>Arsip file &amp; folder terstruktur bergaya File Explorer dengan pratinjau langsung.</p><span class="cta">Buka Dokumen →</span></button>
   </main>
@@ -279,6 +279,7 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
       <div id="wsGenerator" class="ws-pad form-grid hidden">
         <div class="sub-pills">
           <button type="button" class="ws-pill active" data-gen-tab="aiChat">✨ Chat Pasien &amp; SOAP (EN)</button>
+          <button type="button" class="ws-pill" data-gen-tab="humanizer">✍️ Parafrase &amp; Cek AI</button>
           <button type="button" class="ws-pill" data-gen-tab="tools">Koleksi Generator</button>
           <button type="button" class="ws-pill" data-gen-tab="soap">SOAP Manual</button>
         </div>
@@ -342,6 +343,10 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
               <div class="ai-trans-box" id="aiMissingWrap"><strong>⚠️ Data Kurang / Perlu Klarifikasi</strong><ul class="missing-list" id="aiMissingList"></ul></div>
             </div>
           </div>
+        </div>
+
+        <div id="genHumanizerPane" class="calc-card hidden" style="padding:0;overflow:hidden">
+          <iframe src="humanizer.html" style="width:100%;height:78vh;min-height:620px;border:0;background:#081820" title="Parafrase Medis &amp; Cek AI"></iframe>
         </div>
 
         <div id="genToolsPane" class="form-grid hidden"><div class="gen-grid" id="genCardsGrid"></div></div>
@@ -624,7 +629,7 @@ function frame(ts){
 requestAnimationFrame(frame);
 </script>
 
-<!-- ==================== SCRIPT 2: FAST CACHE + MULTI-POSE FACE + DETAIL GPS + AI CLINICAL + EXPLORER ==================== -->
+<!-- ==================== SCRIPT 2: FAST CACHE + MULTI-POSE FACE + DETAIL GPS + AI CLINICAL + HUMANIZER + EXPLORER ==================== -->
 <script>
 (() => {
   const GAS_URL = 'https://script.google.com/macros/s/AKfycby2aYAJvNdNJi_L4M1d_BY-vUZqywaFyzN3Gof2PDLsvrVFtdhawlXKf1EF0ZZ6BPla/exec';
@@ -1180,11 +1185,12 @@ requestAnimationFrame(frame);
     sessionStorage.removeItem('b7_active_uid'); $('#appShell').classList.add('hidden'); $('#authOverlay').classList.remove('hidden'); showAuthView('choice');
   });
 
-  /* ===== 1. GENERATOR: AI CHAT PASIEN & SOAP (MULTIMODAL) ===== */
+  /* ===== 1. GENERATOR: AI CHAT PASIEN & SOAP + HUMANIZER + TOOLS + SOAP MANUAL ===== */
   document.querySelectorAll('[data-gen-tab]').forEach(b => b.addEventListener('click', () => {
     activeGenTab = b.dataset.genTab;
     document.querySelectorAll('[data-gen-tab]').forEach(x=>x.classList.toggle('active',x===b));
     $('#genAiChatPane').classList.toggle('hidden', activeGenTab!=='aiChat');
+    $('#genHumanizerPane').classList.toggle('hidden', activeGenTab!=='humanizer');
     $('#genToolsPane').classList.toggle('hidden', activeGenTab!=='tools');
     $('#genSoapPane').classList.toggle('hidden', activeGenTab!=='soap');
   }));
