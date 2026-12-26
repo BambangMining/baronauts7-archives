@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baronauts7 Archives</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1f24">
 <link id="siteFavicon" rel="icon" type="image/png" href="Baronauts7%20Gold%20clear%20logo.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="Baronauts7%20Gold%20clear%20logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -253,6 +256,7 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
         <button type="button" class="btn btn-sm" id="btnEditSite">Edit Judul</button>
         <button type="button" class="btn btn-sm" id="btnImportLogo">Impor Logo Asli</button>
         <button type="button" class="btn btn-sm" id="btnOpenLogs">Data User &amp; Log</button>
+        <button type="button" class="btn btn-sm" id="btnSysStatus">Status Sistem</button>
         <button type="button" class="btn btn-sm btn-danger" id="btnExitAdmin">Keluar Admin</button>
       </div>
     </div>
@@ -262,6 +266,8 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
     <button type="button" class="card" style="--c:#d6b974" data-open-ws="generator"><h2>Generator</h2><p>Balas chat pasien &amp; SOAP (EN), parafrase medis &amp; cek AI (ID/EN), SOAP manual, dan koleksi alat.</p><span class="cta">Buka Generator →</span></button>
     <button type="button" class="card" style="--c:#9fc9b0" data-open-ws="kalkulator"><h2>Kalkulator Medis</h2><p>IMT &amp; BSA, MAP &amp; infus, eGFR, cairan, serta kalkulator hiperbarik &amp; selam.</p><span class="cta">Buka Kalkulator →</span></button>
     <button type="button" class="card" style="--c:#8fb8c9" data-open-ws="dokumen"><h2>Dokumen</h2><p>Arsip file &amp; folder terstruktur bergaya File Explorer dengan pratinjau langsung.</p><span class="cta">Buka Dokumen →</span></button>
+    <button type="button" class="card" style="--c:#c4a8e8" data-open-ws="logbook"><h2>Logbook PPDS</h2><p>Catatan kasus, sesi chamber, JR/MR/Mini-CEx, grafik progres, dan ekspor CSV.</p><span class="cta">Buka Logbook →</span></button>
+    <button type="button" class="card" style="--c:#f0a87b" data-open-ws="riset"><h2>Riset &amp; Klinis</h2><p>Auto-sitasi DOI/PubMed, kalkulator NEWS2/GCS/No-Fly, checklist neuro &amp; edukasi pulang.</p><span class="cta">Buka Riset &amp; Klinis →</span></button>
   </main>
 
   <section class="ws-wrap hidden" id="wsWrap">
@@ -272,6 +278,8 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
           <button type="button" class="ws-pill" data-ws-tab="generator">Generator</button>
           <button type="button" class="ws-pill" data-ws-tab="kalkulator">Kalkulator Medis</button>
           <button type="button" class="ws-pill" data-ws-tab="dokumen">Dokumen</button>
+          <button type="button" class="ws-pill" data-ws-tab="logbook">Logbook</button>
+          <button type="button" class="ws-pill" data-ws-tab="riset">Riset &amp; Klinis</button>
         </div>
       </div>
 
@@ -363,7 +371,7 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
             <div class="field"><label for="spO">O — Objektif</label><textarea id="spO" placeholder="TD, N, RR, S, SpO2, pemeriksaan fisik..."></textarea></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="spA">A — Asesmen / Diagnosis</label><textarea id="spA" placeholder="Diagnosis kerja & diagnosis banding..."></textarea></div>
+            <div class="field"><label for="spA">A — Asesmen / Diagnosis</label><textarea id="spA" placeholder="Diagnosis kerja &amp; diagnosis banding..."></textarea></div>
             <div class="field"><label for="spP">P — Plan</label><textarea id="spP" placeholder="Terapi, pemeriksaan, edukasi..."></textarea></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -453,6 +461,16 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
         </div>
         <div class="exp-status-bar"><span id="expStatusLeft">0 item • 0 dipilih</span></div>
       </div>
+
+      <!-- 4. WORKSPACE LOGBOOK PPDS -->
+      <div id="wsLogbook" class="hidden" style="overflow:hidden">
+        <iframe src="logbook.html" style="width:100%;height:80vh;min-height:660px;border:0;background:#081820" title="Logbook PPDS"></iframe>
+      </div>
+
+      <!-- 5. WORKSPACE RISET & KLINIS -->
+      <div id="wsRiset" class="hidden" style="overflow:hidden">
+        <iframe src="riset-klinis.html" style="width:100%;height:80vh;min-height:660px;border:0;background:#081820" title="Riset &amp; Klinis"></iframe>
+      </div>
     </div>
   </section>
 </div>
@@ -461,7 +479,7 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
 <div id="aiConfigModal" class="modal-bg hidden">
   <form class="modal" id="aiConfigForm">
     <div class="modal-head"><h3>🤖 Pengaturan Gemini API</h3><button type="button" class="btn btn-sm" data-close="aiConfigModal">Tutup</button></div>
-    <p style="margin:0;font-size:.86rem;color:var(--ink2)">API Key disimpan aman di server Apps Script (tidak tampil di GitHub). Dapatkan API Key gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--gold-hi)">Google AI Studio</a>.</p>
+    <p style="margin:0;font-size:.86rem;color:var(--ink2)">API Key disimpan aman di server Apps Script (tidak tampil di GitHub). Dapatkan API Key di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--gold-hi)">Google AI Studio</a>.</p>
     <div id="aiCfgStatus" class="msg show info">Status: Memeriksa…</div>
     <div id="aiCfgMsg" class="msg"></div>
     <div class="field"><label for="aiKeyInput">Gemini API Key (kosongkan jika tidak ingin mengganti)</label><div class="pass-row"><input id="aiKeyInput" type="password" placeholder="AIzaSy..."><button type="button" class="btn btn-sm" id="btnToggleAiKey">Lihat</button></div></div>
@@ -564,6 +582,13 @@ a:focus-visible,button:focus-visible,.f-card:focus-visible,.file-card:focus-visi
   </div>
 </div>
 
+<div id="sysStatusModal" class="modal-bg hidden">
+  <div class="modal wide">
+    <div class="modal-head"><h3>Status Sistem &amp; Log Error Backend</h3><button type="button" class="btn btn-sm" data-close="sysStatusModal">Tutup</button></div>
+    <div id="sysStatusBody" style="display:grid;gap:10px"></div>
+  </div>
+</div>
+
 <!-- ==================== SCRIPT 1: LATAR PANTAI ANIMASI ==================== -->
 <script>
 let LAT=-8.58,LON=116.1,geoOk=false,place="",tempC=null,windKmh=null;
@@ -629,7 +654,7 @@ function frame(ts){
 requestAnimationFrame(frame);
 </script>
 
-<!-- ==================== SCRIPT 2: FAST CACHE + MULTI-POSE FACE + DETAIL GPS + AI CLINICAL + HUMANIZER + EXPLORER ==================== -->
+<!-- ==================== SCRIPT 2: SECURE TOKEN + PWA + CACHE + FACE + GPS + AI + LOGBOOK + RISET + EXPLORER ==================== -->
 <script>
 (() => {
   const GAS_URL = 'https://script.google.com/macros/s/AKfycby2aYAJvNdNJi_L4M1d_BY-vUZqywaFyzN3Gof2PDLsvrVFtdhawlXKf1EF0ZZ6BPla/exec';
@@ -642,10 +667,11 @@ requestAnimationFrame(frame);
   const LS_BOOT_KEY = 'b7_boot_cache_v2';
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const getUserToken = () => sessionStorage.getItem('b7_user_token') || '';
 
   let usersCache = [], cardsCache = [], aiConfigured = false, aiModelName = 'gemini-3.5-flash-lite', aiImages = [];
   let settingsCache = { title:'Baronauts7 Archives', subtitle:'Archives', drive_root_id:'', logo_favicon:EMBEDDED_LOGO.favicon, logo_emb:EMBEDDED_LOGO.emb, logo_wm:EMBEDDED_LOGO.wm, logo_tag:EMBEDDED_LOGO.tag };
-  let activeStream = null, scanTimer = null, camSessionId = 0, pendingSignup = null, detectedUser = null, detectedLoginAvatar = '', currentUser = null, adminPassActive = '', extractedLogo = null;
+  let activeStream = null, scanTimer = null, camSessionId = 0, pendingSignup = null, detectedUser = null, detectedLoginAvatar = '', currentUser = null, adminToken = '', extractedLogo = null;
   const procCanvas = document.createElement('canvas'), procCtx = procCanvas.getContext('2d', { willReadFrequently:true });
 
   let activeWs = null, activeGenTab = 'aiChat', drivePath = [], driveData = { folder:null, currentLock:null, folders:[], files:[] }, driveViewMode = 'grid', previewPaneOpen = innerWidth >= 1060, selectedFile = null, isRecentView = false, unlockedFolders = {}, pendingUnlock = null;
@@ -742,8 +768,9 @@ requestAnimationFrame(frame);
       };
       renderBrandLogo(); syncAiConfigBanner();
       const savedUid = sessionStorage.getItem('b7_active_uid');
-      const active = savedUid && usersCache.find(u => u.id === savedUid);
-      if (active) enterDashboard(active);
+      const savedTok = getUserToken();
+      const active = savedUid && savedTok && usersCache.find(u => u.id === savedUid);
+      if (active) enterDashboard(active, savedTok);
     } catch {}
   }
 
@@ -760,8 +787,9 @@ requestAnimationFrame(frame);
       renderBrandLogo(); syncAiConfigBanner();
       if (activeWs === 'generator') renderGenCards();
       const savedUid = sessionStorage.getItem('b7_active_uid');
-      const active = savedUid && usersCache.find(u => u.id === savedUid);
-      if (active && !currentUser) enterDashboard(active);
+      const savedTok = getUserToken();
+      const active = savedUid && savedTok && usersCache.find(u => u.id === savedUid);
+      if (active && !currentUser) enterDashboard(active, savedTok);
       return true;
     } catch (e) { console.error(e); return false; }
   })();
@@ -781,7 +809,7 @@ requestAnimationFrame(frame);
     })();
     return modelsPromise;
   }
-  if (!sessionStorage.getItem('b7_active_uid')) loadFaceModels();
+  if (!sessionStorage.getItem('b7_active_uid') || !getUserToken()) loadFaceModels();
 
   /* ===== GPS PRESISI TINGGI & ALAMAT DETAIL ===== */
   function classifyAccuracy(acc) {
@@ -924,7 +952,7 @@ requestAnimationFrame(frame);
     }).catch(() => {});
   }
 
-  /* ===== KAMERA & FACE SCAN SENSITIF (DUAL-PASS + MULTI-POSE + ADAPTIVE LIGHTING) ===== */
+  /* ===== KAMERA & FACE SCAN SENSITIF ===== */
   function stopCamera() {
     camSessionId++;
     if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
@@ -1073,7 +1101,7 @@ requestAnimationFrame(frame);
               const res = await apiPost({ action:'signup', ...pendingSignup, passHash, descriptor:samples, avatar, loc });
               usersCache.push(res.user);
               saveBootCache({ aiConfigured, aiModel:aiModelName, cards:cardsCache, settings:settingsCache, users:usersCache });
-              $('#signupDataForm').reset(); pendingSignup=null; enterDashboard(res.user);
+              $('#signupDataForm').reset(); pendingSignup=null; enterDashboard(res.user, res.userToken);
             } catch (err) { $('#suCamStatus').textContent='Gagal menyimpan'; $('#btnRetrySuCam').classList.remove('hidden'); showMsg('authMsg',err.message,'err'); }
           }
         } finally { busy=false; }
@@ -1144,25 +1172,34 @@ requestAnimationFrame(frame);
     try {
       const passHash = await hashPass($('#loginPass').value), loc = await getHighAccuracyLocation(4000);
       const res = await apiPost({ action:'login', userId:detectedUser.id, passHash, loc, loginAvatar:detectedLoginAvatar||detectedUser.avatar||'' });
-      $('#loginPass').value=''; enterDashboard(res.user);
+      $('#loginPass').value=''; enterDashboard(res.user, res.userToken);
     } catch (err) { showMsg('authMsg',err.message,'err'); } finally { b.disabled=false; b.textContent='Masuk ke Baronauts7'; }
   });
 
   /* ===== DASHBOARD & WORKSPACE + PRE-FETCH DOKUMEN ===== */
   async function prefetchDriveRoot() {
-    if (drivePrefetched || !settingsCache.drive_root_id) return;
+    if (drivePrefetched || !settingsCache.drive_root_id || (!getUserToken() && !adminToken)) return;
     drivePrefetched = true;
-    const cacheKey = '__ROOT__|' + (adminPassActive ? 'A' : 'U');
+    const cacheKey = '__ROOT__|' + (adminToken ? 'A' : 'U');
     if (folderCache.has(cacheKey)) return;
     try {
-      const res = await apiPost({ action:'listDrive', folderId:'', unlocked:unlockedFolders, adminPass:adminPassActive||'' });
+      const res = await apiPost({ action:'listDrive', folderId:'', unlocked:unlockedFolders, userToken:getUserToken(), adminToken });
       folderCache.set(cacheKey, { ts:Date.now(), res });
-      if (res.folder && res.folder.id) folderCache.set(`${res.folder.id}|${adminPassActive?'A':'U'}`, { ts:Date.now(), res });
+      if (res.folder && res.folder.id) folderCache.set(`${res.folder.id}|${adminToken?'A':'U'}`, { ts:Date.now(), res });
     } catch {}
   }
 
-  function enterDashboard(u) {
-    currentUser=u; sessionStorage.setItem('b7_active_uid',u.id); stopCamera();
+  function enterDashboard(u, userToken='') {
+    currentUser = u;
+    sessionStorage.setItem('b7_active_uid', u.id);
+    if (userToken) sessionStorage.setItem('b7_user_token', userToken);
+    const savedAdm = sessionStorage.getItem('b7_admin_token') || '';
+    if (savedAdm && !adminToken) {
+      adminToken = savedAdm;
+      document.body.classList.add('admin-on');
+      $('#btnAdminToggle').textContent = 'Panel Admin';
+    }
+    stopCamera();
     $('#authOverlay').classList.add('hidden'); $('#appShell').classList.remove('hidden');
     $('#topAvatar').src=u.avatar||''; $('#topName').textContent=u.nama; $('#topMeta').textContent=`${u.nim} • ${u.prodi} '${u.angkatan}`;
     renderBrandLogo(); syncAiConfigBanner(); renderGenCards(); recalcAll(); closeWorkspace();
@@ -1170,7 +1207,11 @@ requestAnimationFrame(frame);
   }
   function openWorkspace(name) {
     activeWs=name; document.body.classList.add('ws-open'); $('#mainHub').classList.add('hidden'); $('#wsWrap').classList.remove('hidden');
-    $('#wsGenerator').classList.toggle('hidden',name!=='generator'); $('#wsKalkulator').classList.toggle('hidden',name!=='kalkulator'); $('#wsDokumen').classList.toggle('hidden',name!=='dokumen');
+    $('#wsGenerator').classList.toggle('hidden',name!=='generator');
+    $('#wsKalkulator').classList.toggle('hidden',name!=='kalkulator');
+    $('#wsDokumen').classList.toggle('hidden',name!=='dokumen');
+    $('#wsLogbook').classList.toggle('hidden',name!=='logbook');
+    $('#wsRiset').classList.toggle('hidden',name!=='riset');
     document.querySelectorAll('[data-ws-tab]').forEach(b=>b.classList.toggle('active',b.dataset.wsTab===name));
     if (name==='generator'){syncAiConfigBanner();renderGenCards();}
     if (name==='kalkulator') recalcAll();
@@ -1181,8 +1222,15 @@ requestAnimationFrame(frame);
   document.querySelectorAll('[data-ws-tab]').forEach(b=>b.addEventListener('click',()=>openWorkspace(b.dataset.wsTab)));
   $('#btnCloseWs').addEventListener('click',closeWorkspace); $('#sideHomeBtn').addEventListener('click',closeWorkspace);
   $('#btnLogout').addEventListener('click', () => {
-    setAdminMode(''); currentUser=null; detectedUser=null; detectedLoginAvatar=''; pendingSignup=null; drivePath=[]; unlockedFolders={}; navHistory=[]; navIndex=-1; treeRoot=null; treeChildren={}; treeExpanded={}; recentFilesMap={}; selectedFile=null; folderCache.clear(); drivePrefetched=false;
-    sessionStorage.removeItem('b7_active_uid'); $('#appShell').classList.add('hidden'); $('#authOverlay').classList.remove('hidden'); showAuthView('choice');
+    const uTok = getUserToken(), aTok = adminToken;
+    if (uTok || aTok) apiPost({ action:'logoutSession', userToken:uTok, adminToken:aTok }).catch(() => {});
+    currentUser=null; detectedUser=null; detectedLoginAvatar=''; pendingSignup=null;
+    drivePath=[]; unlockedFolders={}; navHistory=[]; navIndex=-1; treeRoot=null; treeChildren={}; treeExpanded={}; recentFilesMap={}; selectedFile=null; folderCache.clear(); drivePrefetched=false;
+    sessionStorage.removeItem('b7_active_uid');
+    sessionStorage.removeItem('b7_user_token');
+    sessionStorage.removeItem('b7_admin_token');
+    setAdminMode('');
+    $('#appShell').classList.add('hidden'); $('#authOverlay').classList.remove('hidden'); showAuthView('choice');
   });
 
   /* ===== 1. GENERATOR: AI CHAT PASIEN & SOAP + HUMANIZER + TOOLS + SOAP MANUAL ===== */
@@ -1259,7 +1307,7 @@ requestAnimationFrame(frame);
     const b=$('#btnRunAiClinical'); b.disabled=true; b.textContent='⏳ Menganalisis & menyusun…'; showMsg('aiGenMsg','');
     try {
       const res = await apiPost({
-        action:'generateClinical', userId:currentUser?.id||'', adminPass:adminPassActive||'',
+        action:'generateClinical', userToken:getUserToken(), adminToken,
         patientText, doctorNote, role:$('#aiRole').value, tone:$('#aiTone').value,
         images: aiImages.map(x => ({ mimeType:x.mimeType, data:x.base64 }))
       });
@@ -1293,10 +1341,10 @@ requestAnimationFrame(frame);
   /* ===== KOLEKSI GENERATOR & SOAP MANUAL ===== */
   function renderGenCards() {
     const grid = $('#genCardsGrid');
-    if (!cardsCache.length) { grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1">Belum ada tautan generator tersimpan.${adminPassActive?' Klik <strong>+ Tambah Generator</strong> di bar Admin.':''}</div>`; return; }
+    if (!cardsCache.length) { grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1">Belum ada tautan generator tersimpan.${adminToken?' Klik <strong>+ Tambah Generator</strong> di bar Admin.':''}</div>`; return; }
     grid.innerHTML = cardsCache.map(c => `<a class="card" style="--c:${esc(c.color)}" href="${esc(c.url)}" target="_blank" rel="noopener"><h2>${esc(c.title)}</h2><p>${esc(c.desc)}</p><span class="cta">${esc(c.cta)}</span><div class="card-admin-tools"><button type="button" class="btn btn-sm" data-edit="${esc(c.id)}">Edit</button><button type="button" class="btn btn-sm btn-danger" data-del="${esc(c.id)}">Hapus</button></div></a>`).join('');
     grid.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openCardModal(b.dataset.edit);}));
-    grid.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();if(!confirm('Hapus item generator ini?'))return;try{cardsCache=(await apiPost({action:'deleteCard',adminPass:adminPassActive,cardId:b.dataset.del})).cards;renderGenCards();}catch(err){alert(err.message);}}));
+    grid.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();if(!confirm('Hapus item generator ini?'))return;try{cardsCache=(await apiPost({action:'deleteCard',adminToken,cardId:b.dataset.del})).cards;renderGenCards();}catch(err){alert(err.message);}}));
   }
   function buildSoapText() {
     const tgl=new Date().toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'}), dr=currentUser?`${currentUser.nama} (${currentUser.nim})`:'Residen';
@@ -1388,7 +1436,7 @@ requestAnimationFrame(frame);
     e.preventDefault(); const fid=$('#aflFolderId').value, fname=$('#aflFolderName').textContent, en=$('#aflEnabled').checked, pass=$('#aflPass').value;
     if(en&&!pass.trim()) return showMsg('aflMsg','Password wajib diisi jika kunci diaktifkan.','err');
     const b=$('#btnSaveFolderLock'); b.disabled=true; b.textContent='Menyimpan…';
-    try { await apiPost({action:'setFolderLock',adminPass:adminPassActive,folderId:fid,folderName:fname,enabled:en,password:pass}); delete unlockedFolders[fid]; folderCache.clear(); $('#adminFolderLockModal').classList.add('hidden'); const id=drivePath.length?drivePath[drivePath.length-1].id:''; loadDriveFolder(id,!id,false,true,true); }
+    try { await apiPost({action:'setFolderLock',adminToken,folderId:fid,folderName:fname,enabled:en,password:pass}); delete unlockedFolders[fid]; folderCache.clear(); $('#adminFolderLockModal').classList.add('hidden'); const id=drivePath.length?drivePath[drivePath.length-1].id:''; loadDriveFolder(id,!id,false,true,true); }
     catch(err){showMsg('aflMsg',err.message,'err');} finally{b.disabled=false;b.textContent='Simpan';}
   });
 
@@ -1406,7 +1454,7 @@ requestAnimationFrame(frame);
 
   async function loadDriveFolder(folderId='', resetRoot=false, fromModal=false, fromHistory=false, forceRefresh=false) {
     isRecentView=false; selectedFile=null;
-    const cacheKey = `${folderId || '__ROOT__'}|${adminPassActive ? 'A' : 'U'}`;
+    const cacheKey = `${folderId || '__ROOT__'}|${adminToken ? 'A' : 'U'}`;
     const hit = !forceRefresh && folderCache.get(cacheKey);
     if (hit && (Date.now() - hit.ts) < FOLDER_CACHE_TTL) {
       applyDriveFolderResponse(hit.res, resetRoot, fromHistory);
@@ -1415,9 +1463,9 @@ requestAnimationFrame(frame);
 
     if(!fromModal){$('#driveContent').innerHTML='<div class="empty-box">Memuat isi folder…</div>';$('#expCurCount').textContent='Memuat…';}
     try {
-      const res = await apiPost({ action:'listDrive', folderId:folderId||'', unlocked:unlockedFolders, adminPass:adminPassActive||'', forceRefresh:Boolean(forceRefresh) });
+      const res = await apiPost({ action:'listDrive', folderId:folderId||'', unlocked:unlockedFolders, userToken:getUserToken(), adminToken, forceRefresh:Boolean(forceRefresh) });
       folderCache.set(cacheKey, { ts:Date.now(), res });
-      if (res.folder && res.folder.id) folderCache.set(`${res.folder.id}|${adminPassActive?'A':'U'}`, { ts:Date.now(), res });
+      if (res.folder && res.folder.id) folderCache.set(`${res.folder.id}|${adminToken?'A':'U'}`, { ts:Date.now(), res });
       applyDriveFolderResponse(res, resetRoot, fromHistory);
       return true;
     } catch (err) {
@@ -1428,7 +1476,7 @@ requestAnimationFrame(frame);
         openFolderPassPrompt(d.lockedFolderId,d.lockedFolderName,d.targetFolderId,resetRoot,d.wrongPassword?err.message:''); return false;
       }
       renderDriveBreadcrumbs();
-      const btn=(err.code==='NO_ROOT'&&adminPassActive)?`<div style="margin-top:12px"><button type="button" class="btn btn-primary btn-sm" id="btnInlineSetDrive">Atur Folder Sekarang</button></div>`:'';
+      const btn=(err.code==='NO_ROOT'&&adminToken)?`<div style="margin-top:12px"><button type="button" class="btn btn-primary btn-sm" id="btnInlineSetDrive">Atur Folder Sekarang</button></div>`:'';
       $('#driveContent').innerHTML=`<div class="empty-box" style="color:var(--warn)">${esc(err.message)}${btn}</div>`;
       $('#btnInlineSetDrive')?.addEventListener('click',openDriveRootModal); return false;
     }
@@ -1461,7 +1509,7 @@ requestAnimationFrame(frame);
     }
     $('#driveContent').innerHTML=html;
 
-    const openF = fid => { const f=driveData.folders.find(x=>x.id===fid); if(!f)return; $('#driveSearch').value=''; if(!adminPassActive&&f.locked&&!unlockedFolders[f.id])return openFolderPassPrompt(f.id,f.name,f.id,false); loadDriveFolder(f.id); };
+    const openF = fid => { const f=driveData.folders.find(x=>x.id===fid); if(!f)return; $('#driveSearch').value=''; if(!adminToken&&f.locked&&!unlockedFolders[f.id])return openFolderPassPrompt(f.id,f.name,f.id,false); loadDriveFolder(f.id); };
     $('#driveContent').querySelectorAll('[data-open-folder]').forEach(el=>{el.addEventListener('click',()=>openF(el.dataset.openFolder));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openF(el.dataset.openFolder);}});});
     $('#driveContent').querySelectorAll('[data-lock-folder]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const f=driveData.folders.find(x=>x.id===b.dataset.lockFolder);if(f)openAdminFolderLockModal(f.id,f.name,f.locked,f.lockPassword||'');}));
     const pool = isRecentView ? Object.values(recentFilesMap) : driveData.files;
@@ -1476,14 +1524,33 @@ requestAnimationFrame(frame);
   $('#btnDriveRefresh').addEventListener('click',()=>{ if(isRecentView)return renderDriveItems(); const id=drivePath.length?drivePath[drivePath.length-1].id:''; folderCache.clear(); loadDriveFolder(id,!id,false,true,true); });
 
   /* ===== MODE ADMIN & PENGATURAN ===== */
-  function setAdminMode(pass) {
-    adminPassActive=pass||''; const on=Boolean(adminPassActive); document.body.classList.toggle('admin-on',on);
-    $('#btnAdminToggle').textContent=on?'Panel Admin':'Mode Admin'; renderGenCards(); folderCache.clear();
-    if(activeWs==='dokumen'&&!isRecentView){const id=drivePath.length?drivePath[drivePath.length-1].id:'';loadDriveFolder(id,!id,false,true,true);}
+  function setAdminMode(tok) {
+    adminToken = tok || '';
+    if (adminToken) sessionStorage.setItem('b7_admin_token', adminToken);
+    else sessionStorage.removeItem('b7_admin_token');
+    const on = Boolean(adminToken);
+    document.body.classList.toggle('admin-on', on);
+    $('#btnAdminToggle').textContent = on ? 'Panel Admin' : 'Mode Admin';
+    renderGenCards(); folderCache.clear();
+    if (currentUser && activeWs==='dokumen' && !isRecentView) {
+      const id = drivePath.length ? drivePath[drivePath.length-1].id : '';
+      loadDriveFolder(id, !id, false, true, true);
+    }
   }
-  $('#btnAdminToggle').addEventListener('click',()=>{ if(adminPassActive)return openAdminDataModal(); showMsg('adminAuthMsg',''); $('#adminPassInput').value=''; $('#adminAuthModal').classList.remove('hidden'); setTimeout(()=>$('#adminPassInput').focus(),60); });
-  $('#adminPassForm').addEventListener('submit',async e=>{ e.preventDefault(); const p=$('#adminPassInput').value, b=$('#btnAdminSubmit'); b.disabled=true; b.textContent='Memeriksa…'; try{await apiPost({action:'verifyAdmin',adminPass:p,user:currentUser,loc:{label:cachedGeoLabel.label||place||'Browser',lat:LAT,lon:LON,acc:bestGpsFix?.acc??null,source:bestGpsFix?classifyAccuracy(bestGpsFix.acc):'Session'}});$('#adminAuthModal').classList.add('hidden');setAdminMode(p);}catch(err){showMsg('adminAuthMsg',err.message,'err');}finally{b.disabled=false;b.textContent='Aktifkan Mode Admin';} });
-  $('#btnExitAdmin').addEventListener('click',()=>setAdminMode(''));
+  $('#btnAdminToggle').addEventListener('click',()=>{ if(adminToken)return openAdminDataModal(); showMsg('adminAuthMsg',''); $('#adminPassInput').value=''; $('#adminAuthModal').classList.remove('hidden'); setTimeout(()=>$('#adminPassInput').focus(),60); });
+  $('#adminPassForm').addEventListener('submit',async e=>{
+    e.preventDefault(); const p=$('#adminPassInput').value, b=$('#btnAdminSubmit'); b.disabled=true; b.textContent='Memeriksa…';
+    try{
+      const admRes = await apiPost({action:'verifyAdmin',adminPass:p,user:currentUser,loc:{label:cachedGeoLabel.label||place||'Browser',lat:LAT,lon:LON,acc:bestGpsFix?.acc??null,source:bestGpsFix?classifyAccuracy(bestGpsFix.acc):'Session'}});
+      $('#adminAuthModal').classList.add('hidden');
+      setAdminMode(admRes.adminToken);
+    }catch(err){showMsg('adminAuthMsg',err.message,'err');}finally{b.disabled=false;b.textContent='Aktifkan Mode Admin';}
+  });
+  $('#btnExitAdmin').addEventListener('click',()=>{
+    const aTok = adminToken;
+    if (aTok) apiPost({action:'logoutSession',adminToken:aTok}).catch(()=>{});
+    setAdminMode('');
+  });
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.close).classList.add('hidden')));
 
   $('#btnAiSettings').addEventListener('click', () => {
@@ -1497,7 +1564,7 @@ requestAnimationFrame(frame);
   $('#aiConfigForm').addEventListener('submit', async e => {
     e.preventDefault(); const b=$('#btnSaveAiConfig'); b.disabled=true; b.textContent='Menyimpan…'; showMsg('aiCfgMsg','');
     try {
-      const res = await apiPost({ action:'saveAiConfig', adminPass:adminPassActive, apiKey:$('#aiKeyInput').value.trim(), model:$('#aiModelSelect').value.trim() });
+      const res = await apiPost({ action:'saveAiConfig', adminToken, apiKey:$('#aiKeyInput').value.trim(), model:$('#aiModelSelect').value.trim() });
       aiConfigured=Boolean(res.aiConfigured); aiModelName=res.aiModel||$('#aiModelSelect').value.trim(); syncAiConfigBanner();
       saveBootCache({ aiConfigured, aiModel:aiModelName, cards:cardsCache, settings:settingsCache, users:usersCache });
       $('#aiKeyInput').value='';
@@ -1508,7 +1575,7 @@ requestAnimationFrame(frame);
   $('#btnClearAiKey').addEventListener('click', async () => {
     if (!confirm('Hapus Gemini API Key dari server?')) return;
     try {
-      const res = await apiPost({ action:'saveAiConfig', adminPass:adminPassActive, clearKey:true, model:$('#aiModelSelect').value.trim() });
+      const res = await apiPost({ action:'saveAiConfig', adminToken, clearKey:true, model:$('#aiModelSelect').value.trim() });
       aiConfigured=Boolean(res.aiConfigured); syncAiConfigBanner();
       showMsg('aiCfgStatus','Status: API Key dihapus.','info'); showMsg('aiCfgMsg','API Key berhasil dihapus.','ok');
     } catch (err) { showMsg('aiCfgMsg',err.message,'err'); }
@@ -1516,22 +1583,22 @@ requestAnimationFrame(frame);
 
   function openDriveRootModal(){ showMsg('driveRootMsg',''); $('#driveRootInput').value=settingsCache.drive_root_id||''; $('#driveRootModal').classList.remove('hidden'); }
   $('#btnSetDriveRoot').addEventListener('click',openDriveRootModal);
-  $('#driveRootForm').addEventListener('submit',async e=>{ e.preventDefault(); const b=$('#btnSaveDriveRoot'); b.disabled=true; b.textContent='Menyimpan…'; try{const res=await apiPost({action:'saveSettings',adminPass:adminPassActive,settings:{drive_root_id:$('#driveRootInput').value.trim()}}); settingsCache={...settingsCache,...(res.settings||{})}; saveBootCache({aiConfigured,aiModel:aiModelName,cards:cardsCache,settings:settingsCache,users:usersCache}); drivePath=[];treeRoot=null;treeChildren={};treeExpanded={};navHistory=[];navIndex=-1;folderCache.clear(); $('#driveRootModal').classList.add('hidden'); openWorkspace('dokumen'); loadDriveFolder('',true,false,false,true);}catch(err){showMsg('driveRootMsg',err.message,'err');}finally{b.disabled=false;b.textContent='Simpan & Sinkronkan';} });
+  $('#driveRootForm').addEventListener('submit',async e=>{ e.preventDefault(); const b=$('#btnSaveDriveRoot'); b.disabled=true; b.textContent='Menyimpan…'; try{const res=await apiPost({action:'saveSettings',adminToken,settings:{drive_root_id:$('#driveRootInput').value.trim()}}); settingsCache={...settingsCache,...(res.settings||{})}; saveBootCache({aiConfigured,aiModel:aiModelName,cards:cardsCache,settings:settingsCache,users:usersCache}); drivePath=[];treeRoot=null;treeChildren={};treeExpanded={};navHistory=[];navIndex=-1;folderCache.clear(); $('#driveRootModal').classList.add('hidden'); openWorkspace('dokumen'); loadDriveFolder('',true,false,false,true);}catch(err){showMsg('driveRootMsg',err.message,'err');}finally{b.disabled=false;b.textContent='Simpan & Sinkronkan';} });
 
   $('#btnImportLogo').addEventListener('click',()=>{ extractedLogo=null; $('#oldHtmlFile').value=''; $('#btnSaveLogoSheets').disabled=true; $('#btnDownloadBakedHtml').disabled=true; showMsg('logoMsg',''); $('#logoModal').classList.remove('hidden'); });
   $('#oldHtmlFile').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f)return; const d=new DOMParser().parseFromString(await f.text(),'text/html'), fav=d.querySelector('link[rel="icon"]')?.getAttribute('href')||'', emb=d.querySelector('img.emb')?.getAttribute('src')||'', wm=d.querySelector('img.wm')?.getAttribute('src')||'', tag=d.querySelector('img.tag')?.getAttribute('src')||''; if(!emb||!wm)return showMsg('logoMsg','File tidak mengandung logo Baronauts7.','err'); extractedLogo={logo_favicon:fav,logo_emb:emb,logo_wm:wm,logo_tag:tag}; settingsCache={...settingsCache,...extractedLogo}; renderBrandLogo(); $('#btnSaveLogoSheets').disabled=false; $('#btnDownloadBakedHtml').disabled=false; showMsg('logoMsg','Logo diekstrak! Klik Simpan ke Sheets.','ok'); });
-  $('#btnSaveLogoSheets').addEventListener('click',async()=>{ if(!extractedLogo)return; const b=$('#btnSaveLogoSheets'); b.disabled=true; b.textContent='Menyimpan…'; try{await apiPost({action:'saveSettings',adminPass:adminPassActive,settings:extractedLogo});saveBootCache({aiConfigured,aiModel:aiModelName,cards:cardsCache,settings:settingsCache,users:usersCache});showMsg('logoMsg','Tersimpan ke Google Sheets!','ok');}catch(err){showMsg('logoMsg',err.message,'err');}finally{b.disabled=false;b.textContent='Simpan ke Sheets';} });
-  $('#btnDownloadBakedHtml').addEventListener('click',()=>{ if(!extractedLogo)return; const cl=document.documentElement.cloneNode(true); cl.querySelector('body').classList.remove('admin-on','ws-open'); cl.querySelector('#authOverlay')?.classList.remove('hidden'); cl.querySelector('#appShell')?.classList.add('hidden'); cl.querySelector('#mainHub')?.classList.remove('hidden'); cl.querySelector('#wsWrap')?.classList.add('hidden'); cl.querySelector('#panelChoice')?.classList.remove('hidden'); ['panelLogin','panelSignup','panelSuScan'].forEach(i=>cl.querySelector('#'+i)?.classList.add('hidden')); cl.querySelectorAll('.modal-bg').forEach(m=>m.classList.add('hidden')); ['genCardsGrid','driveContent','driveBreadcrumbs','expTree','expPreviewBody','usersTableWrap','logsTableWrap','authBrand','heroBrandWrap','aiThumbStrip'].forEach(i=>{const el=cl.querySelector('#'+i);if(el)el.innerHTML='';}); const rep=('<!DOCTYPE html>\n'+cl.outerHTML).replace(/const EMBEDDED_LOGO\s*=\s*\{[\s\S]*?\};/,`const EMBEDDED_LOGO = ${JSON.stringify({favicon:extractedLogo.logo_favicon,emb:extractedLogo.logo_emb,wm:extractedLogo.logo_wm,tag:extractedLogo.logo_tag})};`); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([rep],{type:'text/html;charset=utf-8'})); a.download='index.html'; a.click(); });
+  $('#btnSaveLogoSheets').addEventListener('click',async()=>{ if(!extractedLogo)return; const b=$('#btnSaveLogoSheets'); b.disabled=true; b.textContent='Menyimpan…'; try{await apiPost({action:'saveSettings',adminToken,settings:extractedLogo});saveBootCache({aiConfigured,aiModel:aiModelName,cards:cardsCache,settings:settingsCache,users:usersCache});showMsg('logoMsg','Tersimpan ke Google Sheets!','ok');}catch(err){showMsg('logoMsg',err.message,'err');}finally{b.disabled=false;b.textContent='Simpan ke Sheets';} });
+  $('#btnDownloadBakedHtml').addEventListener('click',()=>{ if(!extractedLogo)return; const cl=document.documentElement.cloneNode(true); cl.querySelector('body').classList.remove('admin-on','ws-open'); cl.querySelector('#authOverlay')?.classList.remove('hidden'); cl.querySelector('#appShell')?.classList.add('hidden'); cl.querySelector('#mainHub')?.classList.remove('hidden'); cl.querySelector('#wsWrap')?.classList.add('hidden'); cl.querySelector('#panelChoice')?.classList.remove('hidden'); ['panelLogin','panelSignup','panelSuScan','wsLogbook','wsRiset','genHumanizerPane'].forEach(i=>cl.querySelector('#'+i)?.classList.add('hidden')); cl.querySelectorAll('.modal-bg').forEach(m=>m.classList.add('hidden')); ['genCardsGrid','driveContent','driveBreadcrumbs','expTree','expPreviewBody','usersTableWrap','logsTableWrap','sysStatusBody','authBrand','heroBrandWrap','aiThumbStrip'].forEach(i=>{const el=cl.querySelector('#'+i);if(el)el.innerHTML='';}); const rep=('<!DOCTYPE html>\n'+cl.outerHTML).replace(/const EMBEDDED_LOGO\s*=\s*\{[\s\S]*?\};/,`const EMBEDDED_LOGO = ${JSON.stringify({favicon:extractedLogo.logo_favicon,emb:extractedLogo.logo_emb,wm:extractedLogo.logo_wm,tag:extractedLogo.logo_tag})};`); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([rep],{type:'text/html;charset=utf-8'})); a.download='index.html'; a.click(); });
 
   $('#btnEditSite').addEventListener('click',()=>{ $('#siteTitleInput').value=settingsCache.title||'Baronauts7 Archives'; $('#siteSubInput').value=settingsCache.subtitle||'Archives'; $('#siteModal').classList.remove('hidden'); });
-  $('#siteForm').addEventListener('submit',async e=>{ e.preventDefault(); const b=$('#btnSaveSite'); b.disabled=true; b.textContent='Menyimpan…'; const nxt={title:$('#siteTitleInput').value.trim(),subtitle:$('#siteSubInput').value.trim()}; try{await apiPost({action:'saveSettings',adminPass:adminPassActive,settings:nxt});settingsCache={...settingsCache,...nxt};saveBootCache({aiConfigured,aiModel:aiModelName,cards:cardsCache,settings:settingsCache,users:usersCache});renderBrandLogo();$('#siteModal').classList.add('hidden');}catch(err){alert(err.message);}finally{b.disabled=false;b.textContent='Simpan';} });
+  $('#siteForm').addEventListener('submit',async e=>{ e.preventDefault(); const b=$('#btnSaveSite'); b.disabled=true; b.textContent='Menyimpan…'; const nxt={title:$('#siteTitleInput').value.trim(),subtitle:$('#siteSubInput').value.trim()}; try{await apiPost({action:'saveSettings',adminToken,settings:nxt});settingsCache={...settingsCache,...nxt};saveBootCache({aiConfigured,aiModel:aiModelName,cards:cardsCache,settings:settingsCache,users:usersCache});renderBrandLogo();$('#siteModal').classList.add('hidden');}catch(err){alert(err.message);}finally{b.disabled=false;b.textContent='Simpan';} });
 
   function openCardModal(id=null){ const c=id?cardsCache.find(x=>x.id===id):null; $('#cardModalTitle').textContent=c?'Edit Item Generator':'Tambah Item Generator'; $('#cardId').value=c?c.id:''; $('#cTitle').value=c?c.title:''; $('#cDesc').value=c?c.desc:''; $('#cUrl').value=c?c.url:'https://'; $('#cCta').value=c?c.cta:'Buka alat'; $('#cColor').value=c?c.color:'#d6b974'; $('#cardModal').classList.remove('hidden'); }
   $('#btnAddCard').addEventListener('click',()=>openCardModal(null));
-  $('#cardForm').addEventListener('submit',async e=>{ e.preventDefault(); const b=$('#btnSaveCard'); b.disabled=true; b.textContent='Menyimpan…'; const card={id:$('#cardId').value||('c_'+Date.now()),title:$('#cTitle').value.trim(),desc:$('#cDesc').value.trim(),url:$('#cUrl').value.trim(),cta:$('#cCta').value.trim()||'Buka alat',color:$('#cColor').value}; try{cardsCache=(await apiPost({action:'saveCard',adminPass:adminPassActive,card})).cards;saveBootCache({aiConfigured,aiModel:aiModelName,cards:cardsCache,settings:settingsCache,users:usersCache});$('#cardModal').classList.add('hidden');renderGenCards();}catch(err){alert(err.message);}finally{b.disabled=false;b.textContent='Simpan';} });
+  $('#cardForm').addEventListener('submit',async e=>{ e.preventDefault(); const b=$('#btnSaveCard'); b.disabled=true; b.textContent='Menyimpan…'; const card={id:$('#cardId').value||('c_'+Date.now()),title:$('#cTitle').value.trim(),desc:$('#cDesc').value.trim(),url:$('#cUrl').value.trim(),cta:$('#cCta').value.trim()||'Buka alat',color:$('#cColor').value}; try{cardsCache=(await apiPost({action:'saveCard',adminToken,card})).cards;saveBootCache({aiConfigured,aiModel:aiModelName,cards:cardsCache,settings:settingsCache,users:usersCache});$('#cardModal').classList.add('hidden');renderGenCards();}catch(err){alert(err.message);}finally{b.disabled=false;b.textContent='Simpan';} });
 
   function openPhotoZoom(src,title,name,sub,loc){ if(!src)return; $('#pzTitle').textContent=title; $('#pzImg').src=src; $('#pzName').textContent=name||'—'; $('#pzSub').textContent=sub||''; $('#pzLoc').textContent=loc||''; $('#photoZoomModal').classList.remove('hidden'); }
-  async function openAdminDataModal(){ $('#adminDataModal').classList.remove('hidden'); $('#usersTableWrap').innerHTML='<div style="padding:14px">Memuat…</div>'; $('#logsTableWrap').innerHTML='<div style="padding:14px">Memuat…</div>'; try{const r=await apiPost({action:'getAdminData',adminPass:adminPassActive}); adminUsersList=r.users||[]; adminLogsList=r.logs||[]; renderAdminTables(adminUsersList,adminLogsList);}catch(err){$('#usersTableWrap').innerHTML=`<div style="padding:14px;color:var(--err)">${esc(err.message)}</div>`;} }
+  async function openAdminDataModal(){ $('#adminDataModal').classList.remove('hidden'); $('#usersTableWrap').innerHTML='<div style="padding:14px">Memuat…</div>'; $('#logsTableWrap').innerHTML='<div style="padding:14px">Memuat…</div>'; try{const r=await apiPost({action:'getAdminData',adminToken}); adminUsersList=r.users||[]; adminLogsList=r.logs||[]; renderAdminTables(adminUsersList,adminLogsList);}catch(err){$('#usersTableWrap').innerHTML=`<div style="padding:14px;color:var(--err)">${esc(err.message)}</div>`;} }
   $('#btnOpenLogs').addEventListener('click',openAdminDataModal); $('#btnRefreshAdminData').addEventListener('click',openAdminDataModal);
   $('#subTabUsers').addEventListener('click',()=>{ $('#subTabUsers').classList.add('active'); $('#subTabLogs').classList.remove('active'); $('#usersTableWrap').classList.remove('hidden'); $('#logsTableWrap').classList.add('hidden'); });
   $('#subTabLogs').addEventListener('click',()=>{ $('#subTabLogs').classList.add('active'); $('#subTabUsers').classList.remove('active'); $('#logsTableWrap').classList.remove('hidden'); $('#usersTableWrap').classList.add('hidden'); });
@@ -1540,9 +1607,32 @@ requestAnimationFrame(frame);
     $('#usersTableWrap').innerHTML=`<table><thead><tr><th>Foto Daftar</th><th>Scan Login Terakhir</th><th>Nama &amp; NIM</th><th>Prodi / Angkatan</th><th>Lokasi Daftar</th><th>Aksi</th></tr></thead><tbody>${users.length?users.map((u,i)=>`<tr><td>${u.avatar?`<button type="button" class="scan-thumb-btn" data-zr="${i}"><img src="${u.avatar}" alt=""></button>`:'—'}</td><td><div class="scan-cell">${u.lastLoginAvatar?`<button type="button" class="scan-thumb-btn" data-zl="${i}"><img src="${u.lastLoginAvatar}" alt=""></button>`:'<small>Belum ada</small>'}<div><small>${u.lastLoginAt?fmtDate(u.lastLoginAt):''}</small><small>${u.lastLoginMapsUrl?`<a href="${esc(u.lastLoginMapsUrl)}" target="_blank" rel="noopener">Peta</a>`:''}</small></div></div></td><td><strong>${esc(u.nama)}</strong><br><small>${esc(u.nim)}</small></td><td>${esc(u.prodi)}<br><small>Angkatan ${esc(u.angkatan)}</small></td><td>${esc(u.locLabel||'-')}${u.locSource?`<br><small>${esc(u.locSource)}</small>`:''}${u.mapsUrl?`<br><a href="${esc(u.mapsUrl)}" target="_blank" rel="noopener">Lihat Peta</a>`:''}</td><td><button type="button" class="btn btn-sm btn-danger" data-du="${esc(u.id)}">Hapus</button></td></tr>`).join(''):'<tr><td colspan="6">Belum ada pengguna.</td></tr>'}</tbody></table>`;
     $('#usersTableWrap').querySelectorAll('[data-zr]').forEach(b=>b.addEventListener('click',()=>{const u=adminUsersList[+b.dataset.zr];if(u)openPhotoZoom(u.avatar,'Foto Pendaftaran',u.nama,`NIM: ${u.nim} • ${fmtDate(u.registeredAt)}`,u.locLabel);}));
     $('#usersTableWrap').querySelectorAll('[data-zl]').forEach(b=>b.addEventListener('click',()=>{const u=adminUsersList[+b.dataset.zl];if(u)openPhotoZoom(u.lastLoginAvatar,'Scan Login Terakhir',u.nama,`NIM: ${u.nim} • ${fmtDate(u.lastLoginAt)}`,`${u.lastLoginLoc} (${u.lastLoginSource})`);}));
-    $('#usersTableWrap').querySelectorAll('[data-du]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Hapus pengguna ini?'))return;try{await apiPost({action:'deleteUser',adminPass:adminPassActive,userId:b.dataset.du});usersCache=usersCache.filter(x=>x.id!==b.dataset.du);openAdminDataModal();}catch(err){alert(err.message);}}));
+    $('#usersTableWrap').querySelectorAll('[data-du]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Hapus pengguna ini?'))return;try{await apiPost({action:'deleteUser',adminToken,userId:b.dataset.du});usersCache=usersCache.filter(x=>x.id!==b.dataset.du);openAdminDataModal();}catch(err){alert(err.message);}}));
     $('#logsTableWrap').innerHTML=`<table><thead><tr><th>Hasil Scan</th><th>Waktu</th><th>Nama &amp; NIM</th><th>Aktivitas</th><th>Lokasi &amp; Akurasi</th></tr></thead><tbody>${logs.length?logs.map((l,i)=>`<tr><td>${l.scanAvatar?`<button type="button" class="scan-thumb-btn" data-zlog="${i}"><img src="${l.scanAvatar}" alt=""></button>`:'—'}</td><td>${fmtDate(l.time)}</td><td><strong>${esc(l.nama)}</strong><br><small>${esc(l.nim)}</small></td><td>${esc(l.action)}</td><td>${esc(l.locLabel||'-')}<br><small>${esc(l.source||'-')}</small>${l.mapsUrl?` • <a href="${esc(l.mapsUrl)}" target="_blank" rel="noopener">Maps</a>`:''}</td></tr>`).join(''):'<tr><td colspan="5">Belum ada log.</td></tr>'}</tbody></table>`;
     $('#logsTableWrap').querySelectorAll('[data-zlog]').forEach(b=>b.addEventListener('click',()=>{const l=adminLogsList[+b.dataset.zlog];if(l)openPhotoZoom(l.scanAvatar,`Hasil Scan (${l.action})`,l.nama,`NIM: ${l.nim} • ${fmtDate(l.time)}`,`${l.locLabel} (${l.source})`);}));
+  }
+
+  /* ===== STATUS SISTEM & SERVICE WORKER ===== */
+  $('#btnSysStatus').addEventListener('click', async () => {
+    $('#sysStatusModal').classList.remove('hidden');
+    $('#sysStatusBody').innerHTML = '<div style="padding:12px">Memeriksa status backend…</div>';
+    try {
+      const s = await apiPost({ action:'getSystemStatus', adminToken });
+      const errs = s.recentErrors || [];
+      $('#sysStatusBody').innerHTML = `
+        <div class="res-grid">
+          ${box('Versi API', esc(s.version), '')}
+          ${box('Hash Admin', s.adminHashConfigured?'Aktif':'Belum diset', '')}
+          ${box('Gemini API', s.aiConfigured?'Aktif':'Belum diatur', esc(s.aiModel||''))}
+          ${box('Drive Root', s.driveRootConfigured?'Terhubung':'Kosong', '')}
+          ${box('Total User / Logbook', `${s.usersCount} / ${s.logbookCount}`, '')}
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Sumber</th><th>Pesan Error</th></tr></thead><tbody>${errs.length?errs.map(e=>`<tr><td style="white-space:nowrap">${fmtDate(e.time)}</td><td>${esc(e.source)}</td><td>${esc(e.message)}</td></tr>`).join(''):'<tr><td colspan="3">Tidak ada error tercatat.</td></tr>'}</tbody></table></div>`;
+    } catch (err) { $('#sysStatusBody').innerHTML = `<div style="padding:12px;color:var(--err)">${esc(err.message)}</div>`; }
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 })();
 </script>
