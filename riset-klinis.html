@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riset &amp; Klinis — Baronauts7</title>
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+<link href="[https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap)" rel="stylesheet">
+<style>
+:root{--ink:#f4eddc;--ink2:#d8d0bc;--gold:#d6b974;--gold-hi:#ecd292;--bg:#081820;--card:rgba(16,44,50,.68);--line:rgba(214,185,116,.32);--line-soft:rgba(214,185,116,.18);--ok:#7fd6a5;--err:#f28b82;--warn:#f5c26b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:400 15px/1.5 Figtree,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+.wrap{display:grid;gap:14px;max-width:1260px;margin:0 auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line-soft);padding-bottom:10px}
+.tab{padding:8px 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--ink2);font-weight:600;font-size:.87rem;cursor:pointer}
+.tab:hover{background:rgba(214,185,116,.12);color:var(--ink)}
+.tab.active{background:rgba(214,185,116,.2);border-color:rgba(214,185,116,.45);color:var(--gold-hi)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.head h2{margin:0;font:400 1.14rem "Young Serif",Georgia,serif;color:var(--gold-hi)}
+.head h3{margin:0;font:400 1.03rem "Young Serif",Georgia,serif;color:var(--gold)}
+.head small{color:var(--ink2);font-size:.79rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:860px){.grid-3{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.field{display:grid;gap:4px}.field label{font-size:.78rem;font-weight:600;color:var(--ink2)}
+.field input,.field select,.field textarea{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(4,14,20,.84);outline:none;font-size:.89rem}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:rgba(214,185,116,.14);color:var(--ink);font-weight:600;font-size:.84rem;cursor:pointer;transition:.14s}
+.btn:hover:not(:disabled){background:rgba(214,185,116,.25);border-color:var(--gold)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,#d6b974,#b59148);color:#0b1f24;border-color:transparent}
+.btn-danger{background:rgba(242,139,130,.15);border-color:rgba(242,139,130,.45);color:#ffd2ce}
+.btn-sm{padding:5px 9px;font-size:.78rem;border-radius:8px}
+.msg{padding:9px 12px;border-radius:10px;font-size:.83rem;display:none}.msg.show{display:block}
+.msg.err{background:rgba(242,139,130,.15);border:1px solid rgba(242,139,130,.5);color:#ffd2ce}
+.msg.ok{background:rgba(127,214,165,.15);border:1px solid rgba(127,214,165,.5);color:#c8f7dc}
+.msg.info{background:rgba(214,185,116,.14);border:1px solid var(--line);color:var(--gold-hi)}
+.ref-item{padding:12px;border-radius:11px;background:rgba(4,14,20,.72);border:1px solid var(--line-soft);display:grid;gap:6px}
+.ref-title{font-weight:600;color:var(--ink);font-size:.93rem}.ref-meta{font-size:.79rem;color:var(--ink2)}
+.cite-preview{padding:8px 10px;border-radius:8px;background:rgba(214,185,116,.08);border:1px solid var(--line-soft);font-size:.82rem;color:var(--gold-hi);line-height:1.45}
+.score-out{padding:10px 12px;border-radius:10px;background:rgba(4,14,20,.78);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.score-out strong{font-size:1.25rem;color:var(--gold-hi)}.score-out span{font-size:.82rem}
+.chk-list{display:grid;gap:6px}.chk-item{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border-radius:8px;background:rgba(4,14,20,.58);border:1px solid var(--line-soft);font-size:.85rem}
+.chk-item input{margin-top:3px}.note-out{width:100%;min-height:165px;padding:11px;border-radius:10px;border:1px solid var(--line);background:rgba(4,14,20,.86);font:400 .86rem/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs">
+    <button type="button" class="tab active" data-tab="cite">📚 Auto-Sitasi DOI / PubMed</button>
+    <button type="button" class="tab" data-tab="calc">🩺 Kalkulator Skor &amp; No-Fly</button>
+    <button type="button" class="tab" data-tab="neuro">🧠 Checklist Neuro &amp; Edukasi Pulang</button>
+  </div>
+
+  <!-- TAB 1: AUTO-SITASI DOI / PUBMED -->
+  <section id="paneCite" class="card">
+    <div class="head">
+      <div><h2>Pencari Referensi DOI / PubMed &amp; Generator Sitasi</h2><small>Mengambil metadata publik dari Crossref &amp; Europe PMC langsung di browser</small></div>
+      <select id="citeStyle" style="padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(4,14,20,.84);font-size:.84rem">
+        <option value="vancouver">Format: Vancouver</option>
+        <option value="apa">Format: APA 7th</option>
+      </select>
+    </div>
+    <div id="citeMsg" class="msg"></div>
+    <div class="grid-2">
+      <form id="doiForm" class="row" style="align-items:flex-end">
+        <div class="field" style="flex:1;min-width:200px"><label for="doiInput">Ambil langsung dari DOI</label><input id="doiInput" placeholder="10.1056/NEJMra1100557"></div>
+        <button type="submit" class="btn btn-primary" id="btnDoi">Ambil DOI</button>
+      </form>
+      <form id="kwForm" class="row" style="align-items:flex-end">
+        <div class="field" style="flex:1;min-width:200px"><label for="kwInput">Cari artikel di PubMed / Europe PMC</label><input id="kwInput" placeholder="decompression sickness hyperbaric oxygen"></div>
+        <button type="submit" class="btn btn-primary" id="btnKw">Cari Artikel</button>
+      </form>
+    </div>
+    <div id="citeResults" style="display:grid;gap:8px"></div>
+
+    <div class="head" style="margin-top:8px;padding-top:12px;border-top:1px solid var(--line-soft)">
+      <h3>Reading List Tersimpan (<span id="rlCount">0</span>)</h3>
+      <div class="row">
+        <button type="button" class="btn btn-sm" id="btnCopyAllRl">📋 Salin Semua Daftar Pustaka</button>
+        <button type="button" class="btn btn-sm" id="btnExportRis">⬇ Ekspor .RIS (Zotero/Mendeley)</button>
+        <button type="button" class="btn btn-sm" id="btnExportTxt">⬇ Ekspor .TXT</button>
+      </div>
+    </div>
+    <div id="rlList" style="display:grid;gap:8px"></div>
+  </section>
+
+  <!-- TAB 2: EKSPANSI KALKULATOR KLINIS & NO-FLY -->
+  <section id="paneCalc" class="hidden" style="display:grid;gap:14px">
+    <div class="msg show info">Seluruh kalkulator dan timer di bawah merupakan alat bantu cepat/referensi operasional—tetap verifikasi terhadap kondisi klinis, SOP RS, dan tabel resmi (seperti U.S. Navy Diving Manual atau panduan DAN).</div>
+
+    <div class="grid-2">
+      <!-- NO-FLY TIMER -->
+      <div class="card">
+        <div class="head"><h3>✈️ Timer No-Fly Pasca-Selam / HBOT</h3><small>Referensi interval permukaan</small></div>
+        <div class="grid-2">
+          <div class="field"><label for="nfEnd">Waktu Selesai Selam / Chamber</label><input id="nfEnd" type="datetime-local"></div>
+          <div class="field"><label for="nfRule">Kategori Aturan (jam)</label>
+            <select id="nfRule">
+              <option value="12">Penyelaman tunggal tanpa dekompresi (12 jam)</option>
+              <option value="18" selected>Penyelaman berulang / multi-hari (18 jam)</option>
+              <option value="24">Dekompresi / Pasca-terapi HBOT (24 jam)</option>
+              <option value="custom">Kustom (isi manual)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field hidden" id="nfCustomWrap"><label for="nfCustomH">Durasi Kustom (jam)</label><input id="nfCustomH" type="number" min="1" max="96" value="24"></div>
+        <div class="score-out" id="nfOut"><div><small style="color:var(--ink2);display:block">Sisa waktu tunggu</small><strong>—</strong></div><span>—</span></div>
+      </div>
+
+      <!-- GCS -->
+      <div class="card">
+        <div class="head"><h3>Glasgow Coma Scale (GCS)</h3></div>
+        <div class="grid-3">
+          <div class="field"><label for="gcsE">Eye (E)</label><select id="gcsE"><option value="4">4 - Spontan</option><option value="3">3 - Suara</option><option value="2">2 - Nyeri</option><option value="1">1 - Tidak ada</option></select></div>
+          <div class="field"><label for="gcsV">Verbal (V)</label><select id="gcsV"><option value="5">5 - Orientasi baik</option><option value="4">4 - Bingung</option><option value="3">3 - Kata tidak tepat</option><option value="2">2 - Mengerang</option><option value="1">1 - Tidak ada</option></select></div>
+          <div class="field"><label for="gcsM">Motor (M)</label><select id="gcsM"><option value="6">6 - Ikut perintah</option><option value="5">5 - Lokalisasi</option><option value="4">4 - Withdrawal</option><option value="3">3 - Fleksi abnormal</option><option value="2">2 - Ekstensi abnormal</option><option value="1">1 - Tidak ada</option></select></div>
+        </div>
+        <div class="score-out" id="gcsOut"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head"><h3>NEWS2 (National Early Warning Score 2)</h3><small>Parameter standar dewasa (Skala 1 SpO₂)</small></div>
+      <div class="grid-3">
+        <div class="field"><label for="nRr">Laju Napas (/menit)</label><input id="nRr" type="number" value="16"></div>
+        <div class="field"><label for="nSpo">SpO₂ Skala 1 (%)</label><input id="nSpo" type="number" value="98"></div>
+        <div class="field"><label for="nO2">Terapi Oksigen</label><select id="nO2"><option value="0">Udara ruang</option><option value="2">Dengan O₂ tambahan</option></select></div>
+        <div class="field"><label for="nSbp">Sistolik (mmHg)</label><input id="nSbp" type="number" value="120"></div>
+        <div class="field"><label for="nHr">Nadi (/menit)</label><input id="nHr" type="number" value="76"></div>
+        <div class="field"><label for="nTemp">Suhu (°C)</label><input id="nTemp" type="number" step="0.1" value="36.8"></div>
+      </div>
+      <div class="field" style="max-width:300px"><label for="nAvpu">Kesadaran (ACVPU)</label><select id="nAvpu"><option value="0">Alert (A)</option><option value="3">Confusion baru / V / P / U</option></select></div>
+      <div class="score-out" id="newsOut"></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="head"><h3>qSOFA</h3></div>
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" id="qsRr"> Laju napas ≥ 22 /menit</label>
+          <label class="chk-item"><input type="checkbox" id="qsAlt"> Perubahan kesadaran (GCS &lt; 15)</label>
+          <label class="chk-item"><input type="checkbox" id="qsSbp"> Tekanan sistolik ≤ 100 mmHg</label>
+        </div>
+        <div class="score-out" id="qsofaOut"></div>
+      </div>
+
+      <div class="card">
+        <div class="head"><h3>CURB-65 (Pneumonia)</h3></div>
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" id="cbC"> Confusion (bingung baru)</label>
+          <label class="chk-item"><input type="checkbox" id="cbU"> Urea &gt; 7 mmol/L (BUN &gt; 19 mg/dL)</label>
+          <label class="chk-item"><input type="checkbox" id="cbR"> Laju napas ≥ 30 /menit</label>
+          <label class="chk-item"><input type="checkbox" id="cbB"> SBP &lt; 90 atau DBP ≤ 60 mmHg</label>
+          <label class="chk-item"><input type="checkbox" id="cbA"> Usia ≥ 65 tahun</label>
+        </div>
+        <div class="score-out" id="curbOut"></div>
+      </div>
+
+      <div class="card">
+        <div class="head"><h3>Koreksi Kalsium &amp; Rasio P/F</h3></div>
+        <div class="grid-2">
+          <div class="field"><label for="caVal">Ca Serum (mg/dL)</label><input id="caVal" type="number" step="0.1" value="8.2"></div>
+          <div class="field"><label for="albVal">Albumin (g/dL)</label><input id="albVal" type="number" step="0.1" value="3.0"></div>
+          <div class="field"><label for="pfPao2">PaO₂ (mmHg)</label><input id="pfPao2" type="number" value="95"></div>
+          <div class="field"><label for="pfFio2">FiO₂ (%)</label><input id="pfFio2" type="number" value="21"></div>
+        </div>
+        <div class="score-out" id="labOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CHECKLIST NEUROLOGIS & EDUKASI PULANG -->
+  <section id="paneNeuro" class="hidden" style="display:grid;gap:14px">
+    <div class="card">
+      <div class="head"><h2>Checklist Pemeriksaan Neurologis Cepat (Pra / Pasca-Rekompresi)</h2><small>Centang temuan normal; ketik catatan khusus bila ada defisit</small></div>
+      <div class="grid-2">
+        <div class="field"><label for="nrWaktu">Fase Pemeriksaan</label>
+          <select id="nrWaktu"><option>Pra-Rekompresi (Baseline)</option><option>Evaluasi Ulang di Chamber</option><option>Pasca-Rekompresi</option><option>Kontrol Poli</option></select>
+        </div>
+        <div class="field"><label for="nrVas">Skor Nyeri Sendi / Otot (VAS 0–10)</label><input id="nrVas" type="number" min="0" max="10" value="0"></div>
+      </div>
+      <div class="grid-2">
+        <div class="chk-list" id="nrChecks">
+          <label class="chk-item"><input type="checkbox" data-lbl="Mental status & orientation intact"> Status mental &amp; orientasi utuh</label>
+          <label class="chk-item"><input type="checkbox" data-lbl="Cranial nerves II–XII grossly intact"> Saraf kranialis II–XII intak (lapang pandang, gerak bola mata, wajah, dengar/bicara)</label>
+          <label class="chk-item"><input type="checkbox" data-lbl="Motor strength 5/5 all four extremities"> Kekuatan motorik 5/5 keempat ekstremitas</label>
+          <label class="chk-item"><input type="checkbox" data-lbl="Light touch & pinprick sensation symmetric (no paresthesia)"> Sensibilitas raba/nyeri simetris (tanpa parestesia/baal)</label>
+          <label class="chk-item"><input type="checkbox" data-lbl="Cerebellar tests normal (finger-to-nose, dysdiadochokinesia)"> Uji serebelar normal (jari-hidung / koordinasi)</label>
+          <label class="chk-item"><input type="checkbox" data-lbl="Balance & gait intact (tandem gait / Romberg negative)"> Keseimbangan &amp; jalan tandem baik (Romberg negatif)</label>
+          <label class="chk-item"><input type="checkbox" data-lbl="No bladder/bowel retention or sphincter disturbance"> Tidak ada retensi urin/gangguan sfingter</label>
+          <label class="chk-item"><input type="checkbox" data-lbl="No cutis marmorata or focal lymphatic swelling"> Tidak tampak cutis marmorata / bengkak limfatik</label>
+        </div>
+        <div style="display:grid;gap:8px;align-content:start">
+          <div class="field"><label for="nrNotes">Temuan Abnormal / Lokasi Defisit</label><textarea id="nrNotes" style="min-height:110px" placeholder="Contoh: parestesia ringan bahu kanan, Romberg goyang ke kiri..."></textarea></div>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="btnGenNeuroEn">Susun SOAP (EN)</button>
+            <button type="button" class="btn" id="btnGenNeuroId">Susun Catatan (ID)</button>
+            <button type="button" class="btn" id="btnCopyNeuro">📋 Salin</button>
+          </div>
+          <textarea id="nrOutput" class="note-out" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head"><h2>Template Instruksi Pulang (Pasca-Selam / Terapi HBOT)</h2><small>Siap salin untuk WhatsApp pasien atau catatan edukasi</small></div>
+      <div class="grid-2">
+        <div style="display:grid;gap:8px">
+          <div class="row" style="justify-content:space-between"><strong>Bahasa Indonesia</strong><button type="button" class="btn btn-sm btn-primary" id="btnCopyEduId">📋 Salin ID</button></div>
+          <textarea id="eduId" class="note-out" style="min-height:220px;font-family:Figtree,sans-serif">INSTRUKSI PULANG &amp; PEMANTAUAN
+1. Hindari terbang atau naik ke dataran tinggi selama minimal 24 jam pasca-terapi hiperbarik (atau sesuai jadwal dokter).
+2. Hentikan sementara aktivitas menyelam sampai dinyatakan aman saat evaluasi kontrol ulang.
+3. Jaga hidrasi cukup (air putih) dan hindari konsumsi alkohol maupun olahraga berat selama 24 jam ke depan.
+4. Segera kembali ke IGD jika muncul tanda bahaya: nyeri sendi/otot memburuk, kesemutan/baal baru, kelemahan anggota gerak, pusing berputar hebat, gangguan penglihatan/pendengaran, sesak napas, nyeri dada, atau kebingungan.
+5. Jadwal kontrol: sesuai perjanjian Poli / HBOT RS.</textarea>
+        </div>
+        <div style="display:grid;gap:8px">
+          <div class="row" style="justify-content:space-between"><strong>English (International Patients)</strong><button type="button" class="btn btn-sm btn-primary" id="btnCopyEduEn">📋 Salin EN</button></div>
+          <textarea id="eduEn" class="note-out" style="min-height:220px;font-family:Figtree,sans-serif">DISCHARGE &amp; SAFETY INSTRUCTIONS
+1. Do not fly or travel to high altitude for at least 24 hours after hyperbaric therapy (or longer as advised by your doctor).
+2. Refrain from diving until formally cleared at your follow-up evaluation.
+3. Stay well hydrated with water, and avoid alcohol and strenuous exercise for the next 24 hours.
+4. Seek immediate emergency care (ER) if you develop any warning signs: worsening joint/muscle pain, new numbness or tingling, limb weakness, severe dizziness/vertigo, visual or hearing changes, shortness of breath, chest pain, or confusion.
+5. Follow-up: return to the outpatient/HBOT clinic as scheduled.</textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const RL_KEY = 'b7_reading_list_v1';
+  let lastResults = [];
+  let readingList = [];
+  try { readingList = JSON.parse(localStorage.getItem(RL_KEY) || '[]'); } catch { readingList = []; }
+
+  function showCiteMsg(txt, type='info') {
+    const el = $('#citeMsg');
+    if (!txt) { el.className='msg'; el.textContent=''; return; }
+    el.className = `msg show ${type}`; el.textContent = txt;
+  }
+
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.tab;
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x===b));
+    $('#paneCite').classList.toggle('hidden', t !== 'cite');
+    $('#paneCalc').classList.toggle('hidden', t !== 'calc');
+    $('#paneNeuro').classList.toggle('hidden', t !== 'neuro');
+  }));
+
+  /* ===== TAB 1: CROSSREF & EUROPE PMC ===== */
+  function fmtAuthorsVanc(authors) {
+    if (!authors.length) return 'Anonim';
+    const mapOne = a => a.family ? `${a.family} ${(a.given||'').split(/[\s\-]+/).filter(Boolean).map(p=>p[0].toUpperCase()).join('')}` : (a.raw || '');
+    if (authors.length <= 6) return authors.map(mapOne).join(', ');
+    return authors.slice(0,6).map(mapOne).join(', ') + ', et al';
+  }
+  function fmtAuthorsApa(authors) {
+    if (!authors.length) return 'Anonim';
+    const mapOne = a => a.family ? `${a.family}, ${(a.given||'').split(/[\s\-]+/).filter(Boolean).map(p=>p[0].toUpperCase()+'.').join(' ')}` : (a.raw || '');
+    if (authors.length === 1) return mapOne(authors[0]);
+    if (authors.length <= 20) {
+      const list = authors.map(mapOne);
+      return list.slice(0,-1).join(', ') + ', & ' + list[list.length-1];
+    }
+    return authors.slice(0,19).map(mapOne).join(', ') + ', ... ' + mapOne(authors[authors.length-1]);
+  }
+  function formatCite(item, style) {
+    const title = String(item.title||'').replace(/\.$/, '');
+    const yr = item.year || 'n.d.';
+    const jr = item.journal || '';
+    const vol = item.volume || '', iss = item.issue || '', pg = item.pages || '';
+    const doi = item.doi ? `[https://doi.org/$](https://doi.org/$){item.doi}` : '';
+    if (style === 'apa') {
+      const auth = fmtAuthorsApa(item.authors || []);
+      const vPart = vol ? `${vol}${iss?`(${iss})`:''}` : '';
+      return `${auth} (${yr}). ${title}. ${jr}${vPart?`, ${vPart}`:''}${pg?`, ${pg}`:''}.${doi?` ${doi}`:''}`.replace(/\s+/g,' ').trim();
+    }
+    const auth = fmtAuthorsVanc(item.authors || []);
+    const tail = `${yr}${vol?`;${vol}${iss?`(${iss})`:''}`:''}${pg?`:${pg}`:''}.`;
+    return `${auth}. ${title}. ${jr}. ${tail}${item.doi?` doi:${item.doi}`:''}`.replace(/\s+/g,' ').trim();
+  }
+
+  function renderCiteResults() {
+    const st = $('#citeStyle').value;
+    if (!lastResults.length) { $('#citeResults').innerHTML = ''; return; }
+    $('#citeResults').innerHTML = lastResults.map((it, i) => `
+      <div class="ref-item">
+        <div class="ref-title">${esc(it.title)}</div>
+        <div class="ref-meta">${esc(it.journal||'—')} • ${esc(it.year||'—')}${it.doi?` • DOI: ${esc(it.doi)}`:''}${it.pmid?` • PMID: ${esc(it.pmid)}`:''}</div>
+        <div class="cite-preview">${esc(formatCite(it, st))}</div>
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-primary" data-copy-res="${i}">📋 Salin Sitasi</button>
+          <button type="button" class="btn btn-sm" data-save-rl="${i}">＋ Simpan Reading List</button>
+          ${it.doi?`<a class="btn btn-sm" href="[https://doi.org/$](https://doi.org/$){encodeURIComponent(it.doi)}" target="_blank" rel="noopener">↗ Buka DOI</a>`:''}
+        </div>
+      </div>`).join('');
+    $('#citeResults').querySelectorAll('[data-copy-res]').forEach(b => b.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(formatCite(lastResults[+b.dataset.copyRes], st));
+      b.textContent = '✓ Tersalin'; setTimeout(() => b.textContent='📋 Salin Sitasi', 1200);
+    }));
+    $('#citeResults').querySelectorAll('[data-save-rl]').forEach(b => b.addEventListener('click', () => {
+      const it = lastResults[+b.dataset.saveRl];
+      if (readingList.some(x => (it.doi && x.doi === it.doi) || x.title === it.title)) return showCiteMsg('Artikel sudah ada di Reading List.', 'info');
+      readingList.unshift(it);
+      localStorage.setItem(RL_KEY, JSON.stringify(readingList));
+      renderReadingList();
+      showCiteMsg('Tersimpan ke Reading List.', 'ok');
+    }));
+  }
+
+  function renderReadingList() {
+    const st = $('#citeStyle').value;
+    $('#rlCount').textContent = readingList.length;
+    if (!readingList.length) { $('#rlList').innerHTML = '<small style="color:var(--ink2)">Belum ada referensi tersimpan di browser ini.</small>'; return; }
+    $('#rlList').innerHTML = readingList.map((it, i) => `
+      <div class="ref-item">
+        <div class="cite-preview">${i+1}. ${esc(formatCite(it, st))}</div>
+        <div class="row">
+          <button type="button" class="btn btn-sm" data-copy-rl="${i}">📋 Salin</button>
+          <button type="button" class="btn btn-sm btn-danger" data-del-rl="${i}">Hapus</button>
+        </div>
+      </div>`).join('');
+    $('#rlList').querySelectorAll('[data-copy-rl]').forEach(b => b.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(formatCite(readingList[+b.dataset.copyRl], st));
+      b.textContent = '✓ Tersalin'; setTimeout(() => b.textContent='📋 Salin', 1200);
+    }));
+    $('#rlList').querySelectorAll('[data-del-rl]').forEach(b => b.addEventListener('click', () => {
+      readingList.splice(+b.dataset.delRl, 1);
+      localStorage.setItem(RL_KEY, JSON.stringify(readingList));
+      renderReadingList();
+    }));
+  }
+
+  $('#citeStyle').addEventListener('change', () => { renderCiteResults(); renderReadingList(); });
+
+  $('#doiForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const doi = $('#doiInput').value.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
+    if (!doi) return;
+    const b = $('#btnDoi'); b.disabled = true; showCiteMsg('Mengambil metadata DOI dari Crossref…', 'info');
+    try {
+      const r = await fetch(`[https://api.crossref.org/works/$](https://api.crossref.org/works/$){encodeURIComponent(doi)}`);
+      if (!r.ok) throw new Error(`DOI tidak ditemukan (HTTP ${r.status}).`);
+      const m = (await r.json()).message;
+      const dp = (m.published && m.published['date-parts']) || (m['published-print'] && m['published-print']['date-parts']) || (m.issued && m.issued['date-parts']) || [[]];
+      lastResults = [{
+        title: Array.isArray(m.title) ? m.title[0] : (m.title || ''),
+        authors: (m.author || []).map(a => ({ family:a.family||'', given:a.given||'', raw:a.name||'' })),
+        journal: Array.isArray(m['container-title']) ? m['container-title'][0] : '',
+        year: dp[0] && dp[0][0] ? String(dp[0][0]) : '',
+        volume: m.volume || '', issue: m.issue || '', pages: m.page || '', doi: m.DOI || doi, pmid: ''
+      }];
+      renderCiteResults(); showCiteMsg('Metadata DOI berhasil diambil.', 'ok');
+    } catch (err) { showCiteMsg(err.message, 'err'); }
+    finally { b.disabled = false; }
+  });
+
+  $('#kwForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = $('#kwInput').value.trim(); if (!q) return;
+    const b = $('#btnKw'); b.disabled = true; showCiteMsg('Mencari di Europe PMC / PubMed…', 'info');
+    try {
+      const r = await fetch(`[https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=$](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=$){encodeURIComponent(q)}&format=json&pageSize=10&resultType=core`);
+      if (!r.ok) throw new Error(`Gagal menghubungi Europe PMC (HTTP ${r.status}).`);
+      const list = ((await r.json()).resultList || {}).result || [];
+      lastResults = list.map(x => {
+        const aList = (x.authorList && Array.isArray(x.authorList.author))
+          ? x.authorList.author.map(a => ({ family:a.lastName||'', given:a.firstName||a.initials||'', raw:a.fullName||'' }))
+          : (x.authorString ? x.authorString.split(',').map(s => ({ raw:s.trim() })) : []);
+        const jInfo = (x.journalInfo && x.journalInfo.journal) || {};
+        return {
+          title: (x.title||'').replace(/<[^>]+>/g,''),
+          authors: aList,
+          journal: jInfo.medlineAbbreviation || jInfo.title || x.journalTitle || '',
+          year: String(x.pubYear || ''),
+          volume: x.journalVolume || (x.journalInfo && x.journalInfo.volume) || '',
+          issue: x.issue || (x.journalInfo && x.journalInfo.issue) || '',
+          pages: x.pageInfo || '',
+          doi: x.doi || '', pmid: x.pmid || ''
+        };
+      });
+      renderCiteResults();
+      showCiteMsg(lastResults.length ? `Ditemukan ${lastResults.length} artikel.` : 'Tidak ada hasil cocok.', lastResults.length ? 'ok' : 'info');
+    } catch (err) { showCiteMsg(err.message, 'err'); }
+    finally { b.disabled = false; }
+  });
+
+  $('#btnCopyAllRl').addEventListener('click', async () => {
+    if (!readingList.length) return;
+    const st = $('#citeStyle').value;
+    await navigator.clipboard.writeText(readingList.map((it,i) => `${i+1}. ${formatCite(it,st)}`).join('\n'));
+    showCiteMsg('Seluruh daftar pustaka disalin ke clipboard.', 'ok');
+  });
+  $('#btnExportTxt').addEventListener('click', () => {
+    if (!readingList.length) return;
+    const st = $('#citeStyle').value;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([readingList.map((it,i) => `${i+1}. ${formatCite(it,st)}`).join('\n\n')], { type:'text/plain;charset=utf-8' }));
+    a.download = `Daftar-Pustaka-${st}.txt`; a.click();
+  });
+  $('#btnExportRis').addEventListener('click', () => {
+    if (!readingList.length) return;
+    const ris = readingList.map(it => [
+      'TY  - JOUR',
+      `TI  - ${it.title||''}`,
+      ...(it.authors||[]).map(a => `AU  - ${a.family?`${a.family}, ${a.given||''}`:(a.raw||'')}`),
+      `JO  - ${it.journal||''}`, `PY  - ${it.year||''}`,
+      it.volume?`VL  - ${it.volume}`:'', it.issue?`IS  - ${it.issue}`:'',
+      it.pages?`SP  - ${it.pages}`:'', it.doi?`DO  - ${it.doi}`:'', 'ER  - '
+    ].filter(Boolean).join('\n')).join('\n\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ris], { type:'application/x-research-info-systems;charset=utf-8' }));
+    a.download = 'Baronauts7-ReadingList.ris'; a.click();
+  });
+  renderReadingList();
+
+  /* ===== TAB 2: KALKULATOR & NO-FLY ===== */
+  function updateNoFly() {
+    const rule = $('#nfRule').value;
+    $('#nfCustomWrap').classList.toggle('hidden', rule !== 'custom');
+    const endVal = $('#nfEnd').value;
+    if (!endVal) return;
+    const hours = rule === 'custom' ? Math.max(1, Number($('#nfCustomH').value)||24) : Number(rule);
+    const startMs = new Date(endVal).getTime();
+    const safeMs = startMs + hours * 3600000;
+    const diff = safeMs - Date.now();
+    const safeStr = new Date(safeMs).toLocaleString('id-ID', { dateStyle:'medium', timeStyle:'short' });
+    if (diff <= 0) {
+      $('#nfOut').innerHTML = `<div><small style="color:var(--ink2);display:block">Sisa waktu tunggu</small><strong style="color:var(--ok)">Selesai (≥ ${hours} jam)</strong></div><span style="color:var(--ok)">Lewat sejak ${esc(safeStr)}</span>`;
+    } else {
+      const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+      $('#nfOut').innerHTML = `<div><small style="color:var(--ink2);display:block">Sisa waktu tunggu</small><strong style="color:var(--warn)">${h}j ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}d</strong></div><span>Aman (ref ${hours}j): ${esc(safeStr)}</span>`;
+    }
+    localStorage.setItem('b7_nofly_v1', JSON.stringify({ endVal, rule, customH: $('#nfCustomH').value }));
+  }
+
+  function calcClinical() {
+    const g = Number($('#gcsE').value) + Number($('#gcsV').value) + Number($('#gcsM').value);
+    const gCls = g >= 13 ? 'Cedera ringan / sadar baik' : g >= 9 ? 'Sedang (waspada)' : 'Berat (pertimbangkan airway)';
+    $('#gcsOut').innerHTML = `<div><small style="color:var(--ink2);display:block">Total GCS</small><strong>${g}/15</strong></div><span>${gCls}</span>`;
+
+    const rr = Number($('#nRr').value), spo = Number($('#nSpo').value), o2 = Number($('#nO2').value);
+    const sbp = Number($('#nSbp').value), hr = Number($('#nHr').value), temp = Number($('#nTemp').value), avpu = Number($('#nAvpu').value);
+    const pRr = rr<=8?3:rr<=11?1:rr<=20?0:rr<=24?2:3;
+    const pSpo = spo<=91?3:spo<=93?2:spo<=95?1:0;
+    const pSbp = sbp<=90?3:sbp<=100?2:sbp<=110?1:sbp<=219?0:3;
+    const pHr = hr<=40?3:hr<=50?1:hr<=90?0:hr<=110?1:hr<=130?2:3;
+    const pTemp = temp<=35?3:temp<=36?1:temp<=38?0:temp<=39?1:2;
+    const tot = pRr + pSpo + o2 + pSbp + pHr + pTemp + avpu;
+    const single3 = [pRr,pSpo,pSbp,pHr,pTemp,avpu].some(x => x === 3);
+    const nRisk = tot>=7 ? 'Risiko TINGGI (respons emergensi segera)' : tot>=5 ? 'Risiko SEDANG (tinjauan dokter segera)' : single3 ? 'Risiko Rendah-Sedang (skor 3 tunggal)' : 'Risiko RENDAH';
+    const nCol = tot>=7?'var(--err)':tot>=5?'var(--warn)':'var(--ok)';
+    $('#newsOut').innerHTML = `<div><small style="color:var(--ink2);display:block">Skor NEWS2</small><strong style="color:${nCol}">${tot}</strong></div><span style="color:${nCol}">${nRisk}</span>`;
+
+    const qs = ['qsRr','qsAlt','qsSbp'].filter(id => $('#'+id).checked).length;
+    $('#qsofaOut').innerHTML = `<strong>${qs}/3</strong><span style="color:${qs>=2?'var(--warn)':'var(--ok)'}">${qs>=2?'Waspada sepsis — evaluasi lanjut':'Risiko rendah pada skrining'}</span>`;
+
+    const cb = ['cbC','cbU','cbR','cbB','cbA'].filter(id => $('#'+id).checked).length;
+    $('#curbOut').innerHTML = `<strong>${cb}/5</strong><span style="color:${cb>=3?'var(--err)':cb===2?'var(--warn)':'var(--ok)'}">${cb>=3?'Berat (rawat inap/ICU)':cb===2?'Sedang (pertimbangkan rawat)':'Ringan (rawat jalan)'}</span>`;
+
+    const ca = Number($('#caVal').value)||0, alb = Number($('#albVal').value)||0;
+    const caCorr = ca + 0.8 * (4.0 - alb);
+    const pao2 = Number($('#pfPao2').value)||0, fio2 = Math.max(21, Number($('#pfFio2').value)||21);
+    const pf = pao2 / (fio2 / 100);
+    const pfLbl = pf>300?'Normal':pf>200?'Ringan (200–300)':pf>100?'Sedang (100–200)':'Berat (≤100)';
+    $('#labOut').innerHTML = `<div><small style="color:var(--ink2);display:block">Ca Koreksi (Payne)</small><strong>${caCorr.toFixed(2)} mg/dL</strong></div><div><small style="color:var(--ink2);display:block">Rasio P/F</small><strong>${Math.round(pf)} (${pfLbl})</strong></div>`;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('b7_nofly_v1') || 'null');
+    if (saved && saved.endVal) { $('#nfEnd').value = saved.endVal; $('#nfRule').value = saved.rule || '18'; $('#nfCustomH').value = saved.customH || 24; }
+    else {
+      const d = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+      $('#nfEnd').value = d;
+    }
+  } catch {}
+  $('#paneCalc').addEventListener('input', () => { calcClinical(); updateNoFly(); });
+  $('#paneCalc').addEventListener('change', () => { calcClinical(); updateNoFly(); });
+  calcClinical(); updateNoFly();
+  setInterval(updateNoFly, 1000);
+
+  /* ===== TAB 3: CHECKLIST NEUROLOGIS & EDUKASI ===== */
+  function buildNeuro(lang) {
+    const checks = Array.from(document.querySelectorAll('#nrChecks input[type="checkbox"]'));
+    const okList = [], unchk = [];
+    checks.forEach(c => {
+      const txt = lang==='en' ? c.dataset.lbl : c.parentElement.textContent.trim();
+      (c.checked ? okList : unchk).push(txt);
+    });
+    const phase = $('#nrWaktu').value, vas = $('#nrVas').value, notes = $('#nrNotes').value.trim();
+    if (lang === 'en') {
+      $('#nrOutput').value = [
+        `NEUROLOGICAL SCREENING (${phase})`,
+        `Joint/Muscle Pain (VAS): ${vas}/10`,
+        okList.length ? `Normal / Intact:\n- ${okList.join('\n- ')}` : 'Normal / Intact: (none checked)',
+        unchk.length ? `Not Checked / Abnormal:\n- ${unchk.join('\n- ')}` : '',
+        notes ? `Specific Findings:\n${notes}` : ''
+      ].filter(Boolean).join('\n\n');
+    } else {
+      $('#nrOutput').value = [
+        `SKRINING NEUROLOGIS (${phase})`,
+        `Skor Nyeri Sendi/Otot (VAS): ${vas}/10`,
+        okList.length ? `Normal / Intak:\n- ${okList.join('\n- ')}` : 'Normal / Intak: (belum dicentang)',
+        unchk.length ? `Belum Diperiksa / Abnormal:\n- ${unchk.join('\n- ')}` : '',
+        notes ? `Catatan Defisit Khusus:\n${notes}` : ''
+      ].filter(Boolean).join('\n\n');
+    }
+  }
+  $('#btnGenNeuroEn').addEventListener('click', () => buildNeuro('en'));
+  $('#btnGenNeuroId').addEventListener('click', () => buildNeuro('id'));
+  const copyEl = async (id, btnId, def) => {
+    const v = document.getElementById(id).value.trim(); if (!v) return;
+    await navigator.clipboard.writeText(v);
+    const b = document.getElementById(btnId); b.textContent = '✓ Tersalin'; setTimeout(() => b.textContent = def, 1300);
+  };
+  $('#btnCopyNeuro').addEventListener('click', () => copyEl('nrOutput','btnCopyNeuro','📋 Salin'));
+  $('#btnCopyEduId').addEventListener('click', () => copyEl('eduId','btnCopyEduId','📋 Salin ID'));
+  $('#btnCopyEduEn').addEventListener('click', () => copyEl('eduEn','btnCopyEduEn','📋 Salin EN'));
+})();
+</script>
+</body>
+</html>
