@@ -1,0 +1,19 @@
+{
+  "name": "Baronauts7 Archives",
+  "short_name": "Baronauts7",
+  "description": "Arsip klinis, kalkulator medis/hiperbarik, logbook PPDS, dan generator akademik kedokteran kelautan.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06121f",
+  "theme_color": "#0b1f24",
+  "icons": [
+    {
+      "src": "./Baronauts7%20Gold%20clear%20logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
