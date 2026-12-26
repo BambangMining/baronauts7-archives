@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logbook PPDS — Baronauts7</title>
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+<link href="[https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap)" rel="stylesheet">
+<script defer src="[https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js](https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js)"></script>
+<style>
+:root{--ink:#f4eddc;--ink2:#d8d0bc;--gold:#d6b974;--gold-hi:#ecd292;--bg:#081820;--card:rgba(16,44,50,.68);--line:rgba(214,185,116,.32);--line-soft:rgba(214,185,116,.18);--ok:#7fd6a5;--err:#f28b82;--warn:#f5c26b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:400 15px/1.5 Figtree,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+.wrap{display:grid;gap:14px;max-width:1260px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.head h2{margin:0;font:400 1.18rem "Young Serif",Georgia,serif;color:var(--gold-hi)}
+.head small{color:var(--ink2);font-size:.8rem}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{padding:12px 14px;border-radius:12px;background:rgba(4,14,20,.72);border:1px solid var(--line-soft);display:grid;gap:2px}
+.kpi small{font-size:.74rem;color:var(--ink2)}.kpi strong{font-size:1.35rem;color:var(--gold-hi)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:860px){.grid-4,.grid-3{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}}
+.field{display:grid;gap:5px}.field label{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.field input,.field select,.field textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(4,14,20,.82);outline:none;font-size:.9rem}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,185,116,.16)}
+.field textarea{min-height:76px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(214,185,116,.14);color:var(--ink);font-weight:600;font-size:.85rem;cursor:pointer;transition:.14s}
+.btn:hover:not(:disabled){background:rgba(214,185,116,.25);border-color:var(--gold)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,#d6b974,#b59148);color:#0b1f24;border-color:transparent}
+.btn-danger{background:rgba(242,139,130,.15);border-color:rgba(242,139,130,.45);color:#ffd2ce}
+.btn-sm{padding:5px 9px;font-size:.78rem;border-radius:8px}
+.msg{padding:9px 12px;border-radius:10px;font-size:.84rem;display:none}.msg.show{display:block}
+.msg.err{background:rgba(242,139,130,.15);border:1px solid rgba(242,139,130,.5);color:#ffd2ce}
+.msg.ok{background:rgba(127,214,165,.15);border:1px solid rgba(127,214,165,.5);color:#c8f7dc}
+.msg.info{background:rgba(214,185,116,.14);border:1px solid var(--line);color:var(--gold-hi)}
+.chart-wrap{position:relative;height:220px;width:100%}
+.fallback-bars{display:grid;gap:7px}.fb-row{display:grid;grid-template-columns:140px 1fr 36px;gap:8px;align-items:center;font-size:.8rem}
+.fb-track{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.fb-fill{height:100%;background:linear-gradient(90deg,#b59148,#ecd292)}
+.table-wrap{overflow:auto;border:1px solid var(--line-soft);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:780px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid rgba(214,185,116,.14);vertical-align:top}
+th{background:rgba(214,185,116,.12);color:var(--gold-hi);font-weight:600;position:sticky;top:0}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700}
+.b-ok{background:rgba(127,214,165,.2);color:var(--ok)}.b-warn{background:rgba(245,194,107,.22);color:var(--warn)}.b-info{background:rgba(143,184,201,.2);color:#b2d7e6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <div class="head">
+      <div>
+        <h2>Logbook Digital PPDS &amp; Akademik</h2>
+        <small>Gunakan inisial/kode pasien saja (contoh: <code>Tn. A / 38 th</code>), jangan menulis nama lengkap atau nomor RM penuh.</small>
+      </div>
+      <div class="row">
+        <label id="adminScopeWrap" class="hidden" style="display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--gold-hi);cursor:pointer">
+          <input type="checkbox" id="chkAllUsers"> Lihat semua residen (Admin)
+        </label>
+        <button type="button" class="btn btn-sm" id="btnReload">↻ Muat Ulang</button>
+        <button type="button" class="btn btn-sm" id="btnExportCsv">⬇ Ekspor CSV</button>
+      </div>
+    </div>
+    <div id="lbMsg" class="msg"></div>
+    <div class="kpi-grid">
+      <div class="kpi"><small>Total Entri</small><strong id="kTotal">0</strong></div>
+      <div class="kpi"><small>Bulan Ini</small><strong id="kMonth">0</strong></div>
+      <div class="kpi"><small>Kasus &amp; Chamber HBOT</small><strong id="kClin">0</strong></div>
+      <div class="kpi"><small>Akademik (JR / MR / Mini-CEx)</small><strong id="kAcad">0</strong></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2 id="formHeading">Tambah Catatan Logbook</h2><button type="button" class="btn btn-sm hidden" id="btnCancelEdit">Batal Edit</button></div>
+    <form id="lbForm" style="display:grid;gap:11px">
+      <input type="hidden" id="lbId">
+      <div class="grid-4">
+        <div class="field"><label for="lbTanggal">Tanggal</label><input id="lbTanggal" type="date" required></div>
+        <div class="field">
+          <label for="lbStase">Stase / Unit</label>
+          <select id="lbStase" required>
+            <option value="Kedokteran Kelautan / HBOT">Kedokteran Kelautan / HBOT</option>
+            <option value="Poli Eksekutif / Rawat Jalan">Poli Eksekutif / Rawat Jalan</option>
+            <option value="IGD / Emergensi">IGD / Emergensi</option>
+            <option value="Ilmu Kesehatan Mata">Ilmu Kesehatan Mata</option>
+            <option value="Psikiatri">Psikiatri</option>
+            <option value="Ilmu Penyakit Dalam">Ilmu Penyakit Dalam</option>
+            <option value="THT-KL">THT-KL</option>
+            <option value="PKL / Kedokteran Komunitas">PKL / Kedokteran Komunitas</option>
+            <option value="Akademik Kampus (FKIK)">Akademik Kampus (FKIK)</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lbKategori">Kategori Aktivitas</label>
+          <select id="lbKategori" required>
+            <option value="Sesi Chamber HBOT">Sesi Chamber HBOT</option>
+            <option value="Kasus Klinis / Konsul">Kasus Klinis / Konsul</option>
+            <option value="Evaluasi Fit-to-Dive">Evaluasi Fit-to-Dive</option>
+            <option value="Tindakan Medis">Tindakan Medis</option>
+            <option value="Journal Reading">Journal Reading</option>
+            <option value="Morning Report">Morning Report</option>
+            <option value="Presentasi Kasus">Presentasi Kasus</option>
+            <option value="Mini-CEx / CBD">Mini-CEx / CBD</option>
+            <option value="Kuliah Pakar / Seminar">Kuliah Pakar / Seminar</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lbStatus">Status</label>
+          <select id="lbStatus">
+            <option value="Selesai">Selesai</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Menunggu ACC">Menunggu ACC</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="lbKode">Inisial / Kode Pasien (atau Judul Sesi)</label><input id="lbKode" placeholder="Mis. Tn. A / 34 th atau Topik JR"></div>
+        <div class="field"><label for="lbSup">Pembimbing / DPJP</label><input id="lbSup" placeholder="Nama DPJP / Pembimbing"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="lbRingkasan">Ringkasan Kasus / Materi</label><textarea id="lbRingkasan" required placeholder="Diagnosis kerja, temuan utama, atau ringkasan materi ilmiah..."></textarea></div>
+        <div class="field"><label for="lbTindakan">Tindakan / Peran / Refleksi</label><textarea id="lbTindakan" placeholder="Protokol/tabel terapi, peran (operator/asisten/presenter), tindak lanjut..."></textarea></div>
+      </div>
+      <div class="row">
+        <button type="submit" class="btn btn-primary" id="btnSaveLb">💾 Simpan ke Google Sheets</button>
+        <button type="button" class="btn" id="btnResetLb">Bersihkan Form</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Distribusi Aktivitas</h2><small>Rekap otomatis berdasarkan data yang sedang tampil</small></div>
+    <div id="chartBox" class="chart-wrap"><canvas id="lbChart"></canvas></div>
+    <div id="chartFallback" class="fallback-bars hidden"></div>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>Riwayat Logbook</h2>
+      <div class="row">
+        <input id="fSearch" type="search" placeholder="Cari kasus / topik / DPJP…" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(4,14,20,.82);font-size:.84rem;min-width:190px">
+        <select id="fStase" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(4,14,20,.82);font-size:.84rem"><option value="">Semua Stase</option></select>
+        <select id="fKat" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(4,14,20,.82);font-size:.84rem"><option value="">Semua Kategori</option></select>
+      </div>
+    </div>
+    <div class="table-wrap" id="lbTableWrap"></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const GAS_URL = '[https://script.google.com/macros/s/AKfycby2aYAJvNdNJi_L4M1d_BY-vUZqywaFyzN3Gof2PDLsvrVFtdhawlXKf1EF0ZZ6BPla/exec](https://script.google.com/macros/s/AKfycby2aYAJvNdNJi_L4M1d_BY-vUZqywaFyzN3Gof2PDLsvrVFtdhawlXKf1EF0ZZ6BPla/exec)';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  let allEntries = [], chartInst = null;
+
+  const localToday = () => {
+    const now = new Date();
+    return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  };
+
+  const getTokens = () => ({
+    userToken: sessionStorage.getItem('b7_user_token') || '',
+    adminToken: sessionStorage.getItem('b7_admin_token') || ''
+  });
+  const getScope = () => $('#chkAllUsers').checked ? 'all' : 'mine';
+
+  function showMsg(txt, type='info') {
+    const el = $('#lbMsg');
+    if (!txt) { el.className='msg'; el.textContent=''; return; }
+    el.className = `msg show ${type}`; el.textContent = txt;
+  }
+
+  async function apiPost(payload) {
+    const res = await fetch(GAS_URL, {
+      method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, redirect:'follow',
+      body: JSON.stringify({ ...payload, ...getTokens() })
+    });
+    const j = JSON.parse(await res.text());
+    if (!j.ok) throw new Error(j.error || 'Permintaan gagal.');
+    return j;
+  }
+
+  function resetForm() {
+    $('#lbId').value = '';
+    $('#lbTanggal').value = localToday();
+    $('#lbKode').value = ''; $('#lbSup').value = '';
+    $('#lbRingkasan').value = ''; $('#lbTindakan').value = '';
+    $('#lbStatus').value = 'Selesai';
+    $('#formHeading').textContent = 'Tambah Catatan Logbook';
+    $('#btnCancelEdit').classList.add('hidden');
+  }
+
+  function fillFilters() {
+    const curS = $('#fStase').value, curK = $('#fKat').value;
+    const stases = [...new Set(allEntries.map(e => e.stase).filter(Boolean))].sort();
+    const kats = [...new Set(allEntries.map(e => e.kategori).filter(Boolean))].sort();
+    $('#fStase').innerHTML = '<option value="">Semua Stase</option>' + stases.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+    $('#fKat').innerHTML = '<option value="">Semua Kategori</option>' + kats.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+    $('#fStase').value = curS; $('#fKat').value = curK;
+  }
+
+  function getFiltered() {
+    const q = $('#fSearch').value.trim().toLowerCase();
+    const s = $('#fStase').value, k = $('#fKat').value;
+    return allEntries.filter(e => {
+      if (s && e.stase !== s) return false;
+      if (k && e.kategori !== k) return false;
+      if (!q) return true;
+      return [e.kodePasien, e.ringkasan, e.tindakanPeran, e.supervisor, e.stase, e.kategori, e.userNama]
+        .join(' ').toLowerCase().includes(q);
+    });
+  }
+
+  function renderChart(rows) {
+    const counts = {};
+    rows.forEach(r => { counts[r.kategori] = (counts[r.kategori] || 0) + 1; });
+    const labels = Object.keys(counts).sort((a,b) => counts[b] - counts[a]);
+    const vals = labels.map(l => counts[l]);
+
+    if (window.Chart && labels.length) {
+      $('#chartBox').classList.remove('hidden');
+      $('#chartFallback').classList.add('hidden');
+      if (chartInst) chartInst.destroy();
+      chartInst = new Chart($('#lbChart'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label:'Jumlah Entri', data:vals, backgroundColor:'rgba(214,185,116,.72)', borderColor:'#ecd292', borderWidth:1, borderRadius:6 }] },
+        options: {
+          responsive:true, maintainAspectRatio:false, indexAxis:'y',
+          plugins:{ legend:{ display:false } },
+          scales:{
+            x:{ beginAtZero:true, ticks:{ color:'#d8d0bc', precision:0 }, grid:{ color:'rgba(214,185,116,.12)' } },
+            y:{ ticks:{ color:'#f4eddc' }, grid:{ display:false } }
+          }
+        }
+      });
+    } else {
+      $('#chartBox').classList.add('hidden');
+      $('#chartFallback').classList.remove('hidden');
+      if (!labels.length) { $('#chartFallback').innerHTML = '<small style="color:var(--ink2)">Belum ada data untuk ditampilkan pada grafik.</small>'; return; }
+      const max = Math.max(...vals, 1);
+      $('#chartFallback').innerHTML = labels.map((l,i) => `<div class="fb-row"><span>${esc(l)}</span><div class="fb-track"><div class="fb-fill" style="width:${(vals[i]/max)*100}%"></div></div><strong style="text-align:right;color:var(--gold-hi)">${vals[i]}</strong></div>`).join('');
+    }
+  }
+
+  function renderAll() {
+    const rows = getFiltered();
+    const ym = localToday().slice(0,7);
+    const clinKeys = ['Sesi Chamber HBOT','Kasus Klinis / Konsul','Evaluasi Fit-to-Dive','Tindakan Medis'];
+    const acadKeys = ['Journal Reading','Morning Report','Presentasi Kasus','Mini-CEx / CBD','Kuliah Pakar / Seminar'];
+
+    $('#kTotal').textContent = allEntries.length;
+    $('#kMonth').textContent = allEntries.filter(e => String(e.tanggal).startsWith(ym)).length;
+    $('#kClin').textContent = allEntries.filter(e => clinKeys.includes(e.kategori)).length;
+    $('#kAcad').textContent = allEntries.filter(e => acadKeys.includes(e.kategori)).length;
+
+    renderChart(rows);
+
+    if (!rows.length) {
+      $('#lbTableWrap').innerHTML = '<div style="padding:22px;text-align:center;color:var(--ink2)">Belum ada entri logbook yang cocok.</div>';
+      return;
+    }
+    const showOwner = $('#chkAllUsers').checked;
+    const badgeCls = st => st==='Selesai'?'b-ok':st==='Follow-up'?'b-warn':'b-info';
+    $('#lbTableWrap').innerHTML = `<table><thead><tr><th>Tanggal</th>${showOwner?'<th>Residen</th>':''}<th>Stase &amp; Kategori</th><th>Kode / Topik</th><th>Ringkasan &amp; Tindakan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>` +
+      rows.map(r => `<tr>
+        <td style="white-space:nowrap">${esc(r.tanggal)}</td>
+        ${showOwner?`<td>${esc(r.userNama||'-')}</td>`:''}
+        <td><strong>${esc(r.kategori)}</strong><br><small style="color:var(--ink2)">${esc(r.stase)}</small></td>
+        <td><strong>${esc(r.kodePasien||'-')}</strong>${r.supervisor?`<br><small style="color:var(--ink2)">DPJP: ${esc(r.supervisor)}</small>`:''}</td>
+        <td style="max-width:340px"><div>${esc(r.ringkasan)}</div>${r.tindakanPeran?`<small style="color:var(--gold-hi)">Peran/Tindakan: ${esc(r.tindakanPeran)}</small>`:''}</td>
+        <td><span class="badge ${badgeCls(r.status)}">${esc(r.status)}</span></td>
+        <td style="white-space:nowrap"><button type="button" class="btn btn-sm" data-edit="${esc(r.id)}">Edit</button> <button type="button" class="btn btn-sm btn-danger" data-del="${esc(r.id)}">Hapus</button></td>
+      </tr>`).join('') + `</tbody></table>`;
+
+    $('#lbTableWrap').querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {
+      const r = allEntries.find(x => x.id === b.dataset.edit); if (!r) return;
+      $('#lbId').value = r.id; $('#lbTanggal').value = r.tanggal;
+      $('#lbStase').value = r.stase; $('#lbKategori').value = r.kategori;
+      $('#lbStatus').value = r.status; $('#lbKode').value = r.kodePasien;
+      $('#lbSup').value = r.supervisor; $('#lbRingkasan').value = r.ringkasan;
+      $('#lbTindakan').value = r.tindakanPeran;
+      $('#formHeading').textContent = 'Edit Entri Logbook';
+      $('#btnCancelEdit').classList.remove('hidden');
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }));
+    $('#lbTableWrap').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+      if (!confirm('Hapus entri logbook ini?')) return;
+      try {
+        const res = await apiPost({ action:'deleteLogbook', id:b.dataset.del, scope:getScope() });
+        allEntries = res.entries || []; fillFilters(); renderAll();
+        showMsg('Entri berhasil dihapus.', 'ok');
+      } catch (err) { showMsg(err.message, 'err'); }
+    }));
+  }
+
+  async function loadEntries() {
+    const { userToken, adminToken } = getTokens();
+    $('#adminScopeWrap').classList.toggle('hidden', !adminToken);
+    if (!userToken && !adminToken) {
+      $('#lbTableWrap').innerHTML = '<div style="padding:20px;color:var(--warn)">Sesi login tidak ditemukan. Buka tab ini dari dalam Baronauts7 setelah login ulang.</div>';
+      return showMsg('Silakan login ulang di Baronauts7 untuk mengakses Logbook.', 'err');
+    }
+    showMsg('Memuat data logbook…', 'info');
+    try {
+      const res = await apiPost({ action:'listLogbook', scope:getScope() });
+      allEntries = res.entries || []; fillFilters(); renderAll(); showMsg('');
+    } catch (err) { showMsg(err.message, 'err'); }
+  }
+
+  $('#lbForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = $('#btnSaveLb'); b.disabled = true; b.textContent = '⏳ Menyimpan…';
+    try {
+      const entry = {
+        id: $('#lbId').value, tanggal: $('#lbTanggal').value, stase: $('#lbStase').value,
+        kategori: $('#lbKategori').value, status: $('#lbStatus').value,
+        kodePasien: $('#lbKode').value.trim(), supervisor: $('#lbSup').value.trim(),
+        ringkasan: $('#lbRingkasan').value.trim(), tindakanPeran: $('#lbTindakan').value.trim(),
+        scope: getScope()
+      };
+      const res = await apiPost({ action:'saveLogbook', entry });
+      allEntries = res.entries || []; fillFilters(); renderAll(); resetForm();
+      showMsg('Logbook tersimpan ke Google Sheets!', 'ok');
+    } catch (err) { showMsg(err.message, 'err'); }
+    finally { b.disabled = false; b.textContent = '💾 Simpan ke Google Sheets'; }
+  });
+
+  $('#btnExportCsv').addEventListener('click', () => {
+    const rows = getFiltered();
+    if (!rows.length) return showMsg('Tidak ada data untuk diekspor.', 'info');
+    const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const headers = ['Tanggal','Residen','Stase','Kategori','Kode Pasien/Topik','Supervisor/DPJP','Status','Ringkasan','Tindakan/Peran'];
+    const lines = [headers.map(q).join(',')].concat(rows.map(r => [r.tanggal,r.userNama,r.stase,r.kategori,r.kodePasien,r.supervisor,r.status,r.ringkasan,r.tindakanPeran].map(q).join(',')));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' }));
+    a.download = `Logbook-PPDS-${localToday()}.csv`;
+    a.click();
+  });
+
+  $('#btnResetLb').addEventListener('click', resetForm);
+  $('#btnCancelEdit').addEventListener('click', resetForm);
+  $('#btnReload').addEventListener('click', loadEntries);
+  $('#chkAllUsers').addEventListener('change', loadEntries);
+  ['fSearch','fStase','fKat'].forEach(id => document.getElementById(id).addEventListener('input', renderAll));
+
+  resetForm();
+  loadEntries();
+})();
+</script>
+</body>
+</html>
