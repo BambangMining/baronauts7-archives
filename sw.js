@@ -8,3 +8,12 @@ const APP_SHELL = [
   './manifest.json',
   './Baronauts7%20Gold%20clear%20logo.png'
 ];
+const BYPASS_HOSTS = [
+  'script.google.com',
+  'script.googleusercontent.com',
+  'generativelanguage.googleapis.com',
+  'api.crossref.org',
+  'www.ebi.ac.uk',
+  'api.open-meteo.com',
+  'nominatim.openstreetmap.org',
+  '
