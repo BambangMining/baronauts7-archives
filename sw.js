@@ -16,31 +16,55 @@ const BYPASS_HOSTS = [
   'www.ebi.ac.uk',
   'api.open-meteo.com',
   'nominatim.openstreetmap.org',
-  'Berikut keempat file lengkap siap *copy* yang sudah disesuaikan dengan **`Baronauts7 Gold clear logo.png`** dan sistem token **`Code.gs` (v7.0-secure)**. Pastikan semuanya diletakkan di *root* repositori **`BambangMining/baronauts7`** (sejajar dengan `index.html`).
+  'api.bigdatacloud.net'
+];
 
----
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.allSettled(APP_SHELL.map(url => cache.add(url)))
+    ).then(() => self.skipWaiting())
+  );
+});
 
-## 1. `manifest.json`
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
 
-Sesuaikan nilai `"sizes"` jika dimensi piksel asli file PNG Anda berbeda dari `1024x1024`.
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (BYPASS_HOSTS.some(h => url.hostname.endsWith(h))) return;
 
-```json
-{
-  "name": "Baronauts7 Archives",
-  "short_name": "Baronauts7",
-  "description": "Arsip klinis, kalkulator medis/hiperbarik, logbook PPDS, dan generator akademik kedokteran kelautan.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "any",
-  "background_color": "#06121f",
-  "theme_color": "#0b1f24",
-  "icons": [
-    {
-      "src": "./Baronauts7%20Gold%20clear%20logo.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
-}
+  // HTML & navigasi: network-first supaya pembaruan GitHub Pages langsung masuk, fallback cache saat offline
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(req).then(res => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Aset lokal: cache-first lalu perbarui di latar belakang
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(req).then(hit => {
+        const net = fetch(req).then(res => {
+          if (res.ok) caches.open(CACHE_NAME).then(c => c.put(req, res.clone()));
+          return res;
+        }).catch(() => hit);
+        return hit || net;
+      })
+    );
+  }
+});
